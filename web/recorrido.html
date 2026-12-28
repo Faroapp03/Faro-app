@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta name="faro-version-copia" content="0000000000000000" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta
+      name="description"
+      content="Faro: cuéntale a Faro a qué te dedicas, elige tu ocupación, marca tus tareas y recibe tu informe sobre la IA, tarea a tarea."
+      data-texto-content="recorrido.descripcion"
+    />
+    <meta name="theme-color" content="#f4f3f0" />
+    <meta name="apple-mobile-web-app-title" content="Faro" />
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title data-texto="recorrido.titulo">Tu recorrido · Faro</title>
+    <link rel="icon" href="imagenes/identidad/faro-editorial-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="imagenes/identidad/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials" />
+    <script src="scripts/barrera-version.js"></script>
+    <script src="scripts/tema-inicial.js"></script>
+    <script src="scripts/idioma-inicial.js"></script>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/tipografias.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/tokens.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/base.css" /></template>
+
+    <template data-faro-carga
+      ><link
+        rel="stylesheet"
+        href="estilos/informe/como-lo-sabemos-y-cierre.css"
+        media="print"
+        data-hoja-informe
+      /></template
+    >
+    <template data-faro-carga
+      ><link
+        rel="stylesheet"
+        href="estilos/informe/pantallas-e-impresion.css"
+        media="print"
+        data-hoja-informe
+      /></template
+    >
+    <template data-faro-carga
+      ><link rel="stylesheet" href="estilos/informe-breve.css" media="print" data-hoja-informe /></template
+    >
+
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/pagina.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/guia.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/conversacion.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/bienvenida.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/tarjetas.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/barra-de-escritura.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/dialogos.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/informe-en-la-pagina.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/lecturas.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/catalogo-cursos.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/hoja-de-ruta.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/controles-formacion.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/horarios-formacion.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/acreditacion-plan.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/entrega-documentos.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/documento-hoja.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/plan-formacion.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/pantallas.css" /></template>
+    <template data-faro-carga><link rel="stylesheet" href="estilos/recorrido/paleta-recorrido.css" /></template>
+
+    <template data-faro-carga><script type="module" src="scripts/otro-dispositivo/fragmento.js"></script></template>
+    <template data-faro-carga><script type="module" src="scripts/sitio.js"></script></template>
+    <template data-faro-carga><script type="module" src="scripts/recorrido.js"></script></template>
+    <template data-faro-carga><script type="module" src="scripts/webmcp.js"></script></template>
+
+    <template data-faro-carga><link rel="modulepreload" href="idiomas/cargar.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/acceso.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/aviso.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/base64url.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/aviso-de-borrado.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/compatibilidad.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/confianza.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/dom.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/idioma.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/instalacion.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/json.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/protocolo-web.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/menu.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/motor-local/cliente.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/paquete-sin-conexion.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/altura-visible.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/api.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/api/errores.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/api/transporte.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/ayudas.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/compositor.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/conversacion.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/datos-traducidos.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/enlaces-de-salida.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/estado.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/fila-tarea.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/flujo-ocupacion.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/formato.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/grupos-elegidos.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/guia.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/idioma-de-los-datos.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/lista-oficial.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/memoria-llamadas.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/otro-dispositivo/formato.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/minimizar.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/mensajes-ocupacion.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/navegacion.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/pagina.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/paso-ocupacion.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/paso-tareas.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/saludo.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/tareas-libres.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/tarjeta-confirmar.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/tarjeta-explorar.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/recorrido/traduccion-api.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/selector-idioma.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/tema.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/textos.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/marcas-del-recorrido.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/tiempo.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/titulo-breve.js" /></template>
+    <template data-faro-carga><link rel="modulepreload" href="scripts/version.js" /></template>
+  </head>
+  <body class="rc-cuerpo" data-paso="1">
+    <a class="salto" href="#contenido" data-texto="comun.saltar" inert>Saltar al contenido</a>
+    <div id="faro-aviso-descarga" role="alert">
+      <p>
+        No se ha podido comprobar la versión de Faro. Recarga la página con el botón de tu navegador; si sigue igual,
+        revisa la conexión.
+      </p>
+      <p lang="ca">
+        No s’ha pogut comprovar la versió de Faro. Torna a carregar la pàgina amb el botó del navegador; si continua
+        igual, revisa la connexió.
+      </p>
+    </div>
+    <header class="cabecera" inert>
+      <button
+        class="menu-boton"
+        type="button"
+        aria-label="Abrir menú"
+        data-texto-aria-label="comun.menu.abrir"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="marca" href="inicio.html">
+        <span class="solo-lectores" data-texto="comun.marca.inicio">Faro, inicio</span>
+        <span class="marca-nombre" aria-hidden="true"
+          ><span class="marca-inicial"
+            >F<svg class="marca-luz" viewBox="0 0 18 8" focusable="false" aria-hidden="true"
+              ><path d="M1 4h16" /></svg
+            ></span
+          >ARO</span
+        >
+      </a>
+      <div class="cabecera-herramientas">
+        <div class="idioma" data-selector-idioma>
+          <button
+            class="idioma-boton"
+            type="button"
+            id="idioma-boton"
+            aria-label="Idioma: Castellano"
+            data-texto-aria-label="comun.idioma.boton"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="idioma-opciones"
+          >
+            <img
+              class="idioma-bandera idioma-bandera-es"
+              src="imagenes/identidad/bandera-espana.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+            <img
+              class="idioma-bandera idioma-bandera-ca"
+              src="imagenes/identidad/bandera-catalunya.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+          </button>
+          <div class="idioma-opciones" id="idioma-opciones" role="menu" aria-labelledby="idioma-boton" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-cambiar-idioma="es" lang="es"
+              ><img class="idioma-bandera" src="imagenes/identidad/bandera-espana.svg" alt="" width="24" height="16" />
+              <span>Castellano</span></button
+            >
+            <button type="button" role="menuitemradio" aria-checked="false" data-cambiar-idioma="ca" lang="ca"
+              ><img
+                class="idioma-bandera"
+                src="imagenes/identidad/bandera-catalunya.svg"
+                alt=""
+                width="24"
+                height="16"
+              /><span>Català</span></button
+            >
+          </div>
+        </div>
+        <button
+          class="tema-boton"
+          type="button"
+          aria-label="Cambiar a modo día"
+          title="Modo día / noche"
+          data-texto-title="comun.tema.titulo"
+        >
+          <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+            /></svg
+          >
+          <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg
+          >
+        </button>
+      </div>
+    </header>
+    <div class="menu-velo" id="menu-velo" hidden inert></div>
+    <nav id="menu" class="menu" hidden aria-label="Menú principal" data-texto-aria-label="comun.menu.nombre" inert>
+      <ul class="menu-lista">
+        <li
+          ><a href="inicio.html"><span class="menu-destino" data-texto="comun.seccion.inicio">Inicio</span></a></li
+        >
+        <li
+          ><a href="entender-ia.html"
+            ><span class="menu-destino" data-texto="comun.seccion.ia">Qué es la IA</span></a
+          ></li
+        >
+        <li
+          ><a href="que-es-faro.html"
+            ><span class="menu-destino" data-texto="comun.titulo.faro">Qué es Faro</span></a
+          ></li
+        >
+        <li
+          ><a href="recorrido.html" aria-current="page"
+            ><span class="menu-destino" data-texto="comun.seccion.empezar">Empezar</span></a
+          ></li
+        >
+        <li
+          ><a href="biblioteca.html"
+            ><span class="menu-destino" data-texto="comun.seccion.biblioteca">Biblioteca</span></a
+          ></li
+        >
+        <li
+          ><a href="cursos.html"><span class="menu-destino" data-texto="comun.seccion.cursos">Cursos</span></a></li
+        >
+        <li
+          ><a href="acreditaciones.html"
+            ><span class="menu-destino" data-texto="comun.seccion.acreditaciones">Acreditaciones</span></a
+          ></li
+        >
+        <li
+          ><a href="datos-globales.html"
+            ><span class="menu-destino" data-texto="comun.seccion.datos-globales">Datos globales</span></a
+          ></li
+        >
+        <li data-pasar-entrada hidden
+          ><button type="button" class="menu-pasar" data-pasar-dispositivo
+            ><span class="menu-destino" data-texto="comun.menu.pasar">Pasar a otro dispositivo</span></button
+          ></li
+        >
+      </ul>
+    </nav>
+
+    <p id="rc-abre-en-otra-pestana" hidden inert data-texto="recorrido.abre-en-otra-pestana"
+      >Se abre en otra pestaña: tu conversación sigue en esta.</p
+    >
+
+    <main id="contenido" class="rc-pagina" inert>
+      <h1 class="solo-lectores" data-texto="recorrido.titulo-principal">Tu recorrido con Faro</h1>
+      <div class="rc-espacio">
+        <aside class="rc-guia" id="rc-guia" aria-labelledby="t-guia">
+          <h2 id="t-guia" data-texto="recorrido.pasos.titulo">Tu recorrido</h2>
+          <ol class="rc-pasos" aria-labelledby="t-guia">
+            <li data-paso="1" aria-current="step"
+              ><span class="rc-paso-icono" aria-hidden="true"></span
+              ><span class="rc-paso-textos"
+                ><strong data-texto="recorrido.paso.1.nombre">Tu día a día</strong
+                ><span data-texto="recorrido.paso.1.detalle">Cuéntame cómo trabajas</span></span
+              ><span class="rc-paso-numero" aria-hidden="true">01</span></li
+            >
+            <li data-paso="2"
+              ><span class="rc-paso-icono" aria-hidden="true"></span
+              ><span class="rc-paso-textos"
+                ><strong data-texto="recorrido.paso.2.nombre">Tu ocupación</strong
+                ><span data-texto="recorrido.paso.2.detalle">Busco dónde encaja</span></span
+              ><span class="rc-paso-numero" aria-hidden="true">02</span></li
+            >
+            <li data-paso="3"
+              ><span class="rc-paso-icono" aria-hidden="true"></span
+              ><span class="rc-paso-textos"
+                ><strong data-texto="recorrido.paso.3.nombre">Tus tareas</strong
+                ><span data-texto="recorrido.paso.3.detalle">Revisa lo que haces</span></span
+              ><span class="rc-paso-numero" aria-hidden="true">03</span></li
+            >
+            <li data-paso="4"
+              ><span class="rc-paso-icono" aria-hidden="true"></span
+              ><span class="rc-paso-textos"
+                ><strong data-texto="recorrido.paso.4.nombre">Tu informe</strong
+                ><span data-texto="recorrido.paso.4.detalle">Resultados y orientación</span></span
+              ><span class="rc-paso-numero" aria-hidden="true">04</span></li
+            >
+          </ol>
+          <div class="rc-guia-acciones">
+            <button type="button" class="rc-nueva" data-nueva-conversacion data-texto="recorrido.nueva.boton"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                ><path id="rc-icono-reiniciar" d="M4 10a8 8 0 1 1 2.4 7.7M4 5v5h5" /></svg
+              >Empezar de nuevo</button
+            >
+          </div>
+        </aside>
+
+        <div class="rc" id="recorrido">
+          <header class="rc-chat-cabecera">
+            <div class="rc-chat-identidad">
+              <button
+                type="button"
+                class="rc-icono rc-alternar-guia"
+                id="alternar-guia"
+                aria-label="Guía del recorrido"
+                aria-expanded="true"
+                aria-controls="rc-guia"
+                title="Ocultar la guía"
+                data-texto-aria-label="recorrido.guia.alternar"
+                data-texto-title="recorrido.guia.ocultar"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                  ><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg
+                ></button
+              >
+              <span class="rc-monograma" aria-hidden="true">F</span>
+              <div class="rc-identidad-textos">
+                <p class="rc-identidad-nombre">Faro <span class="rc-marca-ia">IA</span></p>
+                <p class="rc-identidad-lema" data-texto="recorrido.identidad.lema"
+                  >Tu trabajo y la inteligencia artificial</p
+                >
+              </div>
+            </div>
+            <div class="rc-chat-herramientas">
+              <div class="rc-estado-recorrido" role="status" aria-atomic="true">
+                <p class="rc-etapa-recorrido"
+                  ><span class="rc-paso-nombre" id="rc-paso-nombre" data-texto="recorrido.paso.1.nombre"
+                    >Tu día a día</span
+                  ><span class="rc-paso-contador" id="rc-paso-cifra">Paso 1 de 4</span></p
+                >
+              </div>
+              <button
+                type="button"
+                class="rc-icono rc-nueva-corta"
+                data-nueva-conversacion
+                aria-label="Empezar de nuevo"
+                data-texto-aria-label="recorrido.nueva.titulo"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                  ><use href="#rc-icono-reiniciar" /></svg
+                ></button
+              >
+              <div class="rc-avance" aria-hidden="true">
+                <span class="rc-avance-pista"><span class="rc-avance-relleno"></span></span>
+                <span class="rc-avance-marcas" id="rc-avance-marcas">
+                  <span class="rc-avance-marca" data-paso="1" aria-current="step"></span>
+                  <span class="rc-avance-marca" data-paso="2"></span>
+                  <span class="rc-avance-marca" data-paso="3"></span>
+                  <span class="rc-avance-marca" data-paso="4"></span>
+                </span>
+              </div>
+            </div>
+          </header>
+
+          <noscript
+            ><p class="rc-sin-js"
+              >El recorrido necesita JavaScript para hablar con Faro. Actívalo en tu navegador y vuelve a cargar la
+              página. Mientras tanto, puedes leer <a href="que-es-faro.html">qué es Faro</a> y ver un
+              <a href="informe-ejemplo.html">informe de ejemplo</a>.</p
+            ></noscript
+          >
+
+          <div id="rc-sin-textos" role="alert"></div>
+          <template id="rc-sin-textos-aviso"
+            ><p class="rc-sin-js" data-texto="recorrido.sin-textos"
+              >No se han podido cargar los textos de Faro. Comprueba tu conexión y
+              <a href="recorrido.html" data-texto="recorrido.sin-textos.recargar">vuelve a cargar la página</a>.</p
+            ></template
+          >
+
+          <p class="solo-lectores" id="rc-estado" role="status" aria-live="polite"></p>
+
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: es lo único que se desplaza; sin foco, el teclado no
+               podría volver a los mensajes anteriores (WCAG 2.1.1) -->
+          <section class="rc-conversacion" id="rc-conversacion" aria-labelledby="t-conversacion" tabindex="0">
+            <h2 class="solo-lectores" id="t-conversacion" data-texto="recorrido.conversacion.titulo"
+              >Conversación con Faro</h2
+            >
+
+            <p class="rc-aviso-inicio" data-texto="recorrido.compositor.aviso-ia"
+              >Faro es una IA y puede equivocarse.</p
+            >
+            <p class="rc-fecha" data-texto="recorrido.conversacion.hoy">Hoy</p>
+
+            <div class="rc-log" id="conversacion" role="log" aria-live="polite" aria-labelledby="t-conversacion"></div>
+            <div class="rc-sugerencias" id="sugerencias" hidden></div>
+
+            <section class="rc-tarjeta" id="tarjeta-ocupacion" aria-labelledby="t-tarjeta-ocupacion" hidden>
+              <h3 id="t-tarjeta-ocupacion" data-texto="recorrido.paso.2.nombre">Tu ocupación</h3>
+              <form id="form-ocupacion" novalidate autocomplete="off"></form>
+            </section>
+
+            <section class="rc-tarjeta" id="tarjeta-tareas" aria-labelledby="t-tarjeta-tareas" hidden>
+              <h3 id="t-tarjeta-tareas" data-texto="recorrido.paso.3.nombre">Tus tareas</h3>
+              <p class="rc-tarjeta-subtitulo" id="ocupacion-elegida"></p>
+              <div class="rc-avisos" id="avisos-tareas"></div>
+              <p class="rc-revisar" id="revisar-ocupacion" hidden
+                ><button type="button" class="rc-boton-secundario" data-volver="2" data-texto="recorrido.tareas.revisar"
+                  >Revisar mi ocupación</button
+                ></p
+              >
+              <div id="bloques-oficiales"></div>
+              <section class="rc-bloque" aria-labelledby="t-algo-mas">
+                <h4 class="rc-bloque-titulo" id="t-algo-mas" data-texto="recorrido.tareas.algo-mas"
+                  >¿Haces algo más?</h4
+                >
+                <ol class="rc-tareas" id="lista-tareas"></ol>
+                <button type="button" class="rc-boton-anadir" id="boton-anadir" data-texto="recorrido.tareas.anadir"
+                  ><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" /></svg>Añadir
+                  otra tarea</button
+                >
+                <form id="form-tarea-nueva" class="rc-tarea rc-tarea-nueva" autocomplete="off" hidden>
+                  <label for="texto-tarea-nueva" data-texto="recorrido.tareas.nueva">Nueva tarea</label>
+                  <input type="text" id="texto-tarea-nueva" aria-describedby="estado-tarea-nueva" />
+                  <div class="rc-tarea-nueva-botones">
+                    <button
+                      type="button"
+                      class="rc-boton-secundario"
+                      id="cancelar-tarea-nueva"
+                      data-texto="recorrido.tareas.cancelar"
+                      >Cancelar</button
+                    >
+                    <button
+                      type="submit"
+                      class="rc-boton-principal"
+                      id="guardar-tarea-nueva"
+                      data-texto="recorrido.tareas.guardar"
+                      >Añadir</button
+                    >
+                  </div>
+                  <p id="estado-tarea-nueva" class="rc-nota" role="status"></p>
+                </form>
+              </section>
+
+              <form id="form-tareas" class="rc-acciones" novalidate autocomplete="off">
+                <p class="rc-falta" id="falta-tareas"></p>
+                <button type="button" class="rc-boton-secundario" data-volver="2" data-texto="recorrido.volver"
+                  >Volver</button
+                >
+                <button type="submit" class="rc-boton-principal" id="confirmar-tareas"
+                  ><span id="confirmar-marca" aria-hidden="true" hidden>✓ </span
+                  ><span id="confirmar-rotulo" data-texto="recorrido.tareas.confirmar">Confirmar</span></button
+                >
+              </form>
+            </section>
+          </section>
+
+          <div class="rc-informe" id="paso-4" hidden>
+            <p
+              class="rc-nota rc-nota-informe"
+              id="nota-idioma-informe"
+              hidden
+              data-texto="recorrido.informe.otro-idioma"
+              >Tu informe está escrito en el idioma en que lo pediste: cambiar el de la página no lo traduce. Vuelve a
+              tus tareas y pídelo otra vez para leerlo en este idioma.</p
+            >
+            <div id="informe" lang="es"></div>
+
+            <div id="hoja-de-ruta" class="rc-hoja-documento"></div>
+          </div>
+
+          <form class="rc-compositor" id="compositor" novalidate autocomplete="off" hidden>
+            <div class="rc-compositor-interior">
+              <section class="rc-panel rc-privacidad" id="aviso-privacidad" aria-labelledby="t-privacidad" hidden>
+                <div class="rc-privacidad-cabecera">
+                  <span class="rc-privacidad-sello"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                      ><path
+                        id="rc-escudo-privacidad"
+                        d="M12 2.5 4 6v5c0 5.2 3.2 8.3 8 10.5 4.8-2.2 8-5.3 8-10.5V6l-8-3.5ZM8.5 11.8l2.4 2.4 4.6-4.8"
+                      /></svg
+                    ></span
+                  >
+                  <h2 id="t-privacidad" tabindex="-1" data-texto="recorrido.privacidad.titulo"
+                    >Tu texto se queda en tu dispositivo</h2
+                  >
+                </div>
+                <p data-aviso data-texto="recorrido.privacidad.local"
+                  >Faro hace el recorrido en tu navegador y puedes usarlo sin cuenta. La conversación se borra al cerrar
+                  la página o al empezar de nuevo. Si quieres conservar tu informe, puedes guardarlo en PDF.</p
+                >
+                <p data-aviso data-texto="recorrido.privacidad.texto-2"
+                  >Para contar qué haces, basta con describir tus tareas. Evita incluir nombres, DNI, NIE o pasaporte,
+                  teléfono, correo y datos bancarios o de salud. Como medida de seguridad adicional, Faro retira del
+                  texto los datos personales que reconoce.</p
+                >
+                <p class="rc-privacidad-pie"
+                  ><a
+                    href="que-es-faro.html#tus-datos"
+                    target="_blank"
+                    rel="noopener"
+                    aria-describedby="rc-abre-en-otra-pestana"
+                    ><span data-texto="recorrido.privacidad.mas">Más sobre privacidad y control</span
+                    ><span aria-hidden="true">↗</span></a
+                  ><button type="button" class="rc-boton-secundario" id="cerrar-privacidad" data-texto="comun.cerrar"
+                    >Cerrar</button
+                  ></p
+                >
+              </section>
+
+              <section class="rc-panel rc-ayudas" id="rc-ayudas" aria-labelledby="t-ayudas" hidden>
+                <div class="rc-panel-cabecera">
+                  <span class="rc-ayudas-sello" aria-hidden="true"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                      ><path
+                        id="rc-bombilla-ayuda"
+                        d="M9 15.5v-1c0-1-.5-1.5-1.1-2.1a5 5 0 1 1 8.2 0c-.6.6-1.1 1.1-1.1 2.1v1H9ZM9 18.5h6M10.5 21.5h3M12 1.5v1M3.3 4.2l1.3 1M20.7 4.2l-1.3 1"
+                      /></svg
+                    ></span
+                  >
+                  <h2 id="t-ayudas" data-texto="recorrido.ayudas.titulo">Ayuda para empezar</h2>
+                  <button
+                    type="button"
+                    class="rc-icono"
+                    id="cerrar-ayudas"
+                    aria-label="Cerrar la ayuda"
+                    data-texto-aria-label="recorrido.ayudas.cerrar"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                      ><path d="M6 6l12 12M18 6 6 18" /></svg
+                    ></button
+                  >
+                </div>
+                <div class="rc-ayudas-demostracion" id="rc-ayudas-demostracion" hidden>
+                  <div class="rc-ayudas-ejemplo" aria-hidden="true">
+                    <span class="rc-ayudas-ejemplo-rotulo" data-texto="recorrido.ayudas.ejemplo.rotulo">Ejemplo</span>
+                    <div class="rc-ayudas-ejemplo-campo">
+                      <p><span id="rc-ayudas-ejemplo-inicio"></span><span id="rc-ayudas-ejemplo-texto"></span></p>
+                      <span class="rc-ayudas-ejemplo-enviar">
+                        <svg class="rc-ayudas-ejemplo-flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                          ><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg
+                        >
+                        <svg class="rc-ayudas-ejemplo-visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                          ><path d="m6 12 4 4 8-8" /></svg
+                        >
+                        <svg class="rc-ayudas-ejemplo-mano" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                          ><path
+                            d="M8 13V5a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1c-2 0-3.5-.8-4.7-2.3l-3.1-3.9A1.5 1.5 0 0 1 7.5 13l.5.5Z"
+                          /></svg
+                        >
+                      </span>
+                    </div>
+                  </div>
+                  <p
+                    class="solo-lectores"
+                    id="rc-ayudas-ejemplo-descripcion"
+                    data-texto="recorrido.ayudas.ejemplo.descripcion"
+                    >En el ejemplo, escribes «Trabajo como profesora de inglés» y pulsas Enviar.</p
+                  >
+                  <button
+                    type="button"
+                    class="rc-ayudas-saltar"
+                    id="saltar-ayudas"
+                    aria-describedby="rc-ayudas-ejemplo-descripcion"
+                    data-texto="recorrido.ayudas.ejemplo.saltar"
+                    >Ver opciones</button
+                  >
+                </div>
+                <div class="rc-ayudas-eleccion" id="rc-ayudas-eleccion" hidden>
+                  <p class="rc-ayudas-descripcion" id="rc-ayudas-descripcion"></p>
+                  <div class="rc-ayudas-opciones" id="rc-ayudas-opciones"></div>
+                </div>
+              </section>
+              <div class="rc-caja">
+                <label
+                  class="rc-caja-etiqueta"
+                  for="mensaje"
+                  id="etiqueta-mensaje"
+                  data-texto="recorrido.compositor.etiqueta"
+                  >Tu mensaje para Faro</label
+                >
+                <textarea
+                  id="mensaje"
+                  rows="1"
+                  maxlength="4000"
+                  enterkeyhint="send"
+                  autocomplete="off"
+                  aria-describedby="contador-mensaje aviso-ia-compositor ayuda-compositor"
+                ></textarea>
+                <div class="rc-caja-barra">
+                  <button type="button" class="rc-control rc-compositor-volver" id="volver-compositor" hidden
+                    ><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m12 5-5 5 5 5" /></svg
+                    ><span data-texto="recorrido.volver">Volver</span></button
+                  >
+                  <button type="button" class="rc-control" id="ampliar"
+                    ><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"
+                      ><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" /></svg
+                    ><span id="ampliar-texto" data-texto="recorrido.compositor.ampliar">Ampliar</span></button
+                  >
+                  <div class="rc-caja-envio">
+                    <span class="rc-teclas" id="rc-teclas" aria-hidden="true" data-texto="recorrido.compositor.enter"
+                      >Enter para enviar</span
+                    >
+                    <button
+                      type="submit"
+                      class="rc-enviar"
+                      aria-label="Enviar a Faro"
+                      data-texto-aria-label="recorrido.compositor.enviar"
+                      ><span data-texto="recorrido.compositor.enviar-corto">Enviar</span
+                      ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                        ><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg
+                      ></button
+                    >
+                  </div>
+                </div>
+              </div>
+              <p class="rc-contador" id="contador-mensaje"></p>
+              <p class="rc-compositor-pie"
+                ><span id="aviso-ia-compositor" data-texto="recorrido.compositor.aviso-ia"
+                  >Faro es una IA y puede equivocarse.</span
+                ><a
+                  class="rc-enlace rc-marca-traduccion"
+                  id="marca-traduccion"
+                  href="creditos.html#f-oit"
+                  data-texto="recorrido.compositor.traduccion"
+                  hidden
+                  >Títulos y tareas traducidos con IA</a
+                ><span class="solo-lectores" id="ayuda-compositor" data-texto="recorrido.compositor.teclas">
+                  Enter envía y Mayúsculas más Enter hace un salto de línea; con la escritura ampliada, Enter hace un
+                  salto de línea y Control o Comando más Enter envía.
+                </span><span class="rc-compositor-acciones"
+                  ><button
+                    type="button"
+                    class="rc-enlace rc-compositor-accion"
+                    id="abrir-ayudas"
+                    data-texto="recorrido.ayudas.boton"
+                    aria-expanded="false"
+                    aria-controls="rc-ayudas"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                      ><use href="#rc-bombilla-ayuda" /></svg
+                    >Ayuda</button
+                  ><button
+                    type="button"
+                    class="rc-enlace rc-compositor-accion"
+                    id="abrir-privacidad"
+                    data-texto="recorrido.privacidad.boton"
+                    aria-expanded="false"
+                    aria-controls="aviso-privacidad"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                      ><use href="#rc-escudo-privacidad" /></svg
+                    >Privacidad</button
+                  ></span
+                ></p
+              >
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie" inert>
+      <div class="pie-fila"
+        ><nav aria-label="Información y ayuda" data-texto-aria-label="comun.pie.nombre"
+          ><a href="creditos.html" data-texto="comun.pie.creditos">Créditos</a
+          ><a href="informacion-y-creditos.html#t-datos" data-texto="comun.pie.datos">Privacidad</a
+          ><a class="pie-accesibilidad" href="accesibilidad.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+              ><circle cx="12" cy="12" r="10.5" /><circle cx="12" cy="6.5" r="1" />
+              <path d="M6.5 9.5 12 10.5 17.5 9.5M12 10.5v3L9 18.5M12 13.5l3 5" /></svg
+            ><span data-texto="comun.pie.accesibilidad">Accesibilidad</span></a
+          ><a class="pie-instalar" href="instalar.html" data-texto="comun.pie.instalar">Instalar Faro</a></nav
+        ><p class="pie-derechos" data-texto="comun.pie.derechos">© 2026 Faro. Todos los derechos reservados.</p></div
+      >
+    </footer>
+    <dialog class="rc-dialogo rc-dialogo-pasar" id="dialogo-pasar" aria-labelledby="t-dialogo-pasar" inert>
+      <div class="rc-dialogo-cabecera">
+        <h2 id="t-dialogo-pasar" data-texto="recorrido.pasar.titulo">Pasar a otro dispositivo</h2>
+        <button
+          type="button"
+          class="rc-icono"
+          id="cerrar-pasar"
+          aria-label="Cerrar"
+          data-texto-aria-label="comun.cerrar"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg></button
+        >
+      </div>
+      <p id="pasar-aviso" data-texto="recorrido.pasar.aviso"
+        >Quien escanee el código o reciba el enlace podrá ver tu informe con tu ocupación y las tareas oficiales que has
+        elegido: el código no va cifrado. No lleva nada de lo que has escrito con tus palabras. Ese dispositivo puede
+        recordar el enlace en su historial.</p
+      >
+      <div
+        class="rc-pasar-qr"
+        id="pasar-qr"
+        role="img"
+        aria-label="Código QR con el enlace a tu informe. El mismo enlace está debajo."
+        data-texto-aria-label="recorrido.pasar.qr"
+        ><svg viewBox="0 0 1 1" shape-rendering="crispEdges" aria-hidden="true" focusable="false"
+          ><rect width="1" height="1" /><path d="" /></svg
+        ></div
+      >
+      <label for="pasar-enlace" data-texto="recorrido.pasar.enlace">O abre este enlace en el otro dispositivo</label>
+      <input id="pasar-enlace" class="rc-pasar-enlace" type="text" readonly autocomplete="off" spellcheck="false" />
+      <div class="rc-dialogo-acciones">
+        <button type="button" class="rc-boton-principal" id="pasar-copiar" data-texto="recorrido.pasar.copiar"
+          >Copiar el enlace</button
+        >
+      </div>
+      <p class="rc-pasar-estado" id="pasar-estado" role="status"></p>
+    </dialog>
+
+    <dialog
+      class="rc-dialogo"
+      id="dialogo-nueva"
+      aria-labelledby="t-dialogo-nueva"
+      aria-describedby="texto-dialogo-nueva"
+      inert
+    >
+      <form method="dialog">
+        <span class="rc-monograma" aria-hidden="true">F</span>
+        <h2 id="t-dialogo-nueva" data-texto="recorrido.nueva.titulo">Empezar de nuevo</h2>
+        <p id="texto-dialogo-nueva" data-texto="recorrido.nueva.texto"
+          >Se borrarán esta conversación y todo tu recorrido. Si prefieres, te quedas aquí y sigues cuando quieras.</p
+        >
+        <div class="rc-dialogo-acciones">
+          <button type="submit" value="seguir" class="rc-boton-secundario" data-texto="recorrido.nueva.seguir"
+            >Seguir aquí</button
+          >
+          <button
+            type="submit"
+            value="borrar"
+            id="confirmar-dialogo-nueva"
+            class="rc-boton-principal"
+            data-texto="recorrido.nueva.borrar"
+            >Empezar de nuevo</button
+          >
+        </div>
+      </form>
+    </dialog>
+    <section id="faro-version-aviso" role="status" aria-live="polite" hidden></section>
+  </body>
+</html>

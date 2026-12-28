@@ -1,0 +1,691 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { after, type TestContext, test } from 'node:test';
+import ca from '../../web/idiomas/ca.js';
+import es from '../../web/idiomas/es.js';
+import { fijarIdioma, registrarDiccionario } from '../../web/scripts/textos.js';
+import { navegador } from '../web-controles/ayudas.js';
+import { abrirEtapas, Pieza } from './etapas-doble.ts';
+
+const WEB = new URL('../../web/', import.meta.url);
+const PAGINA = readFileSync(new URL('entender-ia.html', WEB), 'utf8');
+const DESAFIO = new URL('scripts/desafio-ia.js', WEB);
+const RESULTADO = new URL('scripts/desafio-resultado.js', WEB);
+const GLOSARIO = new URL('scripts/glosario.js', WEB);
+const ETAPAS = new URL('scripts/etapas.js', WEB);
+const SITIO = new URL('scripts/sitio.js', WEB);
+const hooks = registerHooks({
+  load(url, contexto, siguiente) {
+    if (url === SITIO.href) {
+      return { format: 'module', source: '', shortCircuit: true };
+    }
+    return siguiente(url, contexto);
+  },
+});
+after(() => hooks.deregister());
+registrarDiccionario('es', es);
+registrarDiccionario('ca', ca);
+const idioma = () => import('../../web/scripts/idioma.js');
+const { PaginaIncompleta } = await import('../../web/scripts/dom.js');
+
+const CORRECTAS = ['a', 'b', 'c', 'a', 'c', 'b', 'a', 'c', 'b', 'c', 'a', 'b'];
+const PARTES = ['paso-1', 'paso-2', 'paso-3', 'paso-4', 'paso-5', 'glosario'];
+const TOTAL = CORRECTAS.length;
+const LETRAS = ['a', 'b', 'c'];
+const TERMINOS = 30;
+const IMPRESCINDIBLES = [
+  'ia',
+  'generativa',
+  'sistema',
+  'algoritmo',
+  'modelo',
+  'aprendizaje',
+  'profundo',
+  'red',
+  'lenguaje',
+  'entrenamiento',
+  'datos-entrenamiento',
+  'token',
+  'contexto',
+  'parametros',
+  'fecha-corte',
+  'multimodal',
+  'instruccion',
+  'respuesta',
+  'asistente',
+  'agente',
+  'alucinacion',
+  'sesgo',
+  'deepfake',
+  'decision',
+  'supervision',
+  'alfabetizacion',
+  'uso-general',
+  'reglamento',
+];
+const COMUNES = ['borrador', 'datos', 'patron', 'prediccion', 'transparencia', 'privacidad', 'automatizacion'];
+const REFERENCIAS = 8;
+const FALLOS_UNA_POR_PARTE = '·x······x··x';
+const FALLOS_DE_DOS_PARTES = 'xxxx········';
+const FALLOS_DOS = 'x···x·······';
+const FALLO_UNO = '··x·········';
+const FALLOS_SIETE = 'xxxxxxx·····';
+const seFalla = (partida: string, posicion: number) => partida[posicion] === 'x';
+const falladas = (partida: string) => [...partida].flatMap((marca, posicion) => (marca === 'x' ? [posicion] : []));
+
+let instancia = 0;
+let accesos: string[] = [];
+let fotogramas: ((ahora: number) => void)[] = [];
+const ACABADAS_MS = 5000;
+
+function pintarFotogramas() {
+  while (fotogramas.length > 0) {
+    const pendientes = fotogramas;
+    fotogramas = [];
+    for (const fotograma of pendientes) {
+      fotograma(performance.now() + ACABADAS_MS);
+    }
+  }
+}
+
+class Boton extends Pieza {
+  click() {
+    this.dispatchEvent(new Event('click', { cancelable: true }));
+  }
+}
+
+function vigilarAlmacenes(t: TestContext) {
+  const vigilado = (nombre: string) =>
+    new Proxy(
+      {},
+      {
+        get: (_, propiedad) => {
+          accesos.push(`${nombre}.${String(propiedad)}`);
+          return () => null;
+        },
+      },
+    );
+  Object.defineProperty(globalThis.document, 'cookie', {
+    configurable: true,
+    get: () => {
+      accesos.push('cookie');
+      return '';
+    },
+    set: () => accesos.push('cookie='),
+  });
+  navegador(t, {
+    localStorage: vigilado('localStorage'),
+    sessionStorage: vigilado('sessionStorage'),
+    indexedDB: vigilado('indexedDB'),
+  });
+}
+
+function prepararDibujo(t: TestContext, ventana: EventTarget, menosMovimiento: boolean) {
+  const estilo = () => {
+    const variables = new Map<string, string>();
+    return { variables, setProperty: (nombre: string, valor: string) => variables.set(nombre, valor) };
+  };
+  Object.assign(globalThis.document, {
+    createElement: (etiqueta: string) =>
+      Object.assign(etiqueta === 'button' ? new Boton(etiqueta) : new Pieza(etiqueta), { style: estilo() }),
+    createElementNS: (_espacio: string, etiqueta: string) => new Pieza(etiqueta),
+  });
+  Object.assign(ventana, { matchMedia: () => ({ matches: menosMovimiento }) });
+  navegador(t, {
+    HTMLButtonElement: Boton,
+    requestAnimationFrame: (fotograma: (ahora: number) => void) => fotogramas.push(fotograma),
+  });
+}
+
+async function abrirDesafio(t: TestContext, { menosMovimiento = false } = {}) {
+  fijarIdioma('es');
+  const pagina = abrirEtapas(t, PAGINA);
+  accesos = [];
+  fotogramas = [];
+  vigilarAlmacenes(t);
+  prepararDibujo(t, pagina.ventana, menosMovimiento);
+  await import(`${DESAFIO.href}?guia=${++instancia}`);
+  const juego = pagina.raiz.querySelector('[data-desafio-juego]') as Pieza;
+  const lista = pagina.raiz.querySelector('[data-desafio-lista]') as Pieza;
+  const de = (selector: string) => juego.querySelector(selector) as Pieza;
+  return {
+    pagina,
+    juego,
+    lista,
+    de,
+    botones: () => juego.querySelectorAll('.desafio-opcion') as Pieza[],
+    boton: (letra: string) => juego.querySelector(`.desafio-opcion[data-opcion="${letra}"]`) as Pieza,
+    siguiente: () => juego.querySelectorAll('.boton-accion')[0] as Pieza,
+    repetir: () => juego.querySelectorAll('.boton-accion')[1] as Pieza,
+  };
+}
+type Desafio = Awaited<ReturnType<typeof abrirDesafio>>;
+const pulsar = (pieza: Pieza | undefined) => pieza?.dispatchEvent(new Event('click', { cancelable: true }));
+const otraLetra = (letra: string) => (letra === 'a' ? 'b' : 'a');
+
+function jugar(desafio: Desafio, partida = '') {
+  for (const [posicion, correcta] of CORRECTAS.entries()) {
+    pulsar(desafio.boton(seFalla(partida, posicion) ? otraLetra(correcta) : correcta));
+    pulsar(desafio.siguiente());
+  }
+}
+
+type Enlace = Pieza & { href?: string };
+const nombreDe = (id: string) => es[`entender-ia.etapa.${PARTES.indexOf(id) + 1}`];
+
+function filasPorParte(desafio: Desafio): string[] {
+  return desafio.de('.desafio-partes').children.map((fila) => {
+    const nombre = fila.querySelector('.desafio-parte-nombre') as Enlace;
+    const puntos = fila.querySelector('.desafio-puntos') as Pieza;
+    assert.equal(puntos.getAttribute('aria-hidden'), 'true');
+    const marcas = puntos.children.map((punto) => (punto.classList.contains('es-acierto') ? '✓' : '✗')).join('');
+    const cuenta = fila.querySelector('.desafio-parte-cuenta')?.textContent;
+    const repasar = fila.querySelector('.desafio-repasar') as Enlace | null;
+    const final = repasar
+      ? `${repasar.textContent} ${repasar.href}`
+      : fila.querySelector('.desafio-parte-bien')?.textContent;
+    return `${nombre.href} ${nombre.textContent} · ${marcas} · ${cuenta} · ${final}`;
+  });
+}
+
+function revisadas(desafio: Desafio): string[][] {
+  const lista = desafio.de('.desafio-revision ol');
+  return lista.children.map((fila) => fila.children.map((linea) => linea.textContent));
+}
+
+function revisionDe(posicion: number): string[] {
+  const numero = posicion + 1;
+  const correcta = CORRECTAS[posicion] ?? '';
+  return [
+    es[`entender-ia.desafio.${numero}.pregunta`] ?? '',
+    `${es['entender-ia.desafio.marca.tuya']}: ${es[`entender-ia.desafio.${numero}.${otraLetra(correcta)}`]}`,
+    `${es['entender-ia.desafio.marca.correcta']}: ${es[`entender-ia.desafio.${numero}.${correcta}`]}`,
+    es[`entender-ia.desafio.${numero}.${correcta}.porque`] ?? '',
+  ];
+}
+
+test('el HTML trae doce situaciones con tres opciones, una sola correcta, su porqué y la parte que repasar', () => {
+  const pagina = PAGINA;
+  const situaciones = [...pagina.matchAll(/<li\s+class="desafio-situacion"[\s\S]*?<\/details>/g)].map(
+    ([trozo]) => trozo,
+  );
+  assert.equal(situaciones.length, TOTAL);
+  for (const [posicion, trozo] of situaciones.entries()) {
+    const numero = posicion + 1;
+    assert.deepEqual(
+      [...trozo.matchAll(/data-opcion="(\w)"/g)].map(([, letra]) => letra),
+      ['a', 'b', 'c'],
+      `${numero}`,
+    );
+    assert.deepEqual(
+      [...trozo.matchAll(/data-opcion="(\w)"\s+data-correcta/g)].map(([, letra]) => letra),
+      [CORRECTAS[posicion]],
+    );
+    const veredictos = [...trozo.matchAll(/data-texto="entender-ia\.desafio\.(correcto|incorrecto)"/g)].map(
+      ([, v]) => v,
+    );
+    assert.deepEqual(
+      veredictos,
+      ['a', 'b', 'c'].map((letra) => (letra === CORRECTAS[posicion] ? 'correcto' : 'incorrecto')),
+    );
+    const repaso = trozo.match(/data-repaso="([\w-]+)"/)?.[1];
+    assert.ok(repaso && PARTES.includes(repaso), `${numero}: ${repaso}`);
+  }
+  for (const letra of ['a', 'b', 'c']) {
+    assert.equal(CORRECTAS.filter((correcta) => correcta === letra).length, TOTAL / LETRAS.length);
+  }
+  assert.match(
+    pagina,
+    /<details>\s*<summary data-texto="entender-ia\.desafio\.ver-respuesta"/,
+    'sin JavaScript, se lee',
+  );
+  assert.match(pagina, /<noscript[\s>]/);
+});
+
+test('con JavaScript, el desafío sustituye a la lista: un fieldset con botones, la pregunta 1 y nada respondido', async (t) => {
+  const { juego, lista, de, botones, siguiente } = await abrirDesafio(t);
+  assert.equal(lista.hidden, true);
+  assert.equal(juego.hidden, false);
+  assert.equal(de('.desafio-progreso').textContent, 'Pregunta 1 de 12');
+  assert.equal(de('fieldset legend h3').textContent, es['entender-ia.desafio.1.pregunta']);
+  assert.deepEqual(
+    botones().map((boton) => boton.dataset.letra),
+    LETRAS,
+  );
+  const porOpcion = (una: Pieza, otra: Pieza) => (una.dataset.opcion ?? '').localeCompare(otra.dataset.opcion ?? '');
+  assert.deepEqual(
+    [...botones()]
+      .sort(porOpcion)
+      .map((boton) => [
+        boton.tagName,
+        (boton as unknown as { type: string }).type,
+        boton.dataset.opcion,
+        boton.textContent,
+      ]),
+    LETRAS.map((letra) => ['BUTTON', 'button', letra, es[`entender-ia.desafio.1.${letra}`]]),
+  );
+  assert.equal(de('.desafio-explicacion').getAttribute('aria-live'), 'polite');
+  assert.equal(de('.desafio-explicacion').children.length, 0);
+  assert.equal(siguiente().hidden, true);
+});
+
+test('las opciones salen barajadas; A, B y C (o 1, 2 y 3) eligen por posición y el foco pasa a «Siguiente»', async (t) => {
+  t.mock.method(Math, 'random', () => 0);
+  const desafio = await abrirDesafio(t);
+  assert.deepEqual(
+    desafio.botones().map((boton) => boton.dataset.opcion),
+    ['b', 'c', 'a'],
+  );
+  assert.deepEqual(
+    desafio.botones().map((boton) => boton.dataset.letra),
+    LETRAS,
+  );
+  const tecla = (key: string, modificadores = {}) => {
+    const evento = Object.assign(new Event('keydown', { cancelable: true }), { key, ...modificadores });
+    desafio.juego.dispatchEvent(evento);
+    return evento.defaultPrevented;
+  };
+  assert.equal(tecla('a', { ctrlKey: true }), false);
+  assert.equal(
+    desafio.botones().some((boton) => boton.hasAttribute('aria-disabled')),
+    false,
+  );
+  assert.equal(tecla('C'), true);
+  assert.ok(desafio.boton('a').classList.contains('es-correcta'));
+  assert.ok(
+    desafio
+      .boton('a')
+      .querySelectorAll('.solo-lectores')
+      .some((pieza) => pieza.textContent === 'Tu respuesta'),
+  );
+  assert.equal(Pieza.enfocado?.pieza, desafio.siguiente(), 'al responder, el foco va a «Siguiente»');
+  assert.deepEqual(Pieza.enfocado?.opciones, { preventScroll: true });
+  assert.equal(tecla('1'), false);
+  pulsar(desafio.siguiente());
+  assert.equal(tecla('2'), true);
+  assert.ok(desafio.boton('c').classList.contains('es-incorrecta'));
+  assert.ok(desafio.boton('b').classList.contains('es-correcta'));
+});
+
+test('al acertar, la opción se pinta en verde con ✓, se explica por qué y las opciones quedan bloqueadas', async (t) => {
+  const { de, boton, botones, siguiente } = await abrirDesafio(t);
+  pulsar(boton('a'));
+  assert.ok(boton('a').classList.contains('es-correcta'));
+  assert.equal(boton('a').querySelector('.desafio-marca')?.textContent, '✓');
+  assert.equal(boton('a').querySelector('.desafio-marca')?.getAttribute('aria-hidden'), 'true');
+  assert.deepEqual(
+    boton('a')
+      .querySelectorAll('.solo-lectores')
+      .map((pieza) => pieza.textContent),
+    ['Correcta', 'Tu respuesta'],
+  );
+  assert.ok(botones().every((otro) => otro.getAttribute('aria-disabled') === 'true'));
+  assert.ok(!boton('b').classList.contains('es-incorrecta') && !boton('b').querySelector('.desafio-marca'));
+  const explicacion = de('.desafio-explicacion p');
+  assert.ok(explicacion.classList.contains('es-correcta'));
+  assert.equal(explicacion.textContent, `Correcto. ${es['entender-ia.desafio.1.a.porque']}`);
+  assert.equal(siguiente().hidden, false);
+  assert.equal(siguiente().textContent, 'Siguiente pregunta');
+  pulsar(boton('b'));
+  assert.ok(!boton('b').classList.contains('es-incorrecta'));
+  assert.equal(de('.desafio-explicacion p').textContent, `Correcto. ${es['entender-ia.desafio.1.a.porque']}`);
+});
+
+test('al fallar, la elegida se pinta en rojo con ✗ y la correcta en verde con ✓, con su palabra para lectores', async (t) => {
+  const { de, boton } = await abrirDesafio(t);
+  pulsar(boton('b'));
+  assert.ok(boton('b').classList.contains('es-incorrecta'));
+  assert.equal(boton('b').querySelector('.desafio-marca')?.textContent, '✗');
+  assert.deepEqual(
+    boton('b')
+      .querySelectorAll('.solo-lectores')
+      .map((pieza) => pieza.textContent),
+    ['Incorrecta', 'Tu respuesta'],
+  );
+  assert.ok(boton('a').classList.contains('es-correcta'));
+  assert.deepEqual(
+    boton('a')
+      .querySelectorAll('.solo-lectores')
+      .map((pieza) => pieza.textContent),
+    ['Correcta'],
+  );
+  assert.ok(!boton('c').classList.contains('es-correcta') && !boton('c').classList.contains('es-incorrecta'));
+  const explicacion = de('.desafio-explicacion p');
+  assert.ok(explicacion.classList.contains('es-incorrecta'));
+  assert.equal(explicacion.textContent, `No es correcto. ${es['entender-ia.desafio.1.b.porque']}`);
+});
+
+test('«Siguiente pregunta» solo avanza tras responder, lleva el foco al enunciado sin saltos y la región se conserva', async (t) => {
+  const { de, boton, siguiente } = await abrirDesafio(t);
+  const region = de('.desafio-explicacion');
+  pulsar(siguiente());
+  assert.equal(de('.desafio-progreso').textContent, 'Pregunta 1 de 12', 'sin responder no se avanza');
+  pulsar(boton('a'));
+  pulsar(siguiente());
+  assert.equal(de('.desafio-progreso').textContent, 'Pregunta 2 de 12');
+  assert.equal(de('fieldset legend h3').textContent, es['entender-ia.desafio.2.pregunta']);
+  assert.equal(Pieza.enfocado?.pieza, de('fieldset legend h3'));
+  assert.deepEqual(Pieza.enfocado?.opciones, { preventScroll: true });
+  assert.equal(de('.desafio-explicacion'), region, 'la región aria-live es la misma de antes');
+  assert.equal(region.children.length, 0);
+  assert.equal(siguiente().hidden, true);
+});
+
+const cifraLeida = (desafio: Desafio) => desafio.de('.desafio-resultado-texto .solo-lectores').textContent;
+
+test('al final: «N de 12», cada parte con sus aciertos y qué releer con su enlace; el foco va al resultado', async (t) => {
+  const desafio = await abrirDesafio(t);
+  for (const [posicion, correcta] of CORRECTAS.entries()) {
+    pulsar(desafio.boton(seFalla(FALLOS_UNA_POR_PARTE, posicion) ? otraLetra(correcta) : correcta));
+    if (posicion === TOTAL - 1) {
+      assert.equal(desafio.siguiente().textContent, 'Ver el resultado');
+    }
+    pulsar(desafio.siguiente());
+  }
+  const resultado = desafio.de('.desafio-resultado');
+  assert.equal(resultado.hidden, false);
+  assert.equal(desafio.de('.desafio-pregunta').hidden, true);
+  assert.equal(desafio.de('.desafio-resultado-titulo').textContent, es['entender-ia.desafio.resultado.titulo']);
+  assert.equal(cifraLeida(desafio), '9 de 12');
+  assert.equal(desafio.de('.desafio-anillo').getAttribute('aria-hidden'), 'true');
+  assert.equal(desafio.de('.desafio-titular').textContent, es['entender-ia.desafio.titular.alto']);
+  assert.equal(desafio.de('.desafio-valoracion').textContent, es['entender-ia.desafio.bien']);
+  assert.deepEqual(
+    desafio.de('.desafio-cifras').children.map((cifra) => cifra.children.map((pieza) => pieza.textContent)),
+    [
+      ['9', 'Aciertos'],
+      ['3', 'Fallos'],
+      ['75 %', 'Porcentaje'],
+    ],
+  );
+  assert.deepEqual(filasPorParte(desafio), [
+    `#paso-1 ${nombreDe('paso-1')} · ✓✗✓ · 2 de 3 · Repasar #paso-1`,
+    `#paso-2 ${nombreDe('paso-2')} · ✓✓ · 2 de 2 · ✓`,
+    `#paso-3 ${nombreDe('paso-3')} · ✓✓ · 2 de 2 · ✓`,
+    `#paso-4 ${nombreDe('paso-4')} · ✓✗✓ · 2 de 3 · Repasar #paso-4`,
+    `#paso-5 ${nombreDe('paso-5')} · ✓ · 1 de 1 · ✓`,
+    `#glosario ${nombreDe('glosario')} · ✗ · 0 de 1 · Repasar #glosario`,
+  ]);
+  const revision = desafio.de('.desafio-revision');
+  assert.equal(revision.hidden, false);
+  assert.equal(revision.querySelector('summary')?.textContent, `${es['entender-ia.desafio.revision']} (3 preguntas)`);
+  assert.deepEqual(revisadas(desafio), falladas(FALLOS_UNA_POR_PARTE).map(revisionDe));
+  assert.equal(Pieza.enfocado?.pieza, resultado);
+  pintarFotogramas();
+  assert.equal(desafio.de('.desafio-anillo-numero').textContent, '9');
+  assert.equal(desafio.de('.desafio-anillo-parte').getAttribute('stroke-dasharray'), '75 25');
+  assert.equal(desafio.de('.desafio-confeti').children.length, 0);
+});
+
+test('el recuento agrupa las preguntas de una misma parte y cambia el titular y la valoración', async (t) => {
+  const desafio = await abrirDesafio(t);
+  jugar(desafio, FALLOS_DE_DOS_PARTES);
+  assert.equal(cifraLeida(desafio), '8 de 12');
+  assert.equal(desafio.de('.desafio-titular').textContent, es['entender-ia.desafio.titular.medio']);
+  assert.equal(desafio.de('.desafio-valoracion').textContent, es['entender-ia.desafio.repasar']);
+  assert.deepEqual(filasPorParte(desafio), [
+    `#paso-1 ${nombreDe('paso-1')} · ✗✗✗ · 0 de 3 · Repasar #paso-1`,
+    `#paso-2 ${nombreDe('paso-2')} · ✗✓ · 1 de 2 · Repasar #paso-2`,
+    `#paso-3 ${nombreDe('paso-3')} · ✓✓ · 2 de 2 · ✓`,
+    `#paso-4 ${nombreDe('paso-4')} · ✓✓✓ · 3 de 3 · ✓`,
+    `#paso-5 ${nombreDe('paso-5')} · ✓ · 1 de 1 · ✓`,
+    `#glosario ${nombreDe('glosario')} · ✓ · 1 de 1 · ✓`,
+  ]);
+  assert.equal(
+    desafio.de('.desafio-revision summary').textContent,
+    `${es['entender-ia.desafio.revision']} (4 preguntas)`,
+  );
+  pulsar(desafio.repetir());
+  jugar(desafio, FALLOS_SIETE);
+  assert.equal(cifraLeida(desafio), '5 de 12');
+  assert.equal(desafio.de('.desafio-titular').textContent, es['entender-ia.desafio.titular.bajo']);
+  assert.equal(desafio.de('.desafio-valoracion').textContent, es['entender-ia.desafio.repasar']);
+});
+
+test('«Volver a empezar» reinicia: pregunta 1, sin aciertos ni fallos; y con todas bien no hay nada que releer', async (t) => {
+  const desafio = await abrirDesafio(t, { menosMovimiento: true });
+  jugar(desafio, FALLOS_DOS);
+  assert.equal(cifraLeida(desafio), '10 de 12');
+  assert.equal(
+    desafio.de('.desafio-revision summary').textContent,
+    `${es['entender-ia.desafio.revision']} (2 preguntas)`,
+  );
+  pulsar(desafio.repetir());
+  assert.equal(desafio.de('.desafio-resultado').hidden, true);
+  assert.equal(desafio.de('.desafio-pregunta').hidden, false);
+  assert.equal(desafio.de('.desafio-progreso').textContent, 'Pregunta 1 de 12');
+  assert.ok(desafio.botones().every((boton) => !boton.hasAttribute('aria-disabled')));
+  assert.equal(Pieza.enfocado?.pieza, desafio.de('fieldset legend h3'));
+  jugar(desafio);
+  assert.equal(cifraLeida(desafio), '12 de 12');
+  assert.ok(desafio.de('.desafio-resultado').classList.contains('es-pleno'));
+  assert.equal(desafio.de('.desafio-titular').textContent, es['entender-ia.desafio.titular.pleno']);
+  assert.equal(desafio.de('.desafio-valoracion').textContent, es['entender-ia.desafio.todas']);
+  assert.equal(desafio.de('.desafio-repasar'), null);
+  assert.ok(filasPorParte(desafio).every((fila) => fila.endsWith(' · ✓')));
+  assert.equal(desafio.de('.desafio-revision').hidden, true);
+  assert.deepEqual(revisadas(desafio), []);
+  pintarFotogramas();
+  assert.equal(desafio.de('.desafio-anillo-numero').textContent, '12');
+  assert.equal(desafio.de('.desafio-anillo-parte').getAttribute('stroke-dasharray'), '100 0');
+  assert.equal(desafio.de('.desafio-confeti').children.length, 0);
+});
+
+test('con un pleno y movimiento, la cifra cuenta hasta 12 y sale el confeti', async (t) => {
+  const desafio = await abrirDesafio(t);
+  jugar(desafio);
+  assert.equal(desafio.de('.desafio-confeti').children.length, 0, 'antes del primer fotograma, nada');
+  pintarFotogramas();
+  assert.equal(desafio.de('.desafio-anillo-numero').textContent, '12');
+  assert.ok(desafio.de('.desafio-confeti').children.length > 0);
+  assert.equal(desafio.de('.desafio-confeti').closest('.desafio-anillo')?.getAttribute('aria-hidden'), 'true');
+});
+
+test('no guarda nada: ni localStorage, ni sessionStorage, ni IndexedDB, ni cookies, ni red', async (t) => {
+  const desafio = await abrirDesafio(t);
+  jugar(desafio, FALLO_UNO);
+  pulsar(desafio.repetir());
+  jugar(desafio);
+  pintarFotogramas();
+  assert.deepEqual(accesos, []);
+  for (const guion of [DESAFIO, RESULTADO]) {
+    const codigo = readFileSync(guion, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    assert.doesNotMatch(
+      codigo,
+      /localStorage|sessionStorage|indexedDB|cookie|fetch\(|XMLHttpRequest|sendBeacon|setTimeout|setInterval/,
+      guion.pathname,
+    );
+  }
+});
+
+test('el desafío ya pintado cambia de idioma con la página', async (t) => {
+  const desafio = await abrirDesafio(t);
+  pulsar(desafio.boton('c'));
+  fijarIdioma('ca');
+  (await idioma()).reescribirTextos();
+  assert.equal(desafio.de('.desafio-progreso').textContent, 'Pregunta 1 de 12');
+  assert.equal(desafio.de('fieldset legend h3').textContent, ca['entender-ia.desafio.1.pregunta']);
+  assert.equal(
+    desafio.de('.desafio-explicacion p').textContent,
+    `No és correcte. ${ca['entender-ia.desafio.1.c.porque']}`,
+  );
+  assert.equal(desafio.siguiente().textContent, ca['entender-ia.desafio.siguiente']);
+  fijarIdioma('es');
+});
+
+test('una situación sin respuesta correcta no cumple el contrato: falla y la lista se queda', async (t) => {
+  const roto = PAGINA.replace(/data-opcion="a" data-correcta/, 'data-opcion="a"');
+  fijarIdioma('es');
+  const pagina = abrirEtapas(t, roto);
+  await assert.rejects(import(`${DESAFIO.href}?guia=${++instancia}`), PaginaIncompleta);
+  assert.equal((pagina.raiz.querySelector('[data-desafio-lista]') as Pieza).hidden, false);
+  assert.equal((pagina.raiz.querySelector('[data-desafio-juego]') as Pieza).hidden, true);
+});
+
+test('etapas.js en la guía: un data-etapas-inicial que no es de ninguna etapa no cumple el contrato y deja la página entera', async (t) => {
+  const { contenedor } = abrirEtapas(t, PAGINA);
+  contenedor.dataset.etapasInicial = 'ninguna';
+  await assert.rejects(import(`${ETAPAS.href}?inicial=${++instancia}`), { name: 'PaginaIncompleta' });
+  assert.equal(contenedor.classList.contains('etapas--activas'), false);
+});
+
+const terminos = (raiz: Pieza) =>
+  (raiz.querySelector('[data-glosario]') as Pieza).children.map(
+    (entrada) => entrada.querySelector('dt')?.textContent ?? '',
+  );
+const idsDe = (raiz: Pieza) => (raiz.querySelector('[data-glosario]') as Pieza).children.map((entrada) => entrada.id);
+
+test('el glosario es una pestaña con una sola lista de 30 términos de la jerga de la IA, sin grupos', (t) => {
+  const { raiz, porId } = abrirEtapas(t, PAGINA);
+  const glosario = porId('glosario');
+  assert.ok(glosario.hasAttribute('data-etapa'));
+  assert.equal(glosario.querySelectorAll('[data-glosario]').length, 1);
+  assert.equal(glosario.querySelectorAll('.glosario-indice, .glosario-tema').length, 0, 'sin índice ni temas');
+  const entradas = idsDe(raiz);
+  assert.equal(entradas.length, TERMINOS);
+  for (const id of IMPRESCINDIBLES) {
+    assert.ok(entradas.includes(`termino-${id}`), id);
+  }
+  for (const comun of COMUNES) {
+    assert.ok(!entradas.includes(`termino-${comun}`), comun);
+  }
+  assert.equal(es['entender-ia.glosario.contexto.termino'], 'Contexto (ventana de contexto)');
+  for (const entrada of glosario.querySelectorAll('.glosario-entrada')) {
+    const claves = entrada.querySelectorAll('dd p').map((parrafo) => parrafo.dataset.texto ?? '');
+    assert.match(claves[0] ?? '', /\.definicion$/, entrada.id);
+    assert.match(claves[1] ?? '', /\.ejemplo$/, entrada.id);
+    assert.ok(es[claves[1] ?? '']?.startsWith('Ejemplo: '), entrada.id);
+    assert.ok(ca[claves[1] ?? '']?.startsWith('Exemple: '), entrada.id);
+    assert.equal(entrada.querySelectorAll('a').length, 0, entrada.id);
+  }
+  const enlazados = (raiz.querySelectorAll('a') as Pieza[])
+    .map((enlace) => enlace.getAttribute('href') ?? '')
+    .filter((destino) => destino.startsWith('#termino-'));
+  assert.ok(enlazados.length > 0);
+  for (const destino of enlazados) {
+    assert.ok(entradas.includes(destino.slice(1)), destino);
+  }
+  const ingles = glosario.querySelectorAll('dt [lang="en"], dt[lang="en"]').map((pieza) => pieza.textContent);
+  assert.deepEqual(ingles.sort(), [
+    'AI Act',
+    'Deepfake',
+    'LLM',
+    'Output',
+    'Prompt',
+    'chatbot',
+    'deep learning',
+    'knowledge cutoff',
+    'machine learning',
+  ]);
+});
+
+test('en castellano el HTML ya está en orden alfabético; en catalán se reordena con el orden alfabético catalán', async (t) => {
+  const { raiz } = abrirEtapas(t, PAGINA);
+  const ordenado = (lista: string[], idioma: string) =>
+    [...lista].sort(new Intl.Collator(idioma, { sensitivity: 'base' }).compare);
+  assert.deepEqual(terminos(raiz), ordenado(terminos(raiz), 'es'));
+  const idsAntes = idsDe(raiz);
+  fijarIdioma('es');
+  await import(`${GLOSARIO.href}?guia=${++instancia}`);
+  assert.deepEqual(idsDe(raiz), idsAntes, 'en castellano no se mueve nada');
+  const { cambiarIdioma } = await idioma();
+  await cambiarIdioma('ca');
+  const enCatalan = terminos(raiz);
+  assert.deepEqual(enCatalan, ordenado(enCatalan, 'ca'));
+  assert.ok(enCatalan.includes('Xarxa neuronal') && enCatalan.includes('Biaix algorítmic'));
+  assert.ok(idsDe(raiz).indexOf('termino-sesgo') < idsAntes.indexOf('termino-sesgo'), '«Biaix» sube con la B');
+  assert.deepEqual([...idsDe(raiz)].sort(), [...idsAntes].sort(), 'mismas entradas, otro orden');
+  await cambiarIdioma('es');
+  assert.deepEqual(idsDe(raiz), idsAntes, 'de vuelta al castellano, el orden de partida');
+});
+
+function clavesUsadas(): Set<string> {
+  const usadas = new Set([...PAGINA.matchAll(/data-texto(?:-[\w-]+)?="([^"]+)"/g)].map(([, clave]) => clave ?? ''));
+  for (const archivo of [
+    'scripts/desafio-ia.js',
+    'scripts/desafio-resultado.js',
+    'scripts/ejemplo-ia.js',
+    'scripts/etapas.js',
+  ]) {
+    for (const [, clave] of readFileSync(new URL(archivo, WEB), 'utf8').matchAll(/'(entender-ia\.[\w.-]+)'/g)) {
+      usadas.add(clave ?? '');
+    }
+  }
+  for (const [, clave] of PAGINA.matchAll(/data-(?:repaso-texto|etapas-clave-[\w]+)="([^"]+)"/g)) {
+    usadas.add(clave ?? '');
+  }
+  return usadas;
+}
+
+test('cada clave de la guía existe en castellano y en catalán, con los mismos marcadores, y no sobra ninguna', () => {
+  const usadas = clavesUsadas();
+  for (const clave of Object.keys(es).filter((clave) =>
+    /^entender-ia\.ejemplo\.\d\.(frase|palabra\.\d)$/.test(clave),
+  )) {
+    usadas.add(clave);
+  }
+  const marcas = (texto: string) => [...texto.matchAll(/\{\w+\}/g)].map(([marca]) => marca).sort();
+  for (const clave of usadas) {
+    assert.ok(es[clave]?.trim(), `ES ${clave}`);
+    assert.ok(ca[clave]?.trim(), `CA ${clave}`);
+    assert.deepEqual(marcas(es[clave] ?? ''), marcas(ca[clave] ?? ''), clave);
+  }
+  const sobrantes = Object.keys(es).filter((clave) => clave.startsWith('entender-ia.') && !usadas.has(clave));
+  assert.deepEqual(sobrantes, []);
+});
+
+test('el HTML lleva escrito el castellano de cada clave, para leerse sin JavaScript', () => {
+  for (const [, clave, contenido] of PAGINA.matchAll(/data-texto="(entender-ia\.[\w.-]+)"[^>]*>([^<{]+)</g)) {
+    const escrito = (contenido ?? '').replace(/\s+/g, ' ').trim();
+    const esperado = (es[clave ?? ''] ?? '').split('{')[0]?.replace(/\s+/g, ' ').trim() ?? '';
+    assert.ok(esperado.startsWith(escrito) || escrito.startsWith(esperado), `${clave}: «${escrito}»`);
+  }
+});
+
+test('la guía dice «spam», no dice que la IA «suele fallar» y no contiene ninguna frase prohibida', () => {
+  const textos = [
+    PAGINA,
+    ...Object.entries({ ...es, ...ca })
+      .filter(([clave]) => clave.startsWith('entender-ia.'))
+      .map(([, v]) => v),
+  ].join('\n');
+  for (const prohibido of [
+    /correo no deseado/i,
+    /no deseados?/i,
+    /correo basura/i,
+    /correu brossa/i,
+    /herramienta potente/i,
+    /sabe más que tú/i,
+    /eina potent/i,
+    /en sap més que tu/i,
+    /suele fallar/i,
+    /sol fallar/i,
+    /AI4K12/i,
+    /que sepa lo suficiente/i,
+  ]) {
+    assert.doesNotMatch(textos, prohibido);
+  }
+  assert.match(es['entender-ia.p1.ley'] ?? '', /que la crean o la usan que ayuden a su personal a entenderla/);
+});
+
+test('las referencias: ocho, con el artículo 14 del Reglamento y sin citas sueltas', () => {
+  const referencias = [...PAGINA.matchAll(/<li id="ref-(\d+)"/g)].map(([, n]) => Number(n));
+  assert.deepEqual(
+    referencias,
+    Array.from({ length: REFERENCIAS }, (_, posicion) => posicion + 1),
+  );
+  assert.match(es['entender-ia.referencia.5'] ?? '', /Artículos 3\.1, 4, 14 y 113/);
+  const vigenteEs = /Los artículos 4 y 113 se citan con la redacción que les da el Reglamento \(UE\) 2026\/1744/;
+  const vigenteCa = /Els articles 4 i 113 es citen amb la redacció que els dona el Reglament \(UE\) 2026\/1744/;
+  assert.match(es['entender-ia.referencia.5'] ?? '', vigenteEs);
+  assert.match(ca['entender-ia.referencia.5'] ?? '', vigenteCa);
+  assert.match(PAGINA.replace(/\s+/g, ' '), vigenteEs);
+  assert.match(PAGINA, /<li id="ref-5".*?href="https:\/\/eur-lex\.europa\.eu\/eli\/reg\/2026\/1744\/oj".*?<\/li/s);
+  const citadas = new Set([...PAGINA.matchAll(/href="#ref-(\d+)"/g)].map(([, n]) => Number(n)));
+  assert.deepEqual(
+    [...citadas].sort((a, b) => a - b),
+    referencias,
+    'cada referencia se cita y cada cita existe',
+  );
+});

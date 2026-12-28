@@ -1,0 +1,12 @@
+export const RUTA_SOCIOS = '/api/socios/v1';
+export const RUTA_CONSULTAR_INVITACION = `${RUTA_SOCIOS}/invitacion/consultar`;
+export const RUTA_ACTIVAR_INVITACION = `${RUTA_SOCIOS}/invitacion/activar`;
+export const RUTA_TOKEN = `${RUTA_SOCIOS}/token`;
+export const RUTA_REVOCAR = `${RUTA_SOCIOS}/revocar`;
+export const RUTA_INTROSPECCION = `${RUTA_SOCIOS}/introspeccion`;
+export const RUTA_CONSULTAS = `${RUTA_SOCIOS}/consultas`;
+const MINUTOS_DE_VIDA_DEL_TOKEN = 15;
+const SEGUNDOS_POR_MINUTO = 60;
+export const VIDA_DEL_TOKEN_S = MINUTOS_DE_VIDA_DEL_TOKEN * SEGUNDOS_POR_MINUTO;
+export const AMBITO_DE_LECTURA = 'faro.lectura';
+export const TIPO_DE_TOKEN = 'Bearer';

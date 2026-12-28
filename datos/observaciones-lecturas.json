@@ -1,0 +1,2218 @@
+{
+  "catalogo_sha256": "2a965d6e146acfb7bde887c4db00a39057090c0d58db9794238a77a19a53a6e6",
+  "objetivos": [
+    {
+      "campo": "enlace",
+      "estado": "no_aplica_consulta_remota",
+      "id": "que-es-la-ia-generativa",
+      "objetivo": "que-es-la-ia-generativa:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": null,
+      "url": "entender-ia.html"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "usar-la-ia-en-el",
+      "objetivo": "usar-la-ia-en-el:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:28.682346+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "88d7aa5eead9b863c768513e5e2327e0610fcff59ffdd412d861b2a9d05939e1",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 4511,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 7,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "88587ba1c0d08aa25886c6e9a2d49278def4cec83dd31b5f6662280e52306723"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aepd.es/guias/recomendaciones-ia-aepd.pdf",
+        "url_final": "https://www.aepd.es/guias/recomendaciones-ia-aepd.pdf",
+        "vence_utc": "2027-01-02T18:06:28.682346+00:00"
+      },
+      "url": "https://www.aepd.es/guias/recomendaciones-ia-aepd.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "introduccion-ia-lectura-facil-plena-inclusion",
+      "objetivo": "introduccion-ia-lectura-facil-plena-inclusion:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:28.964471+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "476ab7aaf440cf73c6fb2b6f901cd9f0aa6be8e6f94f953d095bfff2387393d3",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://plenainclusioncyl.org/wp-content/uploads/2026/07/Introduccion-a-la-Inteligencia-artificial-ManualLF.pdf",
+        "url_final": "https://plenainclusioncyl.org/wp-content/uploads/2026/07/Introduccion-a-la-Inteligencia-artificial-ManualLF.pdf",
+        "vence_utc": "2027-01-02T18:06:28.964471+00:00"
+      },
+      "url": "https://plenainclusioncyl.org/wp-content/uploads/2026/07/Introduccion-a-la-Inteligencia-artificial-ManualLF.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "detectar-y-reducir-alucinaciones-ia",
+      "objetivo": "detectar-y-reducir-alucinaciones-ia:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:29.360188+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=UTF-8",
+        "cuerpo_sha256": "e33c9c938fd3a87079a1fc9edad7f3d440d81810f0effefcf8c5793869aa43bc",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ehu.eus/es/web/adimen-artifiziala/c%C3%B3mo-detectar-y-reducir-alucinaciones",
+        "url_final": "https://www.ehu.eus/es/web/adimen-artifiziala/c%C3%B3mo-detectar-y-reducir-alucinaciones",
+        "vence_utc": "2027-01-02T18:06:29.360188+00:00"
+      },
+      "url": "https://www.ehu.eus/es/web/adimen-artifiziala/c%C3%B3mo-detectar-y-reducir-alucinaciones"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "xatejar-amb-la-ia-agencia-ciberseguretat",
+      "objetivo": "xatejar-amb-la-ia-agencia-ciberseguretat:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:30.119018+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "e46208ce7aaa9346a3a5111654c0e05a3377da576db01044e54d9665fe2485dc",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/xatejar-amb-la-IA",
+        "url_final": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/xatejar-amb-la-IA",
+        "vence_utc": "2027-01-02T18:06:30.119018+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/xatejar-amb-la-IA"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "detectar-noticies-falses-agencia-ciberseguretat",
+      "objetivo": "detectar-noticies-falses-agencia-ciberseguretat:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:30.864954+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "74e17f74e23fee65302841c99d44aef1c67720d184789eba5896169bace83c06",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/es/ciutadania/intelligencia-artificial/noticies-falses",
+        "url_final": "https://ciberseguretat.gencat.cat/es/ciutadania/intelligencia-artificial/noticies-falses",
+        "vence_utc": "2027-01-02T18:06:30.864954+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/es/ciutadania/intelligencia-artificial/noticies-falses"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "detectar-noticies-falses-agencia-ciberseguretat",
+      "objetivo": "detectar-noticies-falses-agencia-ciberseguretat:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:31.571571+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "2e66d257aa5366b6348b1a62b0872c56dc84a09cd73f0888c3d89ae237a241fb",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/noticies-falses",
+        "url_final": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/noticies-falses",
+        "vence_utc": "2027-01-02T18:06:31.571571+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/noticies-falses"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "estafes-amb-intelligencia-artificial-consells",
+      "objetivo": "estafes-amb-intelligencia-artificial-consells:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:32.117632+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "46117555ae5c1beef686cede3637ad2c20e6234d3384af20f7ce63e56cb70be5",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/es/ciutadania/frau-i-suplantacio/estafes-amb-intelligencia-artificial",
+        "url_final": "https://ciberseguretat.gencat.cat/es/ciutadania/frau-i-suplantacio/estafes-amb-intelligencia-artificial",
+        "vence_utc": "2027-01-02T18:06:32.117632+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/es/ciutadania/frau-i-suplantacio/estafes-amb-intelligencia-artificial"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "estafes-amb-intelligencia-artificial-consells",
+      "objetivo": "estafes-amb-intelligencia-artificial-consells:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:33.159224+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "e0b9b06037b32b6aeec2881bc78b8f858206a7c6ead64c7deb38fb971eab2d87",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/frau-suplantacio/estafes-amb-intelligencia-artificial",
+        "url_final": "https://ciberseguretat.gencat.cat/ca/ciutadania/frau-suplantacio/estafes-amb-intelligencia-artificial",
+        "vence_utc": "2027-01-02T18:06:33.159224+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/frau-suplantacio/estafes-amb-intelligencia-artificial"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "detectar-sesgos-respuestas-ia-ehu",
+      "objetivo": "detectar-sesgos-respuestas-ia-ehu:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:33.495511+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=UTF-8",
+        "cuerpo_sha256": "b2123cada74883e49db5a8818a70a4bc5e56e0ff349c82631d3b8aa62aa1810b",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ehu.eus/es/web/adimen-artifiziala/detecci%C3%B3n-de-sesgos",
+        "url_final": "https://www.ehu.eus/es/web/adimen-artifiziala/detecci%C3%B3n-de-sesgos",
+        "vence_utc": "2027-01-02T18:06:33.495511+00:00"
+      },
+      "url": "https://www.ehu.eus/es/web/adimen-artifiziala/detecci%C3%B3n-de-sesgos"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "derecho-revision-humana-decisiones-automatizadas",
+      "objetivo": "derecho-revision-humana-decisiones-automatizadas:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:33.667798+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "3b16dd4e6ebd604f9f3f276151f4450dcc7a6c11a79398826c9f6db580692e0a",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales",
+        "url_final": "https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales",
+        "vence_utc": "2027-01-02T18:06:33.667798+00:00"
+      },
+      "url": "https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "consells-ciberseguretat-gent-gran",
+      "objetivo": "consells-ciberseguretat-gent-gran:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:33.867115+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "16947d5e1a73cbe042b03b1ab3dfd881bffa8ff9fa083ce87acb1381f0a869b8",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/es/ciutadania/consells-per-a-la-gent-gran",
+        "url_final": "https://ciberseguretat.gencat.cat/es/ciutadania/consells-per-a-la-gent-gran",
+        "vence_utc": "2027-01-02T18:06:33.867115+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/es/ciutadania/consells-per-a-la-gent-gran"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "consells-ciberseguretat-gent-gran",
+      "objetivo": "consells-ciberseguretat-gent-gran:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:34.268644+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "dbcbec55b7c1e1eb9d7f363e89981e227ad908762335fe92d5e6a670d411e819",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/consells-per-a-la-gent-gran",
+        "url_final": "https://ciberseguretat.gencat.cat/ca/ciutadania/consells-per-a-la-gent-gran",
+        "vence_utc": "2027-01-02T18:06:34.268644+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/consells-per-a-la-gent-gran"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "guia-practica-ejemplos-reglamento-ia-aesia",
+      "objetivo": "guia-practica-ejemplos-reglamento-ia-aesia:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:34.912430+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "7f7af0e678093db7a51e74274540084d6db53f79d7bc21c69bbf509ff174cfe8",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://aesia.digital.gob.es/storage/media/02-guia-practica-y-ejemplos-para-entender-el-reglamento-de-ia.pdf",
+        "url_final": "https://aesia.digital.gob.es/storage/media/02-guia-practica-y-ejemplos-para-entender-el-reglamento-de-ia.pdf",
+        "vence_utc": "2027-01-02T18:06:34.912430+00:00"
+      },
+      "url": "https://aesia.digital.gob.es/storage/media/02-guia-practica-y-ejemplos-para-entender-el-reglamento-de-ia.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "informacion-algoritmica-en-el-trabajo",
+      "objetivo": "informacion-algoritmica-en-el-trabajo:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:35.583690+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "27b5fb49a28290693ccdf0c474cf627e9080ad26c0829c6ccb2f5208d018a78c",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.mites.gob.es/ficheros/ministerio/inicio_destacados/Guia_Algoritmos_ES.pdf",
+        "url_final": "https://www.mites.gob.es/ficheros/ministerio/inicio_destacados/Guia_Algoritmos_ES.pdf",
+        "vence_utc": "2027-01-02T18:06:35.583690+00:00"
+      },
+      "url": "https://www.mites.gob.es/ficheros/ministerio/inicio_destacados/Guia_Algoritmos_ES.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "intervencion-sindical-en-la-gestion",
+      "objetivo": "intervencion-sindical-en-la-gestion:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:36.043850+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "def410e85217faab51870a4d789965107255e59825a8845762b43495368e9a42",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ccoo.es/5f0cc66aa2a1d10922836ff3038cf100000001.pdf",
+        "url_final": "https://www.ccoo.es/5f0cc66aa2a1d10922836ff3038cf100000001.pdf",
+        "vence_utc": "2027-01-02T18:06:36.043850+00:00"
+      },
+      "url": "https://www.ccoo.es/5f0cc66aa2a1d10922836ff3038cf100000001.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "recomendaciones-sobre-la-ia-en",
+      "objetivo": "recomendaciones-sobre-la-ia-en:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:36.695200+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "aad2b88f7e8f16f1332de695aed06c2d957920eb88dafa7597f3c2a0233e8d00",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://treball.gencat.cat/web/.content/13_-_consell_relacions_laborals/documents/04_-_recursos/publicacions/Negociacio-collectiva/Recomanacions-IA/Recomendaciones-Digitalitzacion-IA-Cast-Acc-DEF.pdf",
+        "url_final": "https://treball.gencat.cat/web/.content/13_-_consell_relacions_laborals/documents/04_-_recursos/publicacions/Negociacio-collectiva/Recomanacions-IA/Recomendaciones-Digitalitzacion-IA-Cast-Acc-DEF.pdf",
+        "vence_utc": "2027-01-02T18:06:36.695200+00:00"
+      },
+      "url": "https://treball.gencat.cat/web/.content/13_-_consell_relacions_laborals/documents/04_-_recursos/publicacions/Negociacio-collectiva/Recomanacions-IA/Recomendaciones-Digitalitzacion-IA-Cast-Acc-DEF.pdf"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "pdf_limite_paginas",
+      "id": "recomendaciones-sobre-la-ia-en",
+      "objetivo": "recomendaciones-sobre-la-ia-en:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:37.539018+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "1680b4fe475cde889b7ef0c4da6fbfbd8822055083663ff8fe87e3575f531b91",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://treball.gencat.cat/web/.content/13_-_consell_relacions_laborals/documents/04_-_recursos/publicacions/Negociacio-collectiva/Recomanacions-IA/Recomanacions-Digitalitzacio-IA-Cat-v4.pdf",
+        "url_final": "https://treball.gencat.cat/web/.content/13_-_consell_relacions_laborals/documents/04_-_recursos/publicacions/Negociacio-collectiva/Recomanacions-IA/Recomanacions-Digitalitzacio-IA-Cat-v4.pdf",
+        "vence_utc": "2027-01-02T18:06:37.539018+00:00"
+      },
+      "url": "https://treball.gencat.cat/web/.content/13_-_consell_relacions_laborals/documents/04_-_recursos/publicacions/Negociacio-collectiva/Recomanacions-IA/Recomanacions-Digitalitzacio-IA-Cat-v4.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "riesgos-laborales-de-la-digitalizacion",
+      "objetivo": "riesgos-laborales-de-la-digitalizacion:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:37.922677+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "a6bdd41872d0135e77ad85f4793d239bf5e21ed487b844d01d65963cf7fb6dad",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ccoo.cat/wp-content/uploads/2024/07/guia-digitalitzacio_def_total3_maquet-1.pdf",
+        "url_final": "https://www.ccoo.cat/wp-content/uploads/2024/07/guia-digitalitzacio_def_total3_maquet-1.pdf",
+        "vence_utc": "2027-01-02T18:06:37.922677+00:00"
+      },
+      "url": "https://www.ccoo.cat/wp-content/uploads/2024/07/guia-digitalitzacio_def_total3_maquet-1.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-seleccion-personal-sesgos-genero",
+      "objetivo": "ia-seleccion-personal-sesgos-genero:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:38.797758+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "03a9b8619367436403a15650b787dce64adc040a58641202b2c694aec29940b6",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 4183,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 3,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "a9a34e6d097778941bb5745829c31cfb8deb73cb36fef98de8b00242fedc21ea"
+        },
+        "resultado": "respuesta",
+        "url": "https://observatorioigualdadyempleo.es/wp-content/uploads/2026/08/IA-y-seleccion-de-personal.pdf",
+        "url_final": "https://observatorioigualdadyempleo.es/wp-content/uploads/2026/08/IA-y-seleccion-de-personal.pdf",
+        "vence_utc": "2027-01-02T18:06:38.797758+00:00"
+      },
+      "url": "https://observatorioigualdadyempleo.es/wp-content/uploads/2026/08/IA-y-seleccion-de-personal.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "que-es-la-alfabetizacion-en",
+      "objetivo": "que-es-la-alfabetizacion-en:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:39.349636+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "ba562ae3acb572c952c0cd19a13152340f807327e9ca67279a37831fc8b75452",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://digital-strategy.ec.europa.eu/es/faqs/ai-literacy-questions-answers",
+        "url_final": "https://digital-strategy.ec.europa.eu/es/faqs/ai-literacy-questions-answers",
+        "vence_utc": "2027-01-02T18:06:39.349636+00:00"
+      },
+      "url": "https://digital-strategy.ec.europa.eu/es/faqs/ai-literacy-questions-answers"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "supervision-humana-de-los-sistemas",
+      "objetivo": "supervision-humana-de-los-sistemas:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:40.006510+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "95e9c98b8cb6ac51c6d2bb887d3f5e90503d7fed8b31b88821812ee8bdfa3b28",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://aesia.digital.gob.es/storage/media/06-guia-vigilancia-humana.pdf",
+        "url_final": "https://aesia.digital.gob.es/storage/media/06-guia-vigilancia-humana.pdf",
+        "vence_utc": "2027-01-02T18:06:40.006510+00:00"
+      },
+      "url": "https://aesia.digital.gob.es/storage/media/06-guia-vigilancia-humana.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "transparencia-que-deben-explicarte-de",
+      "objetivo": "transparencia-que-deben-explicarte-de:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:40.988261+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "24531d7d6da70afdfb7fc007738ff5ab84d413c823a05e22ea5baf8f0ed17eac",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://aesia.digital.gob.es/storage/media/08-guia-transparencia.pdf",
+        "url_final": "https://aesia.digital.gob.es/storage/media/08-guia-transparencia.pdf",
+        "vence_utc": "2027-01-02T18:06:40.988261+00:00"
+      },
+      "url": "https://aesia.digital.gob.es/storage/media/08-guia-transparencia.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "como-implanta-algoritmos-un-ayuntamiento",
+      "objetivo": "como-implanta-algoritmos-un-ayuntamiento:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:42.641240+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "e385acac9af25f29d2499fa9af3326bbbac1ec67e4d10282701e9fcb6ebe05ee",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://ajuntament.barcelona.cat/digital/sites/default/files/2023-10/def_metodologia_sist_algoritmics_cat.pdf",
+        "url_final": "https://ajuntament.barcelona.cat/digital/sites/default/files/2023-10/def_metodologia_sist_algoritmics_cat.pdf",
+        "vence_utc": "2027-01-02T18:06:42.641240+00:00"
+      },
+      "url": "https://ajuntament.barcelona.cat/digital/sites/default/files/2023-10/def_metodologia_sist_algoritmics_cat.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "bones-practiques-xatbot-ia-generativa-aoc",
+      "objetivo": "bones-practiques-xatbot-ia-generativa-aoc:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:43.663702+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "2f0b8b9e5b96ce1503496d6d3d6ad58328c5b1a012b06597fd0788e2b3efe80f",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aoc.cat/guia-de-bones-practiques-ia/",
+        "url_final": "https://www.aoc.cat/guia-de-bones-practiques-ia/",
+        "vence_utc": "2027-01-02T18:06:43.663702+00:00"
+      },
+      "url": "https://www.aoc.cat/guia-de-bones-practiques-ia/"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "model-avaluacio-impacte-drets-fonamentals-apdcat",
+      "objetivo": "model-avaluacio-impacte-drets-fonamentals-apdcat:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:14:28.574573+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "812baaee80406563f682c1b178c1f16d2dee149cc7c45067d8879439c74383d9",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.apdcat.cat/content/dam/aem-apdcat/recursos/documents/FRIA_Cat.pdf",
+        "url_final": "https://www.apdcat.cat/content/dam/aem-apdcat/recursos/documents/FRIA_Cat.pdf",
+        "vence_utc": "2027-01-02T18:14:28.574573+00:00"
+      },
+      "url": "https://www.apdcat.cat/content/dam/aem-apdcat/recursos/documents/FRIA_Cat.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "que-es-un-deepfake",
+      "objetivo": "que-es-un-deepfake:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:46.659513+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "96c2ab04359bb2db08fbc0f285b18f586c93f2f5dd51c30a01f8f2d722e1e88a",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.incibe.es/exploradorincibe/deepfake",
+        "url_final": "https://www.incibe.es/exploradorincibe/deepfake",
+        "vence_utc": "2027-01-02T18:06:46.659513+00:00"
+      },
+      "url": "https://www.incibe.es/exploradorincibe/deepfake"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "chatbots-demasiada-confianza-cuando-se-equivocan",
+      "objetivo": "chatbots-demasiada-confianza-cuando-se-equivocan:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:46.997748+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "a2d8e42d8a051db94195569f97f08734144b83e1c6a737696bfa17d01a4e52b3",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.agenciasinc.es/Noticias/Los-chatbots-de-IA-tienen-demasiada-autoconfianza-incluso-cuando-se-equivocan",
+        "url_final": "https://www.agenciasinc.es/Noticias/Los-chatbots-de-IA-tienen-demasiada-autoconfianza-incluso-cuando-se-equivocan",
+        "vence_utc": "2027-01-02T18:06:46.997748+00:00"
+      },
+      "url": "https://www.agenciasinc.es/Noticias/Los-chatbots-de-IA-tienen-demasiada-autoconfianza-incluso-cuando-se-equivocan"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-hospitales-limites-lectura-facil",
+      "objetivo": "ia-hospitales-limites-lectura-facil:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:49.007165+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "0d2b110c1a978735870aaf66eeae3429f70b816dad9129d6322e4357ac862855",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://planetafacil.plenainclusion.org/la-inteligencia-artificial-ayuda-en-los-hospitales-pero-tiene-limites/",
+        "url_final": "https://planetafacil.plenainclusion.org/la-inteligencia-artificial-ayuda-en-los-hospitales-pero-tiene-limites/",
+        "vence_utc": "2027-01-02T18:06:49.007165+00:00"
+      },
+      "url": "https://planetafacil.plenainclusion.org/la-inteligencia-artificial-ayuda-en-los-hospitales-pero-tiene-limites/"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-en-la-seleccion-de",
+      "objetivo": "ia-en-la-seleccion-de:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:49.533552+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "308fdfc0e1ace2bb2a2738ab33698778493138edcdae66efa6107d4b8896a94d",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.uoc.edu/es/news/2026/ia-seleccion-personal-discriminacion-genero",
+        "url_final": "https://www.uoc.edu/es/news/2026/ia-seleccion-personal-discriminacion-genero",
+        "vence_utc": "2027-01-02T18:06:49.533552+00:00"
+      },
+      "url": "https://www.uoc.edu/es/news/2026/ia-seleccion-personal-discriminacion-genero"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-en-la-seleccion-de",
+      "objetivo": "ia-en-la-seleccion-de:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:51.392881+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "f6dc2405c9411ea084bdb368e4f88f98c8345ed1055b0ddf90c499407ef127f0",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.uoc.edu/ca/news/2026/ia-seleccio-personal-discriminacio-genere",
+        "url_final": "https://www.uoc.edu/ca/news/2026/ia-seleccio-personal-discriminacio-genere",
+        "vence_utc": "2027-01-02T18:06:51.392881+00:00"
+      },
+      "url": "https://www.uoc.edu/ca/news/2026/ia-seleccio-personal-discriminacio-genere"
+    },
+    {
+      "campo": "enlace",
+      "estado": "fallo_temporal",
+      "id": "estereotipos-de-genero-en-los",
+      "objetivo": "estereotipos-de-genero-en-los:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:51.681533+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "RemoteDisconnected",
+        "estado": "fallo_temporal",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "fallo_temporal"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://www.unesco.org/es/articles/ia-generativa-un-estudio-de-la-unesco-revela-pruebas-alarmantes-de-estereotipos-de-genero-regresivos",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:06:51.681533+00:00"
+      },
+      "url": "https://www.unesco.org/es/articles/ia-generativa-un-estudio-de-la-unesco-revela-pruebas-alarmantes-de-estereotipos-de-genero-regresivos"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "la-ia-discrimina-por-edad",
+      "objetivo": "la-ia-discrimina-por-edad:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:52.005164+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "443f8e428c4a51f707959507e9eb43f6773e70e5cdeb2883a1171963b6feab29",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.agenciasinc.es/Noticias/La-IA-esquiva-el-sexismo-pero-aun-discrimina-por-edad",
+        "url_final": "https://www.agenciasinc.es/Noticias/La-IA-esquiva-el-sexismo-pero-aun-discrimina-por-edad",
+        "vence_utc": "2027-01-02T18:06:52.005164+00:00"
+      },
+      "url": "https://www.agenciasinc.es/Noticias/La-IA-esquiva-el-sexismo-pero-aun-discrimina-por-edad"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "de-los-chatbots-a-las",
+      "objetivo": "de-los-chatbots-a-las:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:52.576981+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "c4038d329f462a4c9069deaa7c93a5e103018b5ba19111aea2913e0fc4cdb317",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.uoc.edu/es/news/2026/ia-en-la-seguridad-laboral",
+        "url_final": "https://www.uoc.edu/es/news/2026/ia-en-la-seguridad-laboral",
+        "vence_utc": "2027-01-02T18:06:52.576981+00:00"
+      },
+      "url": "https://www.uoc.edu/es/news/2026/ia-en-la-seguridad-laboral"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "de-los-chatbots-a-las",
+      "objetivo": "de-los-chatbots-a-las:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:53.855678+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "b18563f44e32bec67be5e8b3ba54c060a5943e12615c33e85c50e7a6190ca3d8",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.uoc.edu/ca/news/2026/ia-en-la-seguretat-laboral",
+        "url_final": "https://www.uoc.edu/ca/news/2026/ia-en-la-seguretat-laboral",
+        "vence_utc": "2027-01-02T18:06:53.855678+00:00"
+      },
+      "url": "https://www.uoc.edu/ca/news/2026/ia-en-la-seguretat-laboral"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "tus-derechos-ante-la-ia",
+      "objetivo": "tus-derechos-ante-la-ia:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:54.087518+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "332183d430dc1a29c60e28c3bc591319af366b736fbf6d2f27f8d72ecc4aaf64",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 15847,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 8,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "81a4dc0d07b848ba5db0f35ee7799288c821da8fce52153a0ea98d80dc1cbc81"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aepd.es/guias/Nota-RD-723-2026-AI-00009-2026.pdf",
+        "url_final": "https://www.aepd.es/guias/Nota-RD-723-2026-AI-00009-2026.pdf",
+        "vence_utc": "2027-01-02T18:06:54.087518+00:00"
+      },
+      "url": "https://www.aepd.es/guias/Nota-RD-723-2026-AI-00009-2026.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "la-ley-europea-de-ia",
+      "objetivo": "la-ley-europea-de-ia:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:55.210854+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "8faabcb8cc0092385f408bfc6eda5482182162e9a02084f5ba55b525dbe4e531",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://digital-strategy.ec.europa.eu/es/policies/ai-talent-skills-and-literacy",
+        "url_final": "https://digital-strategy.ec.europa.eu/es/policies/ai-talent-skills-and-literacy",
+        "vence_utc": "2027-01-02T18:06:55.210854+00:00"
+      },
+      "url": "https://digital-strategy.ec.europa.eu/es/policies/ai-talent-skills-and-literacy"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "repensar-impacto-ia-futuro-trabajo",
+      "objetivo": "repensar-impacto-ia-futuro-trabajo:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:55.527455+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "5f362a5481b8740ff5f458a9290a98701a5437be77fc15425a714adf3b692f37",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ilo.org/es/resource/articulo/repensando-el-impacto-de-la-ia-en-el-futuro-del-trabajo",
+        "url_final": "https://www.ilo.org/es/resource/articulo/repensando-el-impacto-de-la-ia-en-el-futuro-del-trabajo",
+        "vence_utc": "2027-01-02T18:06:55.527455+00:00"
+      },
+      "url": "https://www.ilo.org/es/resource/articulo/repensando-el-impacto-de-la-ia-en-el-futuro-del-trabajo"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "gestionar-personas-con-ia-oit",
+      "objetivo": "gestionar-personas-con-ia-oit:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:56.877491+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "7b3e50f9e309d0b3b88755803a721c5b53a5897c7a0aea9250b3a23bba1d6105",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ilo.org/es/resource/articulo/el-complejo-desafio-de-gestionar-personas-en-el-trabajo-es-la-ia-la",
+        "url_final": "https://www.ilo.org/es/resource/articulo/el-complejo-desafio-de-gestionar-personas-en-el-trabajo-es-la-ia-la",
+        "vence_utc": "2027-01-02T18:06:56.877491+00:00"
+      },
+      "url": "https://www.ilo.org/es/resource/articulo/el-complejo-desafio-de-gestionar-personas-en-el-trabajo-es-la-ia-la"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "anonimitzar-actes-amb-ia-aoc",
+      "objetivo": "anonimitzar-actes-amb-ia-aoc:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:57.166130+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "0771a980bde3fd549f5072a6f66ddb00887b0c59989b354a1145991a5cb5b5fa",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aoc.cat/blog/2026/anonimitzacio-actes-ple/",
+        "url_final": "https://www.aoc.cat/blog/2026/anonimitzacio-actes-ple/",
+        "vence_utc": "2027-01-02T18:06:57.166130+00:00"
+      },
+      "url": "https://www.aoc.cat/blog/2026/anonimitzacio-actes-ple/"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "un-radar-para-anticipar-las",
+      "objetivo": "un-radar-para-anticipar-las:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:57.713592+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "acde5a1aa13dc73a149c6b1a35b4d4174a0a47c6a6a5e4cd88c56d672cdf4ab4",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.uoc.edu/es/news/2026/la-uoc-activa-un-radar-per-anticipar-les-competencies-que-exigira-el-mercat-laboral",
+        "url_final": "https://www.uoc.edu/es/news/2026/la-uoc-activa-un-radar-per-anticipar-les-competencies-que-exigira-el-mercat-laboral",
+        "vence_utc": "2027-01-02T18:06:57.713592+00:00"
+      },
+      "url": "https://www.uoc.edu/es/news/2026/la-uoc-activa-un-radar-per-anticipar-les-competencies-que-exigira-el-mercat-laboral"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "un-radar-para-anticipar-las",
+      "objetivo": "un-radar-para-anticipar-las:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:59.078777+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "da79240a6a010e1e31ed74081ab63d52cc2acc0a08c58e14da9fc4856b166330",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.uoc.edu/ca/news/2026/la-uoc-activa-un-radar-per-anticipar-les-competencies-que-exigira-el-mercat-laboral",
+        "url_final": "https://www.uoc.edu/ca/news/2026/la-uoc-activa-un-radar-per-anticipar-les-competencies-que-exigira-el-mercat-laboral",
+        "vence_utc": "2027-01-02T18:06:59.078777+00:00"
+      },
+      "url": "https://www.uoc.edu/ca/news/2026/la-uoc-activa-un-radar-per-anticipar-les-competencies-que-exigira-el-mercat-laboral"
+    },
+    {
+      "campo": "enlace",
+      "estado": "fallo_temporal",
+      "id": "la-recomendacion-de-la-unesco",
+      "objetivo": "la-recomendacion-de-la-unesco:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:59.364659+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "RemoteDisconnected",
+        "estado": "fallo_temporal",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "fallo_temporal"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://www.unesco.org/es/articles/recomendacion-sobre-la-etica-de-la-inteligencia-artificial",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:06:59.364659+00:00"
+      },
+      "url": "https://www.unesco.org/es/articles/recomendacion-sobre-la-etica-de-la-inteligencia-artificial"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ideas-equivocadas-sobre-la-ia",
+      "objetivo": "ideas-equivocadas-sobre-la-ia:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:06:59.659885+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "ada3d7f7eb3b236a7da4139b611863a76af814626c98538c71d8543e5397c358",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aepd.es/prensa-y-comunicacion/blog/abordando-conceptos-erroneos-de-la-inteligencia-artificial",
+        "url_final": "https://www.aepd.es/prensa-y-comunicacion/blog/abordando-conceptos-erroneos-de-la-inteligencia-artificial",
+        "vence_utc": "2027-01-02T18:06:59.659885+00:00"
+      },
+      "url": "https://www.aepd.es/prensa-y-comunicacion/blog/abordando-conceptos-erroneos-de-la-inteligencia-artificial"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "transcripcion-voz-ia-responsabilidad-derechos",
+      "objetivo": "transcripcion-voz-ia-responsabilidad-derechos:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:00.245901+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "48d23cbc699794a517f02dd018643ed6584330f50533fc4abf9801d12983befa",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aepd.es/prensa-y-comunicacion/blog/transcripcion-de-voz-con-ia-ii-responsabilidad-derechos-y-transparencia",
+        "url_final": "https://www.aepd.es/prensa-y-comunicacion/blog/transcripcion-de-voz-con-ia-ii-responsabilidad-derechos-y-transparencia",
+        "vence_utc": "2027-01-02T18:07:00.245901+00:00"
+      },
+      "url": "https://www.aepd.es/prensa-y-comunicacion/blog/transcripcion-de-voz-con-ia-ii-responsabilidad-derechos-y-transparencia"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "modelos-lenguaje-confunden-creencias-hechos",
+      "objetivo": "modelos-lenguaje-confunden-creencias-hechos:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:00.629114+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "202a60884dce42c7b8262861c80e6e63ee76ab123faedfb5a83fc7c8bb0672da",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.agenciasinc.es/Noticias/Los-modelos-de-lenguaje-aun-confunden-las-creencias-con-los-hechos-incluso-los-mas-avanzados",
+        "url_final": "https://www.agenciasinc.es/Noticias/Los-modelos-de-lenguaje-aun-confunden-las-creencias-con-los-hechos-incluso-los-mas-avanzados",
+        "vence_utc": "2027-01-02T18:07:00.629114+00:00"
+      },
+      "url": "https://www.agenciasinc.es/Noticias/Los-modelos-de-lenguaje-aun-confunden-las-creencias-con-los-hechos-incluso-los-mas-avanzados"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-empleo-personas-con-discapacidad-oit",
+      "objetivo": "ia-empleo-personas-con-discapacidad-oit:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:01.661490+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "a23b04b0a37b175b2ebf59b5b3e320b7024590dfec640b51a8f4ddf6fdab5509",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ilo.org/es/resource/articulo/la-doble-cara-de-la-ia-una-nueva-frontera-para-el-empleo-de-las-personas",
+        "url_final": "https://www.ilo.org/es/resource/articulo/la-doble-cara-de-la-ia-una-nueva-frontera-para-el-empleo-de-las-personas",
+        "vence_utc": "2027-01-02T18:07:01.661490+00:00"
+      },
+      "url": "https://www.ilo.org/es/resource/articulo/la-doble-cara-de-la-ia-una-nueva-frontera-para-el-empleo-de-las-personas"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-necessita-bones-dades-aoc",
+      "objetivo": "ia-necessita-bones-dades-aoc:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:02.916242+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "585434d5f79f9679a371ad74a835dc4b04a195f289d927d1c04a489fd3dc4740",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aoc.cat/blog/2026/ia-bones-dades-bons-algoritmes/",
+        "url_final": "https://www.aoc.cat/blog/2026/ia-bones-dades-bons-algoritmes/",
+        "vence_utc": "2027-01-02T18:07:02.916242+00:00"
+      },
+      "url": "https://www.aoc.cat/blog/2026/ia-bones-dades-bons-algoritmes/"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ine-uso-tic-hogares-2025",
+      "objetivo": "ine-uso-tic-hogares-2025:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:03.424184+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=UTF-8",
+        "cuerpo_sha256": "d07d8fbd96a94328d1303167745ae8f0bada2ae7f5360bc986f5f90a3fc34716",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ine.es/dyngs/Prensa/TICH2025.htm",
+        "url_final": "https://www.ine.es/dyngs/Prensa/TICH2025.htm",
+        "vence_utc": "2027-01-02T18:07:03.424184+00:00"
+      },
+      "url": "https://www.ine.es/dyngs/Prensa/TICH2025.htm"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ine-uso-ia-empresas-2025",
+      "objetivo": "ine-uso-ia-empresas-2025:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:04.226421+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=UTF-8",
+        "cuerpo_sha256": "15b28ee10df9a097cf74770cd30dbc70bb641122a859b175244a7cda3be0d7dd",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ine.es/dyngs/Prensa/ETICCE20241T2025.htm",
+        "url_final": "https://www.ine.es/dyngs/Prensa/ETICCE20241T2025.htm",
+        "vence_utc": "2027-01-02T18:07:04.226421+00:00"
+      },
+      "url": "https://ine.es/dyngs/Prensa/ETICCE20241T2025.htm"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "oit-uno-de-cada-cuatro-empleos",
+      "objetivo": "oit-uno-de-cada-cuatro-empleos:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:04.619132+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "b5adca4bf05ee1a13150e742046576119e1fd014ae07068ccd0766d7a10e1076",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ilo.org/es/resource/noticias/uno-de-cada-cuatro-empleos-en-riesgo-de-transformarse-por-la-ia-generativa",
+        "url_final": "https://www.ilo.org/es/resource/noticias/uno-de-cada-cuatro-empleos-en-riesgo-de-transformarse-por-la-ia-generativa",
+        "vence_utc": "2027-01-02T18:07:04.619132+00:00"
+      },
+      "url": "https://www.ilo.org/es/resource/noticias/uno-de-cada-cuatro-empleos-en-riesgo-de-transformarse-por-la-ia-generativa"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "brecha-digital-ia-resumen-ugt",
+      "objetivo": "brecha-digital-ia-resumen-ugt:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:04.881753+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "bec6a4dae73e5f84ed962e19060d95fbd2abe4cab2c2a6ed57572be8f0341f0a",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 22953,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 12,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "0e6396542b19813b20be676ea9d3ae8d86742a2a4af2712d2ac4dfea06c018f2"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ugt.es/sites/default/files/informes/RESUMEN_EJECUTIVO_INFORME_BRECHA_DIGITAL.pdf",
+        "url_final": "https://www.ugt.es/sites/default/files/informes/RESUMEN_EJECUTIVO_INFORME_BRECHA_DIGITAL.pdf",
+        "vence_utc": "2027-01-02T18:07:04.881753+00:00"
+      },
+      "url": "https://www.ugt.es/sites/default/files/informes/RESUMEN_EJECUTIVO_INFORME_BRECHA_DIGITAL.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "eurobarometro-ia-lugar-de-trabajo",
+      "objetivo": "eurobarometro-ia-lugar-de-trabajo:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:05.697338+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "4296410d82a6edc1449da8817782c2a95758c56f4e2fc9179e22367c403a023c",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://digital-strategy.ec.europa.eu/es/news/commission-survey-shows-most-europeans-support-use-artificial-intelligence-workplace",
+        "url_final": "https://digital-strategy.ec.europa.eu/es/news/commission-survey-shows-most-europeans-support-use-artificial-intelligence-workplace",
+        "vence_utc": "2027-01-02T18:07:05.697338+00:00"
+      },
+      "url": "https://digital-strategy.ec.europa.eu/es/news/commission-survey-shows-most-europeans-support-use-artificial-intelligence-workplace"
+    },
+    {
+      "campo": "enlace",
+      "estado": "fallo_temporal",
+      "id": "osh-pulse-2025-espana-ficha",
+      "objetivo": "osh-pulse-2025-espana-ficha:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:05.971993+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "RemoteDisconnected",
+        "estado": "fallo_temporal",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "fallo_temporal"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://healthy-workplaces.osha.europa.eu/sites/hwc/files/hwc/publication/OSH-pulse-2025-mental-health-digitalisation-work-ES_ES.pdf",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:07:05.971993+00:00"
+      },
+      "url": "https://healthy-workplaces.osha.europa.eu/sites/hwc/files/hwc/publication/OSH-pulse-2025-mental-health-digitalisation-work-ES_ES.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "tendencias-mercado-trabajo-sepe-2026",
+      "objetivo": "tendencias-mercado-trabajo-sepe-2026:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:06.645750+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=UTF-8",
+        "cuerpo_sha256": "27650bb331f009e5ef760865a29e8516a8885699d762e9dbbaee3e4ae8a30074",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.sepe.es/HomeSepe/que-es-observatorio/publicaciones-observatorio/detalle-publicacion-observatorio~_publicaciones_publicaciones-observatorio_RESUMENES-EJECUTIVOS-2026_tendencias-2026~.html",
+        "url_final": "https://www.sepe.es/HomeSepe/que-es-observatorio/publicaciones-observatorio/detalle-publicacion-observatorio~_publicaciones_publicaciones-observatorio_RESUMENES-EJECUTIVOS-2026_tendencias-2026~.html",
+        "vence_utc": "2027-01-02T18:07:06.645750+00:00"
+      },
+      "url": "https://www.sepe.es/HomeSepe/que-es-observatorio/publicaciones-observatorio/detalle-publicacion-observatorio~_publicaciones_publicaciones-observatorio_RESUMENES-EJECUTIVOS-2026_tendencias-2026~.html"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "impacte-ia-generativa-mercat-laboral-cambra",
+      "objetivo": "impacte-ia-generativa-mercat-laboral-cambra:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:07.049095+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "f3df367a3abcca70876836ba043b1ee3256bb750b4738d004efdc12624f5e523",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://cambrabcn.org/wp-content/uploads/2026/05/Impacte-IA-mercat-laboral_Maig_2026-v2.pdf",
+        "url_final": "https://cambrabcn.org/wp-content/uploads/2026/05/Impacte-IA-mercat-laboral_Maig_2026-v2.pdf",
+        "vence_utc": "2027-01-02T18:07:07.049095+00:00"
+      },
+      "url": "https://cambrabcn.org/wp-content/uploads/2026/05/Impacte-IA-mercat-laboral_Maig_2026-v2.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "la-exposicion-a-la-ia-2",
+      "objetivo": "la-exposicion-a-la-ia-2:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:07.598252+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "6262779ab77236455496546e5a79924a8963a12eecf43c71767a8273be676b06",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 17394,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 8,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "50bbe1504d400219b096f07ecba2432af3c5f0eb6284d0f6467bf3afcd1cb32c"
+        },
+        "resultado": "respuesta",
+        "url": "https://documentos.fedea.net/pubs/ap/2026/ap2026-22.pdf",
+        "url_final": "https://documentos.fedea.net/pubs/ap/2026/ap2026-22.pdf",
+        "vence_utc": "2027-01-02T18:07:07.598252+00:00"
+      },
+      "url": "https://documentos.fedea.net/pubs/ap/2026/ap2026-22.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-generativa-empleo-oit-2025",
+      "objetivo": "ia-generativa-empleo-oit-2025:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:08.170268+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "e5face10568d94480dcd10629004c05e2bd13e254ebb1e1e638fc86e62bab471",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 25417,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 8,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "e97b9b6e03de328c7e21ade4b9ed9d2f59997f164b0f80a316fb56ca0762cdad"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ilo.org/sites/default/files/2025-05/BRIEF_ESP_AI_and_Jobs_2025_19%20may.pdf",
+        "url_final": "https://www.ilo.org/sites/default/files/2025-05/BRIEF_ESP_AI_and_Jobs_2025_19%20may.pdf",
+        "vence_utc": "2027-01-02T18:07:08.170268+00:00"
+      },
+      "url": "https://www.ilo.org/sites/default/files/2025-05/BRIEF_ESP_AI_and_Jobs_2025_19%20may.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "dones-en-les-tic-2025",
+      "objetivo": "dones-en-les-tic-2025:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:09.414262+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "479b7dd07c8955db98645f1676c15dfb68576f34b6c5a414a5d8b525c580099d",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://dones.gencat.cat/ca/ambits-dactuacio/observatori-igualtat-genere/dossiers-estadistics-de-l-observatori-de-la-igualtat-de-genere/DonesalesTiC",
+        "url_final": "https://dones.gencat.cat/content/dam/dones/03_ambits/observatori/03_dossiers_estadistics/2026/Dones-en-les-TIC-2025-14-abril%20(1).pdf",
+        "vence_utc": "2027-01-02T18:07:09.414262+00:00"
+      },
+      "url": "https://dones.gencat.cat/ca/ambits-dactuacio/observatori-igualtat-genere/dossiers-estadistics-de-l-observatori-de-la-igualtat-de-genere/DonesalesTiC"
+    },
+    {
+      "campo": "enlace",
+      "estado": "limite_tamano",
+      "id": "ia-brechas-genero-empleo-bie",
+      "objetivo": "ia-brechas-genero-empleo-bie:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:09.689306+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "LimiteDescargaExcedido",
+        "estado": "limite_tamano",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "limite_tamano"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://www.igualdadenlaempresa.es/actualidad/boletin/docs/BIE_Impacto_de_la_IA_en_las_brechas_de_genero_en_el_empleo.pdf",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:07:09.689306+00:00"
+      },
+      "url": "https://www.igualdadenlaempresa.es/actualidad/boletin/docs/BIE_Impacto_de_la_IA_en_las_brechas_de_genero_en_el_empleo.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "personas-mayores-y-exclusion-tecnologica",
+      "objetivo": "personas-mayores-y-exclusion-tecnologica:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:09.951806+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "ba1a5d8339fd9ad4185e33a21de47b77982a1c71bb5463a5179524f62e83ef1d",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ugt.es/sites/default/files/informes/Estudio_Mayores_y_Exclusion_Tecnologica.pdf",
+        "url_final": "https://www.ugt.es/sites/default/files/informes/Estudio_Mayores_y_Exclusion_Tecnologica.pdf",
+        "vence_utc": "2027-01-02T18:07:09.951806+00:00"
+      },
+      "url": "https://www.ugt.es/sites/default/files/informes/Estudio_Mayores_y_Exclusion_Tecnologica.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "registro-de-sistemas-de-ia",
+      "objetivo": "registro-de-sistemas-de-ia:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:10.711047+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "0a4b9c00bd5cd1e1e5ccfd7f58fdba0ff6496744f30158c0b7c0688eb99bf85a",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://analisi.transparenciacatalunya.cat/Sector-P-blic/Registre-de-sistemes-d-intel-lig-ncia-artificial-i/2auv-ctwd",
+        "url_final": "https://analisi.transparenciacatalunya.cat/Sector-P-blic/Registre-de-sistemes-d-intel-lig-ncia-artificial-i/2auv-ctwd",
+        "vence_utc": "2027-01-02T18:07:10.711047+00:00"
+      },
+      "url": "https://analisi.transparenciacatalunya.cat/Sector-P-blic/Registre-de-sistemes-d-intel-lig-ncia-artificial-i/2auv-ctwd"
+    },
+    {
+      "campo": "enlace",
+      "estado": "limite_tamano",
+      "id": "barometre-de-la-innovacio-a",
+      "objetivo": "barometre-de-la-innovacio-a:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:11.511078+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "LimiteDescargaExcedido",
+        "estado": "limite_tamano",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "limite_tamano"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://www.accio.gencat.cat/web/.content/bancconeixement/documents/informes/2026/ACCIO-barometre-innovacio-catalunya-2026.pdf",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:07:11.511078+00:00"
+      },
+      "url": "https://www.accio.gencat.cat/web/.content/bancconeixement/documents/informes/2026/ACCIO-barometre-innovacio-catalunya-2026.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "fallo_temporal",
+      "id": "ia-mercado-trabajo-espana-funcas",
+      "objetivo": "ia-mercado-trabajo-espana-funcas:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:31.160799+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "ConnectionResetError",
+        "estado": "fallo_temporal",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "fallo_temporal"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://www.funcas.es/wp-content/uploads/2026/04/Inteligencia-artificial-y-mercado-de-trabajo-en-Espana.pdf",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:07:31.160799+00:00"
+      },
+      "url": "https://www.funcas.es/wp-content/uploads/2026/04/Inteligencia-artificial-y-mercado-de-trabajo-en-Espana.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "adopcion-ia-empresas-espanolas-banco-espana",
+      "objetivo": "adopcion-ia-empresas-espanolas-banco-espana:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:31.557979+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "9112771b5483c7910cbcb3b184a3b335814912bd07c31c8a57eeecbbd59b796e",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 41767,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 12,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "8f76885552f0e86ae2dc09ec365d6709d75cac0a2c2b3c1f162236d6b6c0e164"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/25/T2/Fich/be2502-art06.pdf",
+        "url_final": "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/25/T2/Fich/be2502-art06.pdf",
+        "vence_utc": "2027-01-02T18:07:31.557979+00:00"
+      },
+      "url": "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/25/T2/Fich/be2502-art06.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "impacto-socioeconomico-laboral-cambio-tecnologico-ces",
+      "objetivo": "impacto-socioeconomico-laboral-cambio-tecnologico-ces:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:32.151131+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "ce55ac4f9f452b937c5a9c4f318f843d044eb1c38ff1bbafdd18ca2d0c2edb50",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ces.es/documents/10180/5327928/DOCUMENTO_02_2025_marcadores.pdf",
+        "url_final": "https://www.ces.es/documents/10180/5327928/DOCUMENTO_02_2025_marcadores.pdf",
+        "vence_utc": "2027-01-02T18:07:32.151131+00:00"
+      },
+      "url": "https://www.ces.es/documents/10180/5327928/DOCUMENTO_02_2025_marcadores.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "sesgos-genero-ia-perspectiva-interseccional",
+      "objetivo": "sesgos-genero-ia-perspectiva-interseccional:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:34.097844+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "5266da947df10d7e8574f3cb8662c5e38dcf3bac7787a139176f4b7e076e854a",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://servicios.mpr.es/VisorPublicaciones/visordocumentosicopo.aspx?NIPO=050230195&SUBNIPO=0001&IDPUBLICACION=005005023",
+        "url_final": "https://servicios.mpr.es/VisorPublicaciones/visordocumentosicopo.aspx?NIPO=050230195&SUBNIPO=0001&IDPUBLICACION=005005023",
+        "vence_utc": "2027-01-02T18:07:34.097844+00:00"
+      },
+      "url": "https://servicios.mpr.es/VisorPublicaciones/visordocumentosicopo.aspx?NIPO=050230195&SUBNIPO=0001&IDPUBLICACION=005005023"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "indicadores-uso-ia-espana-ontsi-2026",
+      "objetivo": "indicadores-uso-ia-espana-ontsi-2026:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:34.756669+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "f1caa27e0727bf849f08be6bb2d118aef1bac0a69010440dfe714cff812dbddd",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ontsi.es/sites/ontsi/files/2026-09/indicadores-de-uso-de-inteligencia-articifial.pdf",
+        "url_final": "https://www.ontsi.es/sites/ontsi/files/2026-09/indicadores-de-uso-de-inteligencia-articifial.pdf",
+        "vence_utc": "2027-01-02T18:07:34.756669+00:00"
+      },
+      "url": "https://www.ontsi.es/sites/ontsi/files/2026-09/indicadores-de-uso-de-inteligencia-articifial.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "la-estrategia-de-barcelona-para",
+      "objetivo": "la-estrategia-de-barcelona-para:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:36.135897+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "19608efe41107337aeda50f1d64b53d296918387964bdab395744f52a3f991b2",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://ajuntament.barcelona.cat/digital/sites/default/files/2023-11/Mesura-de-Govern-Intel-ligencia-artificial_cat-v2.47-ca-ES_.pdf",
+        "url_final": "https://ajuntament.barcelona.cat/digital/sites/default/files/2023-11/Mesura-de-Govern-Intel-ligencia-artificial_cat-v2.47-ca-ES_.pdf",
+        "vence_utc": "2027-01-02T18:07:36.135897+00:00"
+      },
+      "url": "https://ajuntament.barcelona.cat/digital/sites/default/files/2023-11/Mesura-de-Govern-Intel-ligencia-artificial_cat-v2.47-ca-ES_.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "fallo_temporal",
+      "id": "ia-gestion-trabajadores-salud-eu-osha",
+      "objetivo": "ia-gestion-trabajadores-salud-eu-osha:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:36.405683+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "RemoteDisconnected",
+        "estado": "fallo_temporal",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "fallo_temporal"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://healthy-workplaces.osha.europa.eu/sites/hwc/files/hwc/publication/artificial-intelligence-osh-summary_es.pdf",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:07:36.405683+00:00"
+      },
+      "url": "https://healthy-workplaces.osha.europa.eu/sites/hwc/files/hwc/publication/artificial-intelligence-osh-summary_es.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "inteligencia-artificial-genero-trabajo-uclm",
+      "objetivo": "inteligencia-artificial-genero-trabajo-uclm:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:14:29.383367+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "25257b916acf45c0c6ce4751e3a6314183d10b259c517932f84cbc56bd4d3502",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2024/05/01.pdf",
+        "url_final": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2024/05/01.pdf",
+        "vence_utc": "2027-01-02T18:14:29.383367+00:00"
+      },
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2024/05/01.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "estafas-fraudes-financieros-ia-autoridades-europeas",
+      "objetivo": "estafas-fraudes-financieros-ia-autoridades-europeas:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:38.222957+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "9f8c6cebd202069d5a784a53ee52af08ba8ad41cfb743362255cf7efa0eedb37",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 16168,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 7,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "df3dd0e57e72a16dcac563feb2d5b2dfd1b38500522814cddadf0b02770b4198"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B5e01413b-96fc-402b-a8cb-a66cd32b147d%7D",
+        "url_final": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B5e01413b-96fc-402b-a8cb-a66cd32b147d%7D",
+        "vence_utc": "2027-01-02T18:07:38.222957+00:00"
+      },
+      "url": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B5e01413b-96fc-402b-a8cb-a66cd32b147d%7D"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "guia-uso-seguro-ia-cyberzaintza",
+      "objetivo": "guia-uso-seguro-ia-cyberzaintza:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:38.589518+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "0ad646eaa772c8798d7f56a695dec4b83566a25d9fa08155830fcb44fb35549b",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 32575,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 12,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "4f4b51ff5989b2a9f942601eb80966927957cdf31b004d360e06037fe504bb66"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguridad.euskadi.eus/contenidos/enlace/_cyb_guia_20260929/es_def/adjuntos/Guia-uso-seguro-IA.pdf",
+        "url_final": "https://ciberseguridad.euskadi.eus/contenidos/enlace/_cyb_guia_20260929/es_def/adjuntos/Guia-uso-seguro-IA.pdf",
+        "vence_utc": "2027-01-02T18:07:38.589518+00:00"
+      },
+      "url": "https://ciberseguridad.euskadi.eus/contenidos/enlace/_cyb_guia_20260929/es_def/adjuntos/Guia-uso-seguro-IA.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_sin_texto_extraible",
+      "id": "ia-mujeres-en-cifras-inmujeres-2026",
+      "objetivo": "ia-mujeres-en-cifras-inmujeres-2026:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:38.956937+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "75bf5682aff83275668733e211cc49f1f6aca5f835314940afd7130aec1721fa",
+        "error_tipo": null,
+        "estado": "pdf_sin_texto_extraible",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_sin_texto_extraible",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.inmujeres.gob.es/MujerCifras/Infografia/Docs/202602_IA.pdf",
+        "url_final": "https://www.inmujeres.gob.es/MujerCifras/Infografia/Docs/202602_IA.pdf",
+        "vence_utc": "2027-01-02T18:07:38.956937+00:00"
+      },
+      "url": "https://www.inmujeres.gob.es/MujerCifras/Infografia/Docs/202602_IA.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "fallo_temporal",
+      "id": "osh-pulse-2025-digitalizacion-infografia",
+      "objetivo": "osh-pulse-2025-digitalizacion-infografia:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:39.124190+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "RemoteDisconnected",
+        "estado": "fallo_temporal",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "fallo_temporal"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://healthy-workplaces.osha.europa.eu/sites/hwc/files/hwc/infographic/OSH-pulse-2025-digitalisation_infographic_ES.pdf",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:07:39.124190+00:00"
+      },
+      "url": "https://healthy-workplaces.osha.europa.eu/sites/hwc/files/hwc/infographic/OSH-pulse-2025-digitalisation_infographic_ES.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "pdf_limite_paginas",
+      "id": "impacte-ia-mercat-laboral-presentacio-cambra",
+      "objetivo": "impacte-ia-mercat-laboral-presentacio-cambra:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:39.414531+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "7c136e786b0987fbb904bd4bb8c3cba81b335ecd0b9939877e01fe1db923e255",
+        "error_tipo": null,
+        "estado": "pdf_limite_paginas",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "pdf_limite_paginas",
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto"
+        },
+        "resultado": "respuesta",
+        "url": "https://cambrabcn.org/wp-content/uploads/2026/05/Impacte-IA-mercat-laboral_Maig_2026-Presentacio.pdf",
+        "url_final": "https://cambrabcn.org/wp-content/uploads/2026/05/Impacte-IA-mercat-laboral_Maig_2026-Presentacio.pdf",
+        "vence_utc": "2027-01-02T18:07:39.414531+00:00"
+      },
+      "url": "https://cambrabcn.org/wp-content/uploads/2026/05/Impacte-IA-mercat-laboral_Maig_2026-Presentacio.pdf"
+    },
+    {
+      "campo": "enlace",
+      "estado": "limite_tamano",
+      "id": "brecha-digital-genero-ontsi-2026",
+      "objetivo": "brecha-digital-genero-ontsi-2026:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:40.777968+00:00",
+        "codigo_http": null,
+        "content_type": "",
+        "cuerpo_sha256": null,
+        "error_tipo": "LimiteDescargaExcedido",
+        "estado": "limite_tamano",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "limite_tamano"
+        },
+        "resultado": "fallo_temporal",
+        "url": "https://servicios.mpr.es/VisorPublicaciones/visordocumentosicopo.aspx?NIPO=230260042&SUBNIPO=&IDPUBLICACION=007823026",
+        "url_final": null,
+        "vence_utc": "2027-01-02T18:07:40.777968+00:00"
+      },
+      "url": "https://servicios.mpr.es/VisorPublicaciones/visordocumentosicopo.aspx?NIPO=230260042&SUBNIPO=&IDPUBLICACION=007823026"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "viejas-competencias-nuevas-tecnologias-oit",
+      "objetivo": "viejas-competencias-nuevas-tecnologias-oit:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:41.089003+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=utf-8",
+        "cuerpo_sha256": "b818c2c206003ff380b0a4a069dd463accc02ed1c723b851fb3e8d4612801b0e",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.ilo.org/es/resource/articulo/viejas-competencias-para-nuevas-tecnologias",
+        "url_final": "https://www.ilo.org/es/resource/articulo/viejas-competencias-para-nuevas-tecnologias",
+        "vence_utc": "2027-01-02T18:07:41.089003+00:00"
+      },
+      "url": "https://www.ilo.org/es/resource/articulo/viejas-competencias-para-nuevas-tecnologias"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "ia-homogeniza-lenguaje-sinc",
+      "objetivo": "ia-homogeniza-lenguaje-sinc:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:41.410757+00:00",
+        "codigo_http": null,
+        "content_type": "text/html; charset=UTF-8",
+        "cuerpo_sha256": "7cb857ee92620458a97b2ced023fefafdad5427eeb96b218479aa363291904f6",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.agenciasinc.es/Noticias/Las-herramientas-de-IA-para-generar-texto-homogenizan-el-lenguaje",
+        "url_final": "https://www.agenciasinc.es/Noticias/Las-herramientas-de-IA-para-generar-texto-homogenizan-el-lenguaje",
+        "vence_utc": "2027-01-02T18:07:41.410757+00:00"
+      },
+      "url": "https://www.agenciasinc.es/Noticias/Las-herramientas-de-IA-para-generar-texto-homogenizan-el-lenguaje"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "us-segur-ia-empresa-agencia-ciberseguretat",
+      "objetivo": "us-segur-ia-empresa-agencia-ciberseguretat:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:41.614261+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "216d9c5b8127a2abb8f1e6f88da227fad2ddd25926caba37a931c6a592a7512d",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/es/empresa/bones-practiques/us-segur-de-la-ia",
+        "url_final": "https://ciberseguretat.gencat.cat/es/empresa/bones-practiques/us-segur-de-la-ia",
+        "vence_utc": "2027-01-02T18:07:41.614261+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/es/empresa/bones-practiques/us-segur-de-la-ia"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "us-segur-ia-empresa-agencia-ciberseguretat",
+      "objetivo": "us-segur-ia-empresa-agencia-ciberseguretat:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:42.022383+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "bbcedc60e400d2ad9ef02c7d2a9ea97d28ca77f3c7d8daa64838dcc80c330df0",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/ca/empresa/bones-practiques/us-segur-de-la-ia",
+        "url_final": "https://ciberseguretat.gencat.cat/ca/empresa/bones-practiques/us-segur-de-la-ia",
+        "vence_utc": "2027-01-02T18:07:42.022383+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/ca/empresa/bones-practiques/us-segur-de-la-ia"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "resumen-recomendaciones-ia-generativa-aepd",
+      "objetivo": "resumen-recomendaciones-ia-generativa-aepd:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:42.719330+00:00",
+        "codigo_http": null,
+        "content_type": "application/pdf",
+        "cuerpo_sha256": "37dd48c55058ec9b94ce0808e8033ccf0ff656da254c85e94ec838c0c09824bb",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "caracteres": 7934,
+          "estado": "legible_texto_extraido",
+          "metodo": "pypdf-7.4.2-extract_text",
+          "paginas": 4,
+          "proteccion_memoria": "RSS_supervisado_pausa_50ms_ps_max1s_no_techo_estricto",
+          "revision_visual": false,
+          "texto_sha256": "222580785d8bbd85c650693f5d3189ab21af5c829f67117e0dae46ec671d7187"
+        },
+        "resultado": "respuesta",
+        "url": "https://www.aepd.es/recurso-multimedia/resumen-basico-obligaciones-recomendaciones-iag-aepd",
+        "url_final": "https://www.aepd.es/guias/sumario-recomendaciones-iag-aepd.pdf",
+        "vence_utc": "2027-01-02T18:07:42.719330+00:00"
+      },
+      "url": "https://www.aepd.es/recurso-multimedia/resumen-basico-obligaciones-recomendaciones-iag-aepd"
+    },
+    {
+      "campo": "enlace",
+      "estado": "identidad_no_acreditada",
+      "id": "dades-compartides-ia-agencia-ciberseguretat",
+      "objetivo": "dades-compartides-ia-agencia-ciberseguretat:enlace",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:43.122106+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "f49611a001692ee4f3119f3130c78032ad2ab9ede12e8af5c5f6aba8f8d5e791",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/es/ciutadania/intelligencia-artificial/dades-compartides-intelligencia-artificial",
+        "url_final": "https://ciberseguretat.gencat.cat/es/ciutadania/intelligencia-artificial/dades-compartides-intelligencia-artificial",
+        "vence_utc": "2027-01-02T18:07:43.122106+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/es/ciutadania/intelligencia-artificial/dades-compartides-intelligencia-artificial"
+    },
+    {
+      "campo": "enlace_ca",
+      "estado": "identidad_no_acreditada",
+      "id": "dades-compartides-ia-agencia-ciberseguretat",
+      "objetivo": "dades-compartides-ia-agencia-ciberseguretat:enlace_ca",
+      "ultima_confirmacion": null,
+      "ultima_evidencia": null,
+      "ultimo_intento": {
+        "capturado_utc": "2026-12-26T18:07:43.626619+00:00",
+        "codigo_http": null,
+        "content_type": "text/html;charset=utf-8",
+        "cuerpo_sha256": "807e36d08a7120a7c5f16490ab72b78e6957a3de300ed7d689542eb176430789",
+        "error_tipo": null,
+        "estado": "identidad_no_acreditada",
+        "identidad_acreditada": false,
+        "lectura_tecnica": {
+          "estado": "legible",
+          "metodo": "HTMLParser-texto-visible-conservador"
+        },
+        "resultado": "respuesta",
+        "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/dades-compartides-intelligencia-artificial",
+        "url_final": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/dades-compartides-intelligencia-artificial",
+        "vence_utc": "2027-01-02T18:07:43.626619+00:00"
+      },
+      "url": "https://ciberseguretat.gencat.cat/ca/ciutadania/intelligencia-artificial/dades-compartides-intelligencia-artificial"
+    }
+  ],
+  "revision_editorial": "fuera_del_alcance",
+  "validez_dias": 7,
+  "verificados": 0,
+  "version": 2
+}

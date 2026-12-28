@@ -1,0 +1,6 @@
+{
+  "triggers": { "crons": ["15 3,4,5 * * *"] },
+  "vars": {
+    "FARO_ACTUALIZACION_PROGRAMADA": "{\"version\":2,\"habilitada\":true,\"cron\":\"15 5 * * *\",\"zona\":\"Europe/Madrid\"}"
+  }
+}

@@ -1,0 +1,172 @@
+.rc-cuerpo:not([data-conversacion]) .rc {
+  background-image: radial-gradient(ellipse at 86% 20%, var(--rc-superficie), transparent 68%);
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-conversacion {
+  flex: 0 1 auto;
+  margin-top: auto;
+  padding-top: 24px;
+  padding-bottom: 0;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-compositor {
+  margin-bottom: auto;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  background: transparent;
+  border-top: 0;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-log {
+  gap: 20px;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-mensaje {
+  display: block;
+  margin-top: 0;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-avatar,
+.rc-cuerpo:not([data-conversacion]) .rc-autor {
+  display: none;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-mensaje[data-tipo="saludo"] {
+  margin-top: 8px;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-mensaje[data-tipo="saludo"] .rc-texto {
+  width: auto;
+  max-width: none;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-mensaje[data-tipo="saludo"] .rc-texto::before {
+  content: none;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-mensaje[data-tipo="saludo"] .rc-texto p:first-of-type {
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.25rem, 4.2vw, 3.375rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.048em;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-mensaje[data-tipo="saludo"] .rc-texto p + p {
+  margin-top: 9px;
+  color: var(--rc-tenue);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.rc-compositor[data-compacto="true"] .rc-caja {
+  gap: 4px;
+  padding: 9px 10px 8px 16px;
+  border-radius: 16px;
+}
+
+.rc-compositor[data-compacto="true"] .rc-caja-etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rc-compositor[data-compacto="true"]:not([data-ampliado="true"]) .rc-caja {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "texto acciones";
+  column-gap: 8px;
+  align-items: end;
+}
+
+.rc-compositor[data-compacto="true"] .rc-caja textarea {
+  grid-area: texto;
+}
+
+.rc-compositor[data-compacto="true"]:not([data-ampliado="true"]) .rc-caja textarea {
+  min-height: 44px;
+  padding-block: 8px;
+}
+
+.rc-compositor[data-compacto="true"] .rc-caja-barra {
+  grid-area: acciones;
+  gap: 6px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rc-compositor[data-compacto="true"] #ampliar,
+.rc-compositor[data-compacto="true"]:not([data-ampliado="true"]) .rc-teclas,
+.rc-compositor[data-compacto="true"] .rc-enviar > span {
+  display: none;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-sugerencias > .rc-sugerencia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 15px;
+  color: var(--rc-acento);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  background: var(--rc-papel);
+  border: 1px solid var(--rc-linea-campo);
+  border-radius: 999px;
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-sugerencias > .rc-sugerencia::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-sugerencias > .rc-sugerencia:hover,
+.rc-cuerpo:not([data-conversacion]) .rc-sugerencias > .rc-sugerencia:focus-visible {
+  color: var(--rc-acento);
+  background: var(--rc-acento-fondo);
+  border-color: var(--rc-acento);
+}
+
+.rc-cuerpo:not([data-conversacion]) .rc-sugerencias > .rc-sugerencia:focus-visible {
+  outline: 2px solid var(--rc-acento);
+  outline-offset: 3px;
+}
+
+@media (max-width: 580px) {
+  .rc-cuerpo:not([data-conversacion]) .rc-conversacion {
+    margin-top: 0;
+    padding-top: 24px;
+  }
+
+  .rc-cuerpo:not([data-conversacion]) .rc-sugerencias {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .rc-cuerpo:not([data-conversacion]) .rc-texto {
+    max-width: 100%;
+  }
+}

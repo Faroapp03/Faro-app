@@ -1,0 +1,482 @@
+"""Cliente privado del job: OIDC fresco por fase y confirmación explícita antes de continuar.
+
+La rotación permite dos reintentos del GET público por cortes. La propagación exige permiso explícito. El presupuesto
+monotónico rechaza confirmaciones tardías; DNS y una operación del SDK/SO ya iniciada pueden añadir margen al cierre.
+
+Un fallo dice de qué clase es: sin respuesta (`ServidorSinRespuesta`, lo enviado pudo quedar hecho y repetirlo es
+seguro), rechazo con respuesta (`RechazoDelServidor`) o respuesta ilegible (`ErrorMantenimiento`).
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib as hashlib
+import json
+import re
+import ssl
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from http import HTTPStatus
+from types import TracebackType
+from typing import Any, Literal
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+import urllib3
+from urllib3.exceptions import HTTPError
+from urllib3.util import Timeout
+
+from plataforma_datos.comun.confianza_tls import contexto_tls
+from plataforma_datos.comun.nucleo import FormatoInesperado
+from plataforma_datos.comun.perfil_web import cabeceras_identidad
+from plataforma_datos.comun.red import turno_por_dominio
+from plataforma_datos.orquestacion import diagnostico_manifiesto as diagnostico
+from plataforma_datos.orquestacion import diario_mantenimiento as diario
+from plataforma_datos.orquestacion import lectura_manifiesto_publico as lectura_manifiesto
+from plataforma_datos.orquestacion import transporte_mantenimiento as transporte
+from plataforma_datos.orquestacion.almacen_trabajos import ACCIONES
+from plataforma_datos.orquestacion.errores_mantenimiento import (
+    ActivacionNoDisponible,
+    ErrorMantenimiento,
+    ServidorSinRespuesta,
+)
+from plataforma_datos.orquestacion.errores_mantenimiento import (
+    RechazoDelServidor as RechazoDelServidor,
+)
+from plataforma_datos.orquestacion.lectura_activacion import validar_cierre_solicitado
+from plataforma_datos.orquestacion.lectura_manifiesto_publico import (
+    MAX_MANIFIESTO_WEB_BYTES as MAX_MANIFIESTO_WEB_BYTES,
+)
+from plataforma_datos.orquestacion.lectura_manifiesto_publico import RUTA_MANIFIESTO_WEB as RUTA_MANIFIESTO_WEB
+from plataforma_datos.orquestacion.lectura_manifiesto_publico import TAM_BLOQUE as TAM_BLOQUE
+from plataforma_datos.orquestacion.propagacion import ManifiestoAnterior, esperar_manifiesto
+from plataforma_datos.orquestacion.respuesta_mantenimiento import (
+    ERROR_GENERICO as ERROR_GENERICO,
+)
+from plataforma_datos.orquestacion.respuesta_mantenimiento import (
+    TIPO_JSON,
+    LimitesRespuesta,
+    leer_respuesta,
+)
+from plataforma_datos.orquestacion.respuesta_mantenimiento import (
+    exigir as _exigir,
+)
+from plataforma_datos.orquestacion.respuesta_mantenimiento import (
+    json_cerrado as _json,
+)
+from plataforma_datos.orquestacion.respuesta_mantenimiento import (
+    restante as _restante,
+)
+
+MAX_INICIO_BYTES = 4096
+MAX_RESULTADO_BYTES = 132 * 1024 + 4 * 1024 * 1024
+MAX_TOKEN_BYTES = 16_384
+MAX_RESPUESTA_OIDC = 32 * 1024
+MAX_CONFIRMACION_BYTES = 1024
+MAX_CONSTRUCCION_BYTES = 1024
+MAX_ACTIVACION_BYTES = 16 * 1024
+RUTA_ACTIVACION = "/mantenimiento/activacion"
+MAX_URL_BYTES = 8192
+MAX_AUDIENCIA_BYTES = 256
+MAX_REVISION = 2**53 - 1
+PUERTO_HTTPS = 443
+CONEXION_S = 5
+PLAZO_SERVIDOR_S = 45
+MARGEN_SOBRE_EL_SERVIDOR_S = 5
+LECTURA_S = PLAZO_SERVIDOR_S + MARGEN_SOBRE_EL_SERVIDOR_S
+ESCRITURA_S = LECTURA_S
+PLAZO_FASE_S = 2 * (CONEXION_S + LECTURA_S)
+RUTA_INICIO = "/mantenimiento/inicio"
+RUTA_RESULTADO = "/mantenimiento/resultado"
+RUTA_CONSTRUCCION = "/mantenimiento/construccion"
+RUTA_PRUEBA_MANIFIESTO = RUTA_CONSTRUCCION + "?prueba=manifiesto"
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+VERSION_ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+JWT = re.compile(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+")
+type Confirmacion = Literal["aplicado", "repetido"]
+
+
+def _comparar_claim(claims: dict, nombre: str, esperado: str) -> str:
+    if nombre not in claims:
+        return "ausente"
+    return "coincide" if claims[nombre] == claims.get(esperado) else "distinto"
+
+
+@contextmanager
+def _solo_errores_cerrados() -> Iterator[None]:
+    """Deja salir cada fallo como su clase cerrada, sin el texto ni la cadena del error original.
+
+    Yields:
+        La operación con el servidor.
+
+    Raises:
+        ServidorSinRespuesta: Si no hubo respuesta a tiempo, la conexión se cortó o el servidor respondió un 5xx.
+        ErrorMantenimiento: Si el servidor rechazó lo enviado (`RechazoDelServidor`) o respondió algo ilegible.
+    """
+    try:
+        yield
+    except ErrorMantenimiento as error:
+        raise type(error)(ERROR_GENERICO) from None
+    except (HTTPError, OSError):
+        raise ServidorSinRespuesta(ERROR_GENERICO) from None
+    except (ValueError, TypeError, RecursionError):
+        raise ErrorMantenimiento(ERROR_GENERICO) from None
+
+
+def _url_https(valor: str) -> None:
+    _exigir(isinstance(valor, str) and 0 < len(valor) <= MAX_URL_BYTES and valor.isascii())
+    _exigir(not re.search(r"[\s\x00-\x1f\x7f\\]", valor))
+    url = urlsplit(valor)
+    _exigir(url.scheme == "https" and bool(url.hostname) and not url.username and not url.password)
+    _exigir(url.username is None and url.password is None and not url.fragment and url.geturl() == valor)
+    host = f"[{url.hostname}]" if ":" in url.hostname else url.hostname
+    autoridad = host + (f":{url.port}" if url.port is not None and url.port != PUERTO_HTTPS else "")
+    _exigir(url.netloc == autoridad and url.port != 0)
+
+
+def validar_origen_publico(origen: str) -> None:
+    """Valida un origen HTTPS canónico antes de reservar o ejecutar efectos remotos."""
+    _url_https(origen)
+    url = urlsplit(origen)
+    _exigir(not url.path and not url.query)
+
+
+def _direccion_oidc(origen: str, direccion: str) -> str:
+    _url_https(origen)
+    _exigir(not urlsplit(origen).path and not urlsplit(origen).query)
+    audiencia = origen + RUTA_RESULTADO
+    _exigir(len(audiencia.encode()) <= MAX_AUDIENCIA_BYTES)
+    _url_https(direccion)
+    url = urlsplit(direccion)
+    audiencias = [
+        valor
+        for clave, valor in parse_qsl(
+            url.query, keep_blank_values=True, strict_parsing=True, encoding="utf-8", errors="strict"
+        )
+        if clave == "audience"
+    ]
+    _exigir(not audiencias or audiencias == [audiencia])
+    if audiencias:
+        return direccion
+    query = (url.query + "&" if url.query else "") + urlencode({"audience": audiencia})
+    resultado = urlunsplit((url.scheme, url.netloc, url.path, query, ""))
+    _exigir(len(resultado) <= MAX_URL_BYTES)
+    return resultado
+
+
+class ClienteMantenimientoGitHub:
+    """Mantiene solo la credencial privada de solicitud; nunca guarda el JWT de una fase."""
+
+    def __init__(self, origen: str, url_oidc: str, token_solicitud: str) -> None:
+        try:
+            direccion = _direccion_oidc(origen, url_oidc)
+            _exigir(isinstance(token_solicitud, str) and 0 < len(token_solicitud) <= MAX_TOKEN_BYTES)
+            _exigir(re.fullmatch(r"[\x21-\x7e]+", token_solicitud) is not None)
+            self._identidad = cabeceras_identidad()
+        except (ValueError, TypeError, FormatoInesperado):
+            raise ErrorMantenimiento(ERROR_GENERICO) from None
+        self._origen = origen
+        self._direccion_oidc = direccion
+        self._token_solicitud = token_solicitud
+        self._cerrado = False
+        self._http = urllib3.PoolManager(
+            num_pools=2, maxsize=1, block=True, cert_reqs=ssl.CERT_REQUIRED, ssl_context=contexto_tls()
+        )
+        transporte.configurar(self._http)
+
+    def _pedir(  # noqa: PLR0913 - Límites diferentes para OIDC, llamada de retorno y activación; mismo transporte.
+        self,
+        url: str,
+        token: str,
+        plazo: float,
+        cuerpo: bytes | None = None,
+        *,
+        limite_get: int = MAX_RESPUESTA_OIDC,
+        limite_post: int = MAX_CONFIRMACION_BYTES,
+    ) -> dict[str, Any]:
+        metodo = "GET" if cuerpo is None else "POST"
+        limite = limite_get if cuerpo is None else limite_post
+        with turno_por_dominio(url):
+            restante = _restante(plazo)
+            cabeceras = {
+                **self._identidad,
+                "Accept": "application/json",
+                "Accept-Encoding": "identity",
+                "Cache-Control": "no-store",
+                "Authorization": f"Bearer {token}",
+            }
+            if cuerpo is not None:
+                cabeceras["Content-Type"] = "application/json"
+            servicio: Literal["oidc", "autoridad"] = "oidc" if url == self._direccion_oidc else "autoridad"
+            with transporte.observar(plazo, ESCRITURA_S, servicio):
+                respuesta = self._http.request(
+                    metodo,
+                    url,
+                    body=cuerpo,
+                    headers=cabeceras,
+                    redirect=False,
+                    retries=False,
+                    preload_content=False,
+                    decode_content=False,
+                    timeout=Timeout(total=restante, connect=min(CONEXION_S, restante), read=min(LECTURA_S, restante)),
+                    pool_timeout=restante,
+                )
+            try:
+                _restante(plazo)
+                try:
+                    return leer_respuesta(
+                        respuesta,
+                        LimitesRespuesta(limite, plazo, LECTURA_S),
+                        servicio,
+                        manifiesto=url == self._origen + RUTA_PRUEBA_MANIFIESTO,
+                        reserva=cuerpo is None
+                        and url.startswith(self._origen + RUTA_CONSTRUCCION + "?prueba=reserva&"),
+                    )
+                except ValueError as error:
+                    if isinstance(error, ServidorSinRespuesta) and respuesta.status == HTTPStatus.OK:
+                        raise
+                    diario.anotar(
+                        "respuesta-http",
+                        "rechazada",
+                        servicio=servicio,
+                        http=respuesta.status,
+                        tipoJsonAdmitido=bool(TIPO_JSON.fullmatch(respuesta.headers.get("content-type", ""))),
+                        sinCompresion=respuesta.headers.get("content-encoding", "identity").lower() == "identity",
+                    )
+                    if (
+                        isinstance(error, ServidorSinRespuesta)
+                        and cuerpo is not None
+                        and url == self._origen + RUTA_ACTIVACION
+                        and respuesta.status in (HTTPStatus.INTERNAL_SERVER_ERROR, HTTPStatus.SERVICE_UNAVAILABLE)
+                    ):
+                        _restante(plazo)
+                        raise ActivacionNoDisponible(ERROR_GENERICO) from None
+                    raise
+            finally:
+                respuesta.close()
+                respuesta.release_conn()
+
+    def _token(self, plazo: float) -> str:
+        _exigir(not self._cerrado)
+        respuesta = self._pedir(self._direccion_oidc, self._token_solicitud, plazo)
+        token = respuesta.get("value")
+        _exigir(isinstance(token, str) and 0 < len(token) <= MAX_TOKEN_BYTES and JWT.fullmatch(token) is not None)
+        if diario.activo():
+            try:
+                claims = _json(base64.urlsafe_b64decode(token.split(".")[1] + "==="))
+                diario.anotar(
+                    "identidad-oidc",
+                    "metadatos",
+                    audienciaEsperada=claims.get("aud") == self._origen + RUTA_RESULTADO,
+                    referenciaDeJob=_comparar_claim(claims, "job_workflow_ref", "workflow_ref"),
+                    revisionDeJob=_comparar_claim(claims, "job_workflow_sha", "workflow_sha"),
+                )
+            except (ValueError, TypeError, UnicodeError):
+                diario.anotar("identidad-oidc", "metadatos-ilegibles")
+        return token
+
+    def _confirmar(self, ruta: str, cuerpo: bytes) -> Confirmacion:
+        with _solo_errores_cerrados():
+            plazo = time.monotonic() + PLAZO_FASE_S
+            with diario.paso("identidad-oidc"):
+                token = self._token(plazo)
+            confirmacion = self._pedir(self._origen + ruta, token, plazo, cuerpo)
+            _exigir(set(confirmacion) == {"estado"} and confirmacion["estado"] in ("aplicado", "repetido"))
+            _restante(plazo)
+            return confirmacion["estado"]
+
+    def confirmar_inicio(self, solicitud_id: str, revision_reserva: int, accion: str) -> Confirmacion:
+        """Obtiene permiso solo tras una respuesta confirmada para la reserva explícita.
+
+        Returns:
+            aplicado o repetido; ningún error autoriza continuar.
+        """
+        _exigir(isinstance(solicitud_id, str) and UUID.fullmatch(solicitud_id) is not None)
+        _exigir(type(revision_reserva) is int and 0 < revision_reserva <= MAX_REVISION and accion in ACCIONES)
+        cuerpo = json.dumps(
+            {"solicitudId": solicitud_id, "revisionReserva": revision_reserva, "accion": accion}, separators=(",", ":")
+        ).encode()
+        _exigir(len(cuerpo) <= MAX_INICIO_BYTES)
+        return self._confirmar(RUTA_INICIO, cuerpo)
+
+    def enviar_resultado(self, cuerpo: bytes) -> Confirmacion:
+        """Envía los mismos bytes conservados por el ejecutor, sin modificar el recibo.
+
+        Returns:
+            aplicado o repetido, sin afirmar activación de datos.
+        """
+        _exigir(isinstance(cuerpo, bytes) and 0 < len(cuerpo) <= MAX_RESULTADO_BYTES)
+        return self._confirmar(RUTA_RESULTADO, cuerpo)
+
+    def observar_construccion(self, *, plazo: float | None = None) -> str:
+        """Consulta la versión ejecutada; observarla no concede permiso ni confirma una activación.
+
+        Returns:
+            Identificador canónico de versión Cloudflare tras una respuesta confirmada.
+
+        Raises:
+            ErrorMantenimiento: Si no se confirma la identidad dentro del plazo y el contrato cerrados.
+        """
+        with _solo_errores_cerrados():
+            limite = time.monotonic() + PLAZO_FASE_S
+            plazo = limite if plazo is None else min(plazo, limite)
+            with diario.paso("identidad-oidc"):
+                token = self._token(plazo)
+            respuesta = self._pedir(self._origen + RUTA_CONSTRUCCION, token, plazo, limite_get=MAX_CONSTRUCCION_BYTES)
+            _exigir(
+                set(respuesta) == {"version", "versionId"}
+                and type(respuesta["version"]) is int
+                and respuesta["version"] == 1
+                and isinstance(respuesta["versionId"], str)
+                and VERSION_ID.fullmatch(respuesta["versionId"]) is not None
+            )
+            _restante(plazo)
+            return respuesta["versionId"]
+
+    def activacion(self, operacion: str, solicitud: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Transfiere una operación privada cerrada con OIDC nuevo, sin reintentar.
+
+        Returns:
+            Estado privado recibido, acotado y sin interpretar como permiso de efecto remoto.
+
+        Raises:
+            ErrorMantenimiento: Si no se confirma el intercambio cerrado dentro del plazo.
+        """
+        _exigir(
+            operacion == "cerrar-solicitado"
+            or operacion
+            in ("leer", "reservar", "reintentar", "paso", "leer-recuperacion", "recuperar", "paso-recuperacion")
+        )
+        _exigir((operacion in ("leer", "leer-recuperacion")) == (solicitud is None))
+        documento = {"operacion": operacion}
+        if solicitud is not None:
+            _exigir(type(solicitud) is dict)
+            documento["solicitud"] = solicitud
+        with _solo_errores_cerrados():
+            if operacion == "cerrar-solicitado":
+                validar_cierre_solicitado(solicitud)
+            cuerpo = json.dumps(documento, separators=(",", ":"), allow_nan=False).encode()
+            _exigir(0 < len(cuerpo) <= MAX_ACTIVACION_BYTES)
+            plazo = time.monotonic() + PLAZO_FASE_S
+            respuesta = self._pedir(
+                self._origen + RUTA_ACTIVACION,
+                self._token(plazo),
+                plazo,
+                cuerpo,
+                limite_post=MAX_ACTIVACION_BYTES,
+            )
+            estados = (
+                ("leido",)
+                if operacion in ("leer", "leer-recuperacion")
+                else ("aplicado", "repetido", "conflicto", "ocupado")
+            )
+            _exigir(set(respuesta) == {"estado", "activacion"} and respuesta["estado"] in estados)
+            _exigir(type(respuesta["activacion"]) is dict)
+            _restante(plazo)
+            return respuesta
+
+    def _huella_manifiesto_publico(self, origen: str, plazo: float) -> str | None:
+        limites = lectura_manifiesto.Limites(CONEXION_S, LECTURA_S, _restante)
+        return lectura_manifiesto.huella_publica(self._http, self._identidad, origen, plazo, limites)
+
+    def huella_publicada(self) -> str:
+        """Lee únicamente el manifiesto público del origen verificado, sin cabeceras privadas.
+
+        Returns:
+            Huella del manifiesto servido a los visitantes.
+        """
+        _exigir(not self._cerrado)
+        plazo = time.monotonic() + PLAZO_FASE_S
+        # Entre la reserva y el resultado pueden pasar horas. Descarta los sockets de inicio antes de restaurar.
+        self._http.clear()
+        limites = lectura_manifiesto.Limites(CONEXION_S, LECTURA_S, _restante)
+
+        dato = lectura_manifiesto.huella_de_rotacion(self._identidad, self._origen, plazo, limites)
+        _exigir(dato is not None)
+        _restante(plazo)
+        return dato
+
+    def comprobar_manifiesto_web(
+        self,
+        origen: str,
+        sha256: str,
+        *,
+        version_id: str | None = None,
+        reintentar_version: bool = False,
+        anterior: ManifiestoAnterior | None = None,
+    ) -> None:
+        """Coteja la huella exacta y solo admite esperar la anterior cuando la acredita la misma pareja.
+
+        Raises:
+            ErrorMantenimiento: Si la huella, la versión o el transporte no confirman la expectativa.
+            VersionDesfasada: Si la lectura identifica otra versión y no se autoriza repetirla.
+            ServidorSinRespuesta: Si vence el plazo o el servidor no responde.
+            HTTPError: La frontera lo convierte en `ServidorSinRespuesta`.
+            OSError: La frontera lo convierte en `ServidorSinRespuesta`.
+        """
+        with _solo_errores_cerrados():
+            _exigir(not self._cerrado)
+            validar_origen_publico(origen)
+            _exigir(isinstance(sha256, str) and SHA256.fullmatch(sha256) is not None)
+            _exigir(
+                version_id is None or (isinstance(version_id, str) and VERSION_ID.fullmatch(version_id) is not None)
+            )
+            _exigir(type(reintentar_version) is bool)
+            if anterior is not None:
+                _exigir(reintentar_version and version_id is not None and isinstance(anterior, ManifiestoAnterior))
+                _exigir(isinstance(anterior.sha256, str) and SHA256.fullmatch(anterior.sha256) is not None)
+                _exigir(anterior.version is None or callable(anterior.version))
+            plazo_total = time.monotonic() + 2 * PLAZO_FASE_S
+            publico = min(plazo_total, time.monotonic() + PLAZO_FASE_S)
+            with diagnostico.lectura_publica():
+                huella_publica = self._huella_manifiesto_publico(origen, publico)
+                if anterior is not None and huella_publica == anterior.sha256 != sha256:
+                    esperar_manifiesto(
+                        lambda plazo: self._huella_manifiesto_publico(origen, plazo), sha256, anterior.sha256, publico
+                    )
+                    anterior.confirmar_version(self, version_id, plazo_total)
+                    return
+            if huella_publica is not None:
+                diagnostico.exigir(huella_publica == sha256, "huella-distinta", "publico")
+                return
+            diagnostico.exigir(origen == self._origen, "origen-distinto", "publico")
+            diagnostico.exigir(version_id is not None, "version-no-indicada", "publico")
+            privado = min(plazo_total, time.monotonic() + PLAZO_FASE_S)
+            try:
+                self._prueba_manifiesto(version_id, sha256, privado)
+            except diagnostico.VersionDesfasada:
+                if not reintentar_version:
+                    raise
+                observado = self.observar_construccion(plazo=plazo_total)
+                diagnostico.exigir(observado == version_id, "version-servida-distinta", "prueba")
+                diario.anotar("manifiesto-web", "reintento", categoria="version-distinta", canal="prueba")
+                self._prueba_manifiesto(version_id, sha256, min(plazo_total, time.monotonic() + PLAZO_FASE_S))
+
+    def _prueba_manifiesto(self, version: str, sha256: str, plazo: float) -> None:
+        with diario.paso("identidad-oidc"):
+            token = self._token(plazo)
+        try:
+            prueba = self._pedir(self._origen + RUTA_PRUEBA_MANIFIESTO, token, plazo, limite_get=MAX_CONSTRUCCION_BYTES)
+        except (HTTPError, OSError):
+            diagnostico.registrar("transporte", "prueba")
+            raise
+        diagnostico.prueba(prueba, version, sha256)
+        _restante(plazo)
+
+    def close(self) -> None:
+        """Cierra las conexiones una sola vez y retira la credencial de la instancia."""
+        if not self._cerrado:
+            self._cerrado = True
+            self._token_solicitud = ""
+            self._direccion_oidc = ""
+            self._http.clear()
+
+    def __enter__(self) -> ClienteMantenimientoGitHub:
+        _exigir(not self._cerrado)
+        return self
+
+    def __exit__(
+        self, _tipo: type[BaseException] | None, _error: BaseException | None, _traza: TracebackType | None
+    ) -> None:
+        self.close()

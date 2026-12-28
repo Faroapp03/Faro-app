@@ -1,0 +1,113 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--fuente-texto);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--color-tinta);
+  background: var(--color-fondo);
+}
+
+:root[data-traduciendo] body {
+  visibility: hidden;
+}
+
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden debe ganar a cualquier display de componente */
+  display: none !important;
+}
+
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: 5px;
+}
+
+.salto {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  padding: 8px 12px;
+  color: var(--color-tinta);
+  background: var(--color-panel);
+  border: 1px solid var(--color-linea);
+}
+
+.salto:focus {
+  left: 8px;
+  z-index: 50;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.antetitulo {
+  margin: 0 0 18px;
+  color: var(--color-tenue);
+  font-size: var(--texto-minimo);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aviso-prototipo {
+  padding: 8px 18px;
+  color: var(--color-aviso-tinta);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+  background: var(--color-aviso-fondo);
+}
+
+.aviso-prototipo a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.ib-carta-pista,
+.ib-barra-tramo {
+  display: block;
+  border-radius: 999px;
+}
+
+.ib-carta-pista {
+  height: 0.62rem;
+  overflow: hidden;
+  background: var(--ib-pista, var(--tarjeta-informe-pista));
+}
+
+.ib-barra-tramo {
+  width: var(--ancho, 0%);
+  height: 100%;
+  background: var(--ib-azul, var(--dato-cataluna));
+}
+
+@media (forced-colors: active) {
+  .ib-carta-pista {
+    forced-color-adjust: none;
+    background: Canvas;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .ib-carta-pista > .ib-barra-tramo {
+    background: CanvasText;
+  }
+}

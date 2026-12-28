@@ -1,0 +1,60 @@
+@import url("./portada-apertura.css");
+@import url("./portada-secciones.css");
+@import url("./portada-adaptaciones.css");
+
+@media (prefers-reduced-motion: no-preference) {
+  .inicio-permitido .apertura-imagen {
+    animation: inicio-fundir 4.8s ease-in-out both;
+  }
+  .inicio-permitido .apertura-marca {
+    animation: inicio-aparecer 2s ease-in-out 1.5s both;
+  }
+  .inicio-permitido .apertura-entradilla {
+    animation: inicio-aparecer 2s ease-in-out 3s both;
+  }
+  .inicio-permitido .apertura-acciones {
+    animation: inicio-fundir 2s ease-in-out 4s both;
+  }
+  .inicio-permitido .explorar-cabecera {
+    animation: inicio-aparecer 2s ease-in-out 6s both;
+  }
+  .inicio-permitido .historia {
+    animation: inicio-aparecer 2s ease-in-out 8s both;
+  }
+  .inicio-permitido .historia:nth-child(2) {
+    animation-delay: 9.5s;
+  }
+  .inicio-permitido .historia:nth-child(3) {
+    animation-delay: 11s;
+  }
+  .inicio-observar .historia:not(.historia-visible) {
+    opacity: 0;
+    animation: none;
+  }
+  .inicio-observar .historia.historia-visible {
+    animation-delay: 0s;
+  }
+  .inicio-permitido .apertura-acciones:focus-within,
+  .inicio-permitido .historia:focus-visible {
+    opacity: 1;
+    animation: none;
+  }
+  @keyframes inicio-fundir {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes inicio-aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

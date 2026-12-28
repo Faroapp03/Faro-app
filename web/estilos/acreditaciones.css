@@ -1,0 +1,238 @@
+.acred-detalle summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.acred-detalle summary::-webkit-details-marker {
+  display: none;
+}
+.acred-detalle summary::after {
+  color: var(--color-tenue);
+  font-family: var(--fuente-mono);
+  font-size: 1.15rem;
+  content: "+";
+}
+.acred-detalle[open] summary::after {
+  content: "−";
+}
+.acred-detalle summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.acred-detalle summary:focus-visible {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+.acreditaciones .cursos-filtros-fila {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.acreditaciones .lecturas-desplegable-panel {
+  max-height: min(62vh, 430px);
+  overflow-y: auto;
+}
+.acreditaciones .lecturas-opcion-n {
+  margin-left: auto;
+}
+.acreditaciones .lecturas-ficha-banda-tipo {
+  min-width: 0;
+}
+.acreditaciones .lecturas-ficha-banda-rotulo {
+  min-width: 0;
+  line-height: 1.45;
+}
+.acred-ficha .lecturas-vistazo {
+  margin-bottom: 0;
+}
+.acred-oficios {
+  max-width: 68ch;
+  color: var(--color-tenue);
+  line-height: 1.6;
+}
+.acred-oficios strong {
+  color: var(--color-tinta);
+  font-weight: 500;
+}
+.acred-detalle {
+  margin: -12px -28px 0;
+  padding: 6px 28px;
+  border-top: 1px solid var(--color-linea);
+}
+.acred-detalle ul {
+  max-width: 72ch;
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+.acred-detalle li {
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+.acred-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -12px -28px 0;
+  padding: 16px 28px 20px;
+  border-top: 1px solid var(--color-linea);
+}
+.pagina .acred-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alto-control);
+  padding: 6px 18px;
+  color: var(--color-tinta);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  background: var(--color-panel);
+  border: 1px solid var(--color-linea);
+  border-radius: 10px;
+}
+.pagina .acred-boton:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--color-acento) 8%, var(--color-panel));
+  border-color: var(--color-tinta);
+}
+.pagina .acred-boton--principal {
+  color: var(--color-panel);
+  background: var(--color-tinta);
+  border-color: var(--color-tinta);
+}
+.pagina .acred-boton--principal:is(:hover, :focus-visible) {
+  background: var(--color-tinta);
+  filter: brightness(1.15);
+}
+@media (max-width: 640px) {
+  .lecturas-vistazo.cursos-vistazo.acred-vistazo > div:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .acred-detalle {
+    margin: -12px -18px 0;
+    padding: 6px 18px;
+  }
+  .acred-acciones {
+    margin: -12px -18px 0;
+    padding: 14px 18px 18px;
+  }
+  .acred-acciones .acred-boton {
+    flex: 1 1 100%;
+  }
+}
+.acreditaciones .lecturas-cabecera {
+  padding-bottom: 24px;
+  border-bottom: 0;
+}
+.acreditaciones .cursos-bloque {
+  border-bottom: 0;
+}
+.pagina.acreditaciones .etapas[data-etapas="segmentos"] > .etapas-barra {
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+
+.oficios {
+  min-width: 0;
+  margin-top: 14px;
+}
+.oficios:empty {
+  display: none;
+}
+.oficios .oficios-titulo {
+  margin: 0 0 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-tinta);
+}
+.oficios-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oficios-fila .cursos-boton {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+  padding-block: 6px;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.oficios-fila .cursos-boton[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-acento) 8%, var(--color-panel));
+  border-color: var(--color-tinta);
+}
+.oficios-fila .cursos-boton[aria-pressed="true"]::before {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  content: "";
+  background: var(--color-tinta);
+  border-radius: 50%;
+}
+@media (max-width: 640px) {
+  .oficios-fila .cursos-boton {
+    min-height: 44px;
+  }
+  .acreditaciones .cursos-campo input {
+    padding-inline: 0;
+  }
+}
+#acred-resultados,
+[data-oficios],
+#acred-consulta,
+.acreditaciones [data-etapa] {
+  scroll-margin-top: 94px;
+}
+.nota-oferta {
+  margin: 0 0 18px;
+  color: var(--color-tenue);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.acreditaciones .cursos-herramientas {
+  grid-template-columns: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.acreditaciones .cursos-herramientas > [data-oficios] {
+  grid-column: 1 / -1;
+}
+.acreditaciones .cursos-campo input {
+  font-size: 1rem;
+}
+
+.acreditaciones .esperando-oficio {
+  display: none;
+}
+.acreditaciones .cursos-herramientas .cursos-campo:focus-within {
+  outline-offset: 3px;
+}
+
+.acreditaciones .seguir-faro {
+  margin: 4px 0 18px;
+  font-size: 1rem;
+}
+.acreditaciones .seguir-faro a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.acreditaciones [data-vacio] [data-recorrido] {
+  margin: 8px 0 0;
+  display: inline-flex;
+  align-items: center;
+  white-space: normal;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  padding-block: 12px;
+}

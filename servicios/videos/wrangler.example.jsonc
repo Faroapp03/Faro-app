@@ -1,0 +1,35 @@
+{
+  "name": "faro-videos-ejemplo",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "observability": {
+    "enabled": false
+  },
+  "r2_buckets": [
+    {
+      "binding": "VIDEOS",
+      "bucket_name": "faro-videos-ejemplo"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "ejemplo.invalid/videos/hd/54b2f6f48c2f758a53858ea515c801b2a1eaac6288ef27f7a3b023f391d57c9f.mp4",
+      "zone_name": "ejemplo.invalid"
+    },
+    {
+      "pattern": "ejemplo.invalid/videos/hd/ba4ae66e3a4babc27945b4d4485beba78c9e77199e1bec77a61b766e910e3765.mp4",
+      "zone_name": "ejemplo.invalid"
+    },
+    {
+      "pattern": "ejemplo.invalid/videos/hd/17f0181ff5143c0d6640af445e95df56655fd96f07c954dca06df9645f2e3826.mp4",
+      "zone_name": "ejemplo.invalid"
+    },
+    {
+      "pattern": "ejemplo.invalid/videos/hd/0871fb8a2efbc7a7266ebc665b40a4bb3aba924b49aeb92600f5b002555a120d.mp4",
+      "zone_name": "ejemplo.invalid"
+    }
+  ]
+}

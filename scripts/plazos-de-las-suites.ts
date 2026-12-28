@@ -1,0 +1,9 @@
+export const MARGEN_SOBRE_LA_MEDIDA = 1.2;
+
+export const MEDIDA_SUITE_UNIDAD_MS = 892_481;
+export const PLAZO_SUITE_UNIDAD_MS = 1_080_000;
+
+export const VARIACION_DEL_RUNNER = 1.54;
+
+export const MEDIDA_SUITE_NAVEGADOR_MS = 373_334;
+export const PLAZO_SUITE_NAVEGADOR_MS = 720_000;

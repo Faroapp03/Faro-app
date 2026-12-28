@@ -1,0 +1,174 @@
+import {
+  type AvisoPreparado,
+  type EstadoAvisoVigilante,
+  leerEstadoAvisoVigilante,
+  prepararAvisoVigilante,
+  retirarIncidenciasCerradas,
+} from '../../administracion/aviso-vigilante.ts';
+import type { ConfiguracionProgramada } from '../../administracion/configuracion-programada.ts';
+import type { ConfiguracionVigilante } from '../../administracion/configuracion-vigilante.ts';
+import {
+  MOTIVOS_FALLO_AVISO,
+  type MotivoFalloAviso,
+  type ResultadoEnvioAviso,
+} from '../../administracion/envio-aviso.ts';
+import type { EnvioPorCanal } from '../../administracion/envio-por-canal.ts';
+import { esEnteroTrabajo, exigirTrabajo, objetoTrabajo } from '../../administracion/estado-trabajos.js';
+import {
+  type IntentosPorCanal,
+  leerIntentosPorCanalSqlite,
+  registrarIntentosPorCanalSqlite,
+} from './aviso-canales-sqlite.ts';
+import type { SqlAccesoPublico } from './sqlite.ts';
+import { comprobarObservacionVigilanteEnTransaccion } from './vigilante-sqlite.ts';
+
+export interface UltimoIntentoAviso {
+  readonly en: number;
+  readonly resultado: 'enviado' | 'fallido';
+  readonly motivo: MotivoFalloAviso | null;
+}
+export interface RegistroAvisoVigilante {
+  readonly avisado: EstadoAvisoVigilante | null;
+  readonly ultimoIntento: UltimoIntentoAviso | null;
+}
+
+function prepararTabla(sql: SqlAccesoPublico): void {
+  sql.ejecutar(`CREATE TABLE IF NOT EXISTS administracion_vigilante_aviso (
+    id INTEGER PRIMARY KEY CHECK(id=1), avisado TEXT, intento_en INTEGER NOT NULL,
+    intento_resultado TEXT NOT NULL CHECK(intento_resultado IN ('enviado','fallido')), intento_motivo TEXT) STRICT`);
+}
+const VENTANA_ENVIO_MS = 60_000;
+function prepararReservas(sql: SqlAccesoPublico): void {
+  sql.ejecutar(
+    'CREATE TABLE IF NOT EXISTS administracion_vigilante_envio_pendiente (episodio TEXT PRIMARY KEY, propuesta_en INTEGER NOT NULL, vence_en INTEGER NOT NULL) STRICT',
+  );
+}
+function episodio(estado: EstadoAvisoVigilante): string {
+  return JSON.stringify([estado.estado, estado.incidencias.map((i) => [i.clave, i.motivo])]);
+}
+export function reservarEnvioAvisoSqlite(
+  sql: SqlAccesoPublico,
+  siguiente: EstadoAvisoVigilante,
+  ahora: number,
+): boolean {
+  prepararReservas(sql);
+  sql.ejecutar('DELETE FROM administracion_vigilante_envio_pendiente WHERE vence_en<=?', ahora);
+  if (siguiente.enviadoEn > ahora || ahora - siguiente.enviadoEn >= VENTANA_ENVIO_MS) {
+    return false;
+  }
+  const clave = episodio(siguiente);
+  const { avisado, ultimoIntento } = leerAvisoVigilanteSqlite(sql);
+  if (
+    avisado &&
+    ultimoIntento?.resultado === 'enviado' &&
+    ultimoIntento.en >= siguiente.enviadoEn &&
+    episodio(avisado) === clave
+  ) {
+    return false;
+  }
+  if (sql.filas('SELECT 1 FROM administracion_vigilante_envio_pendiente WHERE episodio=?', clave).length) {
+    return false;
+  }
+  sql.ejecutar(
+    'INSERT INTO administracion_vigilante_envio_pendiente VALUES(?,?,?)',
+    clave,
+    siguiente.enviadoEn,
+    ahora + VENTANA_ENVIO_MS,
+  );
+  return true;
+}
+function leerIntento(fila: Record<string, unknown>): UltimoIntentoAviso {
+  const o = objetoTrabajo(fila, 'avisado,id,intento_en,intento_motivo,intento_resultado');
+  exigirTrabajo(o.id === 1 && esEnteroTrabajo(o.intento_en));
+  exigirTrabajo(o.intento_resultado === 'enviado' || o.intento_resultado === 'fallido');
+  const motivo = MOTIVOS_FALLO_AVISO.find((m) => m === o.intento_motivo) ?? null;
+  exigirTrabajo((o.intento_resultado === 'fallido') === (motivo !== null));
+  return Object.freeze({ en: o.intento_en, resultado: o.intento_resultado, motivo });
+}
+export function leerAvisoPorCanalSqlite(
+  sql: SqlAccesoPublico,
+): Readonly<{ registro: RegistroAvisoVigilante; porCanal: IntentosPorCanal }> {
+  return Object.freeze({ registro: leerAvisoVigilanteSqlite(sql), porCanal: leerIntentosPorCanalSqlite(sql) });
+}
+export function leerAvisoVigilanteSqlite(sql: SqlAccesoPublico): RegistroAvisoVigilante {
+  const tabla = sql.filas(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='administracion_vigilante_aviso'",
+  );
+  const fila = tabla.length === 1 ? sql.filas('SELECT * FROM administracion_vigilante_aviso WHERE id=1')[0] : undefined;
+  if (!fila) {
+    return { avisado: null, ultimoIntento: null };
+  }
+  const texto = fila.avisado;
+  exigirTrabajo(texto === null || typeof texto === 'string');
+  return Object.freeze({
+    avisado: texto === null ? null : leerEstadoAvisoVigilante(JSON.parse(texto)),
+    ultimoIntento: leerIntento(fila),
+  });
+}
+export type EntradaAvisoVigilante =
+  | Readonly<{ configuracion: ConfiguracionVigilante; programada: ConfiguracionProgramada | undefined }>
+  | Readonly<{ configuracionNoValida: true }>;
+export const INCIDENCIA_CONFIGURACION_NO_VALIDA = Object.freeze({
+  clave: 'vigilante',
+  motivo: 'configuracion_no_valida',
+});
+function incidenciasDelAviso(sql: SqlAccesoPublico, entrada: EntradaAvisoVigilante, ahora: number) {
+  if ('configuracionNoValida' in entrada) {
+    return [INCIDENCIA_CONFIGURACION_NO_VALIDA];
+  }
+  return comprobarObservacionVigilanteEnTransaccion(
+    sql,
+    entrada.configuracion,
+    { programada: entrada.programada, observacion: { origen: 'recibo' } },
+    ahora,
+  ).incidencias;
+}
+export function prepararAvisoVigilanteSqlite(
+  sql: SqlAccesoPublico,
+  entrada: EntradaAvisoVigilante,
+  contexto: Readonly<{ ahora: number; panel: string }>,
+): AvisoPreparado | null {
+  const incidencias = incidenciasDelAviso(sql, entrada, contexto.ahora);
+  const avisado = leerAvisoVigilanteSqlite(sql).avisado;
+  const aviso = prepararAvisoVigilante(avisado, incidencias, contexto);
+  const depurado = aviso ? null : retirarIncidenciasCerradas(avisado, incidencias);
+  if (depurado) {
+    sql.ejecutar('UPDATE administracion_vigilante_aviso SET avisado=? WHERE id=1', JSON.stringify(depurado));
+  }
+  return aviso;
+}
+export function registrarEnvioAvisoSqlite(
+  sql: SqlAccesoPublico,
+  entrada: Readonly<{
+    envio: ResultadoEnvioAviso;
+    siguiente: EstadoAvisoVigilante;
+    canales?: readonly EnvioPorCanal[];
+  }>,
+  ahora: number,
+): RegistroAvisoVigilante {
+  prepararTabla(sql);
+  prepararReservas(sql);
+  sql.ejecutar(
+    'DELETE FROM administracion_vigilante_envio_pendiente WHERE episodio=? AND propuesta_en=?',
+    episodio(entrada.siguiente),
+    entrada.siguiente.enviadoEn,
+  );
+  const registro = leerAvisoVigilanteSqlite(sql);
+  if (registro.avisado && registro.avisado.enviadoEn > entrada.siguiente.enviadoEn) {
+    return registro;
+  }
+  if (entrada.canales) {
+    registrarIntentosPorCanalSqlite(sql, entrada.canales, ahora);
+  }
+  const previo = registro.avisado;
+  const enviado = entrada.envio.resultado === 'enviado';
+  const avisado = enviado ? leerEstadoAvisoVigilante(entrada.siguiente) : previo;
+  sql.ejecutar(
+    'INSERT OR REPLACE INTO administracion_vigilante_aviso VALUES (1,?,?,?,?)',
+    avisado === null ? null : JSON.stringify(avisado),
+    ahora,
+    entrada.envio.resultado,
+    entrada.envio.resultado === 'fallido' ? entrada.envio.motivo : null,
+  );
+  return leerAvisoVigilanteSqlite(sql);
+}

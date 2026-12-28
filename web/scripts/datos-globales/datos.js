@@ -1,0 +1,446 @@
+import { esBooleano, esNumero, esObjeto, esTexto, listaDe } from '../json.js';
+
+import { leerCalculado } from './calculados.js';
+
+import {
+  DatosGlobalesNoValidos,
+  enDosIdiomas,
+  esAnio,
+  esDireccionHttps,
+  esTextoLleno,
+  esTextoONulo,
+  esUnoDe,
+  exigir,
+  metadatosOpcionales,
+} from './contrato.js';
+
+export { DatosGlobalesNoValidos };
+
+export const DIRECCION_DE_LOS_DATOS = 'datos/datos-globales.json';
+const VERSION_DEL_CONTRATO = '1';
+const MAX_CARACTERES = 2_000_000;
+const MAX_TERRITORIOS = 300;
+const MAX_INDICADORES = 200;
+const MAX_VALORES = 1000;
+const MAX_EN_UN_BLOQUE = 50;
+const UNIDADES = /** @type {const} */ (['porcentaje']);
+const ESCALAS = Object.freeze({ porcentaje: Object.freeze({ minimo: 0, maximo: 100 }) });
+export const MILES_DE_PERSONAS = 'miles de personas';
+const NATURALEZAS = /** @type {const} */ (['medido', 'estimado']);
+const TIPOS = /** @type {const} */ (['region', 'pais', 'agregado']);
+const COBERTURAS = /** @type {const} */ (['ue', 'mundo', 'cataluna']);
+const ISO3 = /^[A-Z]{3}$/;
+const ID_DE_INDICADOR = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+const FECHA_AAAA_MM_DD = 10;
+
+/**
+ * @param {unknown} valor
+ * @returns {valor is string}
+ */
+function esFechaReal(valor) {
+  if (!esTexto(valor) || !FECHA.test(valor)) {
+    return false;
+  }
+  const instante = new Date(`${valor}T12:00:00Z`);
+  return Number.isFinite(instante.getTime()) && instante.toISOString().slice(0, FECHA_AAAA_MM_DD) === valor;
+}
+
+/**
+ * @import { EnDosIdiomas } from './contrato.js'
+ * @import { Calculado } from './calculados.js'
+ * @typedef {typeof NATURALEZAS[number]} Naturaleza
+ * @typedef {typeof TIPOS[number]} TipoDeTerritorio
+ * @typedef {typeof COBERTURAS[number]} Cobertura
+ * @typedef {{ id: string, nombre: EnDosIdiomas, definicion: EnDosIdiomas, unidad: 'porcentaje',
+ *   naturaleza: Naturaleza, fuente: string, tabla: string | null, licencia: string, url: string,
+ *   comparable: boolean, cobertura: Cobertura }} Indicador
+ * @typedef {{ indicador: string, valor: number, anio: number, nota: string | null }} Valor
+ * @typedef {{ codigo: string, iso3: string | null, tipo: TipoDeTerritorio, nombre: EnDosIdiomas,
+ *   valores: readonly Valor[] }} Territorio
+ * @typedef {{ territorio: string, valor: number, anio: number, nota: string | null }} Cifra
+ * @typedef {{ id: string, nombre: EnDosIdiomas, unidad: string, naturaleza: Naturaleza, fuente: string,
+ *   tabla: string | null, url: string, definicion?: EnDosIdiomas, licencia?: string, comparable?: boolean,
+ *   cobertura?: Cobertura, valores: readonly Cifra[] }} Recuento
+ * @typedef {{ id: string, nombre: EnDosIdiomas, norma: string, articulo: string, texto: string, valor: number,
+ *   unidad: string, anio: number, indicador: string, nota: EnDosIdiomas | null, url: string }} Meta
+ * @typedef {{ id: string, nombre: EnDosIdiomas, pregunta: string, unidad: 'porcentaje', naturaleza: 'opinion',
+ *   fuente: string, tabla: string | null, url: string, definicion?: EnDosIdiomas, licencia?: string,
+ *   comparable?: boolean, cobertura?: Cobertura, respuesta?: string, base?: string, campo?: string,
+ *   valores: readonly Cifra[] }} Encuesta
+ * @typedef {{ muestra: boolean, version: string, generado: string, indicadores: readonly Indicador[],
+ *   territorios: readonly Territorio[], recuentos: readonly Recuento[], metas: readonly Meta[],
+ *   encuestas: readonly Encuesta[], calculados: readonly Calculado[] }} DatosGlobales
+ */
+
+/**
+ * @param {Record<string, unknown>} valor
+ * @param {string} donde
+ * @returns {Pick<Encuesta, 'respuesta' | 'base' | 'campo'>}
+ */
+function textosDeEncuesta(valor, donde) {
+  const { respuesta, base, campo } = valor;
+  exigir(respuesta === undefined || esTextoLleno(respuesta), `${donde}.respuesta`);
+  exigir(base === undefined || esTextoLleno(base), `${donde}.base`);
+  exigir(campo === undefined || esTextoLleno(campo), `${donde}.campo`);
+  return {
+    ...(respuesta === undefined ? {} : { respuesta }),
+    ...(base === undefined ? {} : { base }),
+    ...(campo === undefined ? {} : { campo }),
+  };
+}
+
+export class DatosGlobalesNoDisponibles extends Error {}
+
+/**
+ * @param {unknown} valor
+ * @returns {valor is string | null}
+ */
+function esIso3ONulo(valor) {
+  return valor === null || (esTexto(valor) && ISO3.test(valor));
+}
+
+/**
+ * @param {unknown} valor
+ * @param {number} posicion
+ * @returns {Indicador}
+ */
+function leerIndicador(valor, posicion) {
+  const donde = `indicadores[${posicion}]`;
+  exigir(esObjeto(valor) && esTexto(valor.id) && ID_DE_INDICADOR.test(valor.id), `${donde}.id`);
+  const { id, unidad, naturaleza, fuente, tabla, licencia, url, comparable, cobertura } = valor;
+  exigir(esUnoDe(UNIDADES, unidad), `${id}.unidad`);
+  exigir(esUnoDe(NATURALEZAS, naturaleza), `${id}.naturaleza`);
+  exigir(esTextoLleno(fuente) && esTextoLleno(licencia), `${id}.fuente o .licencia`);
+  exigir(esTextoONulo(tabla), `${id}.tabla`);
+  exigir(esDireccionHttps(url), `${id}.url (https)`);
+  exigir(esBooleano(comparable) && esUnoDe(COBERTURAS, cobertura), `${id}.comparable o .cobertura`);
+  return Object.freeze({
+    id,
+    nombre: enDosIdiomas(valor.nombre, `${id}.nombre`),
+    definicion: enDosIdiomas(valor.definicion, `${id}.definicion`),
+    unidad,
+    naturaleza,
+    fuente,
+    tabla,
+    licencia,
+    url,
+    comparable,
+    cobertura,
+  });
+}
+
+/**
+ * @param {unknown} valor
+ * @param {string} donde
+ * @param {ReadonlyMap<string, Indicador>} indicadores
+ * @returns {Valor}
+ */
+function leerValor(valor, donde, indicadores) {
+  exigir(esObjeto(valor) && esTexto(valor.indicador), `${donde}.indicador`);
+  const indicador = indicadores.get(valor.indicador);
+  exigir(indicador !== undefined, `${donde}: el indicador «${valor.indicador}» no está en la lista`);
+  const escala = ESCALAS[indicador.unidad];
+  const cifra = valor.valor;
+  exigir(esNumero(cifra) && cifra >= escala.minimo && cifra <= escala.maximo, `${donde}.valor`);
+  const anio = valor.anio;
+  exigir(esAnio(anio), `${donde}.anio`);
+  const nota = valor.nota;
+  exigir(esTextoONulo(nota), `${donde}.nota`);
+  return Object.freeze({ indicador: indicador.id, valor: cifra, anio, nota });
+}
+
+/**
+ * @param {readonly Valor[]} valores
+ * @returns {Valor | undefined}
+ */
+function primeraFueraDeSuSerie(valores) {
+  /** @type {Set<string>} */
+  const vistos = new Set();
+  return valores.find((cifra, i) => {
+    const anterior = valores[i - 1];
+    const enSuSerie =
+      anterior?.indicador === cifra.indicador ? cifra.anio < anterior.anio : !vistos.has(cifra.indicador);
+    vistos.add(cifra.indicador);
+    return !enSuSerie;
+  });
+}
+
+/**
+ * @param {unknown} valor
+ * @param {number} posicion
+ * @param {ReadonlyMap<string, Indicador>} indicadores
+ * @returns {Territorio}
+ */
+function leerTerritorio(valor, posicion, indicadores) {
+  exigir(esObjeto(valor) && esTextoLleno(valor.codigo), `territorios[${posicion}].codigo`);
+  const { codigo, iso3, tipo } = valor;
+  exigir(esIso3ONulo(iso3), `${codigo}.iso3`);
+  exigir(esUnoDe(TIPOS, tipo), `${codigo}.tipo`);
+  exigir(tipo !== 'pais' || iso3 !== null, `${codigo}: un país sin ISO 3166-1 alfa-3`);
+  exigir(Array.isArray(valor.valores) && valor.valores.length <= MAX_VALORES, `${codigo}.valores`);
+  const valores = listaDe(valor.valores).map((cifra, i) => leerValor(cifra, `${codigo}.valores[${i}]`, indicadores));
+  const fuera = primeraFueraDeSuSerie(valores);
+  exigir(!fuera, `${codigo}: la serie de «${fuera?.indicador}» no va seguida y del año más reciente al más antiguo`);
+  return Object.freeze({ codigo, iso3, tipo, nombre: enDosIdiomas(valor.nombre, `${codigo}.nombre`), valores });
+}
+
+/**
+ * @param {unknown} valor
+ * @param {string} donde
+ * @param {number} maximo
+ * @returns {Cifra}
+ */
+function leerCifra(valor, donde, maximo) {
+  exigir(esObjeto(valor) && esTextoLleno(valor.territorio), `${donde}.territorio`);
+  const { territorio, anio, nota } = valor;
+  exigir(esNumero(valor.valor) && valor.valor >= 0 && valor.valor <= maximo, `${donde}.valor`);
+  exigir(esAnio(anio), `${donde}.anio`);
+  exigir(esTextoONulo(nota), `${donde}.nota`);
+  return Object.freeze({ territorio, valor: valor.valor, anio, nota });
+}
+
+/**
+ * @param {unknown} valores
+ * @param {string} donde
+ * @param {number} maximo
+ * @returns {readonly Cifra[]}
+ */
+function leerCifras(valores, donde, maximo) {
+  exigir(Array.isArray(valores) && valores.length > 0 && valores.length <= MAX_VALORES, `${donde}.valores`);
+  return Object.freeze(listaDe(valores).map((cifra, i) => leerCifra(cifra, `${donde}.valores[${i}]`, maximo)));
+}
+
+/**
+ * @param {unknown} valor
+ * @param {string} donde
+ */
+function leerCabecera(valor, donde) {
+  exigir(esObjeto(valor) && esTexto(valor.id) && ID_DE_INDICADOR.test(valor.id), `${donde}.id`);
+  const { id, fuente, tabla, url } = valor;
+  exigir(esTextoLleno(fuente) && esTextoONulo(tabla), `${id}.fuente o .tabla`);
+  exigir(esDireccionHttps(url), `${id}.url (https)`);
+  return {
+    id,
+    nombre: enDosIdiomas(valor.nombre, `${id}.nombre`),
+    fuente,
+    tabla,
+    url,
+    ...metadatosOpcionales(valor, id),
+  };
+}
+
+/**
+ * @param {unknown} valor
+ * @param {number} i
+ * @returns {Recuento}
+ */
+function leerRecuento(valor, i) {
+  const cabecera = leerCabecera(valor, `recuentos[${i}]`);
+  const { unidad, naturaleza, valores } = /** @type {Record<string, unknown>} */ (valor);
+  exigir(unidad === MILES_DE_PERSONAS && esUnoDe(NATURALEZAS, naturaleza), `${cabecera.id}.unidad o .naturaleza`);
+  return Object.freeze({
+    ...cabecera,
+    unidad,
+    naturaleza,
+    valores: leerCifras(valores, cabecera.id, Number.MAX_VALUE),
+  });
+}
+
+/**
+ * @param {unknown} valor
+ * @param {number} i
+ * @returns {Encuesta}
+ */
+function leerEncuesta(valor, i) {
+  const cabecera = leerCabecera(valor, `encuestas[${i}]`);
+  const campos = /** @type {Record<string, unknown>} */ (valor);
+  const { unidad, naturaleza, pregunta, valores } = campos;
+  exigir(unidad === 'porcentaje' && naturaleza === 'opinion', `${cabecera.id}.unidad o .naturaleza`);
+  exigir(esTextoLleno(pregunta), `${cabecera.id}.pregunta`);
+  const cifras = leerCifras(valores, cabecera.id, ESCALAS.porcentaje.maximo);
+  return Object.freeze({
+    ...cabecera,
+    pregunta,
+    unidad,
+    naturaleza,
+    valores: cifras,
+    ...textosDeEncuesta(campos, cabecera.id),
+  });
+}
+
+/**
+ * @param {unknown} valor
+ * @param {number} i
+ * @param {ReadonlyMap<string, string>} unidades
+ * @returns {Meta}
+ */
+function leerMeta(valor, i, unidades) {
+  exigir(esObjeto(valor) && esTexto(valor.id) && ID_DE_INDICADOR.test(valor.id), `metas[${i}].id`);
+  const { id, norma, articulo, texto, unidad, anio, indicador, url } = valor;
+  exigir(esTextoLleno(norma) && esTextoLleno(articulo) && esTextoLleno(texto), `${id}.norma, .articulo o .texto`);
+  exigir(esNumero(valor.valor) && Number.isFinite(valor.valor) && valor.valor > 0, `${id}.valor`);
+  exigir(esAnio(anio), `${id}.anio`);
+  exigir(esTexto(indicador) && esTexto(unidad) && unidades.get(indicador) === unidad, `${id}.indicador o .unidad`);
+  exigir(esDireccionHttps(url), `${id}.url (https)`);
+  const nota = valor.nota === null ? null : enDosIdiomas(valor.nota, `${id}.nota`);
+  return Object.freeze({
+    id,
+    nombre: enDosIdiomas(valor.nombre, `${id}.nombre`),
+    norma,
+    articulo,
+    texto,
+    valor: valor.valor,
+    unidad,
+    anio,
+    indicador,
+    nota,
+    url,
+  });
+}
+
+/**
+ * @template {{ id: string }} T
+ * @param {unknown} lista
+ * @param {string} nombre
+ * @param {(valor: unknown, i: number) => T} leer
+ * @returns {readonly T[]}
+ */
+function leerBloque(lista, nombre, leer) {
+  if (lista === undefined) {
+    return Object.freeze([]);
+  }
+  exigir(Array.isArray(lista) && lista.length <= MAX_EN_UN_BLOQUE, nombre);
+  const leidos = listaDe(lista).map(leer);
+  exigir(new Set(leidos.map((leido) => leido.id)).size === leidos.length, `${nombre}: dos con el mismo id`);
+  return Object.freeze(leidos);
+}
+
+/**
+ * @param {Record<string, unknown>} valor
+ * @param {readonly Indicador[]} indicadores
+ * @returns {Pick<DatosGlobales, 'recuentos' | 'metas' | 'encuestas' | 'calculados'>}
+ */
+function leerBloquesDelArchivo(valor, indicadores) {
+  const recuentos = leerBloque(valor.recuentos, 'recuentos', leerRecuento);
+  const unidades = new Map([...indicadores, ...recuentos].map(({ id, unidad }) => [id, unidad]));
+  exigir(unidades.size === indicadores.length + recuentos.length, 'un recuento con el id de un indicador');
+  const metas = leerBloque(valor.metas, 'metas', (meta, i) => leerMeta(meta, i, unidades));
+  const encuestas = leerBloque(valor.encuestas, 'encuestas', leerEncuesta);
+  exigir(
+    encuestas.every(({ id }) => !unidades.has(id)),
+    'una encuesta con el id de un indicador',
+  );
+  const calculados = leerBloque(valor.calculados, 'calculados', leerCalculado);
+  exigir(
+    calculados.every(({ id }) => !unidades.has(id) && encuestas.every((encuesta) => encuesta.id !== id)),
+    'una cifra calculada con el id de un indicador, un recuento o una encuesta',
+  );
+  return { recuentos, metas, encuestas, calculados };
+}
+
+/**
+ * @param {unknown} valor
+ * @returns {DatosGlobales}
+ */
+export function leerDatosGlobales(valor) {
+  exigir(esObjeto(valor) && valor.version === VERSION_DEL_CONTRATO, `version distinta de «${VERSION_DEL_CONTRATO}»`);
+  exigir(esFechaReal(valor.generado), 'generado (AAAA-MM-DD, un día que existe)');
+  exigir(valor.muestra === undefined || esBooleano(valor.muestra), 'muestra');
+  const listaDeIndicadores = valor.indicadores;
+  const listaDeTerritorios = valor.territorios;
+  exigir(Array.isArray(listaDeIndicadores) && listaDeIndicadores.length <= MAX_INDICADORES, 'indicadores');
+  exigir(Array.isArray(listaDeTerritorios) && listaDeTerritorios.length <= MAX_TERRITORIOS, 'territorios');
+  const indicadores = listaDe(listaDeIndicadores).map(leerIndicador);
+  const indicadoresPorId = new Map(indicadores.map((indicador) => [indicador.id, indicador]));
+  exigir(indicadoresPorId.size === indicadores.length, 'dos indicadores con el mismo id');
+  const territorios = listaDe(listaDeTerritorios).map((territorio, i) =>
+    leerTerritorio(territorio, i, indicadoresPorId),
+  );
+  exigir(new Set(territorios.map(({ codigo }) => codigo)).size === territorios.length, 'dos territorios iguales');
+  const bloques = leerBloquesDelArchivo(valor, indicadores);
+  return Object.freeze({
+    muestra: valor.muestra === true,
+    version: VERSION_DEL_CONTRATO,
+    generado: valor.generado,
+    indicadores: Object.freeze(indicadores),
+    territorios: Object.freeze(territorios),
+    ...bloques,
+  });
+}
+
+/**
+ * @param {(direccion: URL) => Promise<Response>} pedir
+ * @param {URL} raiz
+ * @returns {Promise<DatosGlobales>}
+ */
+export async function pedirDatosGlobales(pedir, raiz) {
+  const direccion = new URL(DIRECCION_DE_LOS_DATOS, raiz);
+  let texto = '';
+  try {
+    const respuesta = await pedir(direccion);
+    if (!respuesta.ok) {
+      throw new DatosGlobalesNoDisponibles(`${direccion.pathname}: estado ${respuesta.status}`);
+    }
+    texto = await respuesta.text();
+  } catch (error) {
+    if (error instanceof DatosGlobalesNoDisponibles) {
+      throw error;
+    }
+    throw new DatosGlobalesNoDisponibles(`${direccion.pathname}: sin respuesta`, { cause: error });
+  }
+  if (texto.length > MAX_CARACTERES) {
+    throw new DatosGlobalesNoDisponibles(`${direccion.pathname}: pasa de ${MAX_CARACTERES} caracteres`);
+  }
+  try {
+    return leerDatosGlobales(JSON.parse(texto));
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new DatosGlobalesNoDisponibles('No es JSON', { cause: error });
+    }
+    throw error;
+  }
+}
+
+/**
+ * @param {DatosGlobales} datos
+ * @param {string} codigo
+ * @returns {Territorio | null}
+ */
+export function territorioPorCodigo(datos, codigo) {
+  return datos.territorios.find((territorio) => territorio.codigo === codigo || territorio.iso3 === codigo) ?? null;
+}
+
+/**
+ * @param {DatosGlobales} datos
+ * @param {string} codigo
+ * @param {string} id
+ * @returns {Valor | null}
+ */
+export function valorDe(datos, codigo, id) {
+  const territorio = territorioPorCodigo(datos, codigo);
+  return territorio?.valores.find((valor) => valor.indicador === id) ?? null;
+}
+
+/**
+ * @param {DatosGlobales} datos
+ * @param {{ valores: readonly Cifra[] }} bloque
+ * @param {string} codigo
+ * @returns {Cifra | null}
+ */
+export function cifraDelBloque(datos, { valores }, codigo) {
+  const territorio = territorioPorCodigo(datos, codigo);
+  const codigos = territorio ? [territorio.codigo, territorio.iso3] : [codigo];
+  return valores.filter((cifra) => codigos.includes(cifra.territorio)).sort((a, b) => b.anio - a.anio)[0] ?? null;
+}
+
+/**
+ * @param {DatosGlobales} datos
+ * @param {string} codigo
+ * @param {string} id
+ * @returns {Valor[]}
+ */
+export function serieDe(datos, codigo, id) {
+  const territorio = territorioPorCodigo(datos, codigo);
+  return (territorio?.valores ?? []).filter((valor) => valor.indicador === id).sort((a, b) => a.anio - b.anio);
+}

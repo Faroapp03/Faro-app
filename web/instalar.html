@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Instala Faro como una aplicación en tu ordenador o tu móvil: cómo hacerlo en Chrome, Edge, Brave, Safari y Firefox."
+      data-texto-content="instalar.descripcion"
+    />
+    <meta name="theme-color" content="#f4f3f0" />
+    <meta name="apple-mobile-web-app-title" content="Faro" />
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title data-texto="instalar.titulo">Instalación · Faro</title>
+    <link rel="icon" href="imagenes/identidad/faro-editorial-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="imagenes/identidad/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials" />
+    <script src="scripts/tema-inicial.js"></script>
+    <script src="scripts/idioma-inicial.js"></script>
+    <link rel="stylesheet" href="estilos/tipografias.css" />
+    <link rel="stylesheet" href="estilos/tokens.css" />
+    <link rel="stylesheet" href="estilos/base.css" />
+    <link rel="stylesheet" href="estilos/contenidos.css" />
+    <link rel="stylesheet" href="estilos/instalar.css" />
+
+    <script type="module" src="scripts/instalar.js"></script>
+
+    <link rel="modulepreload" href="idiomas/cargar.js" />
+    <link rel="modulepreload" href="scripts/idioma.js" />
+    <link rel="modulepreload" href="scripts/textos.js" />
+    <link rel="modulepreload" href="scripts/version.js" />
+    <link rel="modulepreload" href="scripts/sitio.js" />
+  </head>
+  <body>
+    <a class="salto" href="#contenido" data-texto="comun.saltar">Saltar al contenido</a>
+    <header class="cabecera">
+      <button
+        class="menu-boton"
+        type="button"
+        aria-label="Abrir menú"
+        data-texto-aria-label="comun.menu.abrir"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="marca" href="inicio.html">
+        <span class="solo-lectores" data-texto="comun.marca.inicio">Faro, inicio</span>
+        <span class="marca-nombre" aria-hidden="true"
+          ><span class="marca-inicial"
+            >F<svg class="marca-luz" viewBox="0 0 18 8" focusable="false" aria-hidden="true"
+              ><path d="M1 4h16" /></svg
+            ></span
+          >ARO</span
+        >
+      </a>
+      <div class="cabecera-herramientas">
+        <div class="idioma" data-selector-idioma>
+          <button
+            class="idioma-boton"
+            type="button"
+            id="idioma-boton"
+            aria-label="Idioma: Castellano"
+            data-texto-aria-label="comun.idioma.boton"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="idioma-opciones"
+          >
+            <img
+              class="idioma-bandera idioma-bandera-es"
+              src="imagenes/identidad/bandera-espana.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+            <img
+              class="idioma-bandera idioma-bandera-ca"
+              src="imagenes/identidad/bandera-catalunya.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+          </button>
+          <div class="idioma-opciones" id="idioma-opciones" role="menu" aria-labelledby="idioma-boton" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-cambiar-idioma="es" lang="es"
+              ><img class="idioma-bandera" src="imagenes/identidad/bandera-espana.svg" alt="" width="24" height="16" />
+              <span>Castellano</span></button
+            >
+            <button type="button" role="menuitemradio" aria-checked="false" data-cambiar-idioma="ca" lang="ca"
+              ><img
+                class="idioma-bandera"
+                src="imagenes/identidad/bandera-catalunya.svg"
+                alt=""
+                width="24"
+                height="16"
+              /><span>Català</span></button
+            >
+          </div>
+        </div>
+        <button
+          class="tema-boton"
+          type="button"
+          aria-label="Cambiar a modo día"
+          title="Modo día / noche"
+          data-texto-title="comun.tema.titulo"
+        >
+          <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+            /></svg
+          >
+          <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg
+          >
+        </button>
+      </div>
+    </header>
+    <div class="menu-velo" id="menu-velo" hidden></div>
+    <nav id="menu" class="menu" hidden aria-label="Menú principal" data-texto-aria-label="comun.menu.nombre">
+      <ul class="menu-lista">
+        <li
+          ><a href="inicio.html"><span class="menu-destino" data-texto="comun.seccion.inicio">Inicio</span></a></li
+        >
+        <li
+          ><a href="entender-ia.html"
+            ><span class="menu-destino" data-texto="comun.seccion.ia">Qué es la IA</span></a
+          ></li
+        >
+        <li
+          ><a href="que-es-faro.html"
+            ><span class="menu-destino" data-texto="comun.titulo.faro">Qué es Faro</span></a
+          ></li
+        >
+        <li
+          ><a href="recorrido.html"><span class="menu-destino" data-texto="comun.seccion.empezar">Empezar</span></a></li
+        >
+        <li
+          ><a href="biblioteca.html"
+            ><span class="menu-destino" data-texto="comun.seccion.biblioteca">Biblioteca</span></a
+          ></li
+        >
+        <li
+          ><a href="cursos.html"><span class="menu-destino" data-texto="comun.seccion.cursos">Cursos</span></a></li
+        >
+        <li
+          ><a href="acreditaciones.html"
+            ><span class="menu-destino" data-texto="comun.seccion.acreditaciones">Acreditaciones</span></a
+          ></li
+        >
+        <li
+          ><a href="datos-globales.html"
+            ><span class="menu-destino" data-texto="comun.seccion.datos-globales">Datos globales</span></a
+          ></li
+        >
+        <li data-pasar-entrada hidden
+          ><button type="button" class="menu-pasar" data-pasar-dispositivo
+            ><span class="menu-destino" data-texto="comun.menu.pasar">Pasar a otro dispositivo</span></button
+          ></li
+        >
+      </ul>
+    </nav>
+
+    <main id="contenido" class="pagina instalar" data-instalar>
+      <header class="seccion-cabecera seccion-cabecera--sin-foto"
+        ><p class="antetitulo" data-texto="instalar.rotulo">Aplicación</p>
+        <h1 data-texto="instalacion.titulo">Instalar Faro</h1>
+        <p class="entradilla" data-texto="instalar.entradilla"
+          >Usa Faro como una aplicación en tu ordenador o tu móvil, con su propio icono y en su propia ventana. Es la
+          misma web, con los mismos datos y la misma privacidad. Sigue los pasos de tu navegador.</p
+        ></header
+      >
+
+      <svg class="instalar-sprite" aria-hidden="true" focusable="false"
+        ><symbol id="in-i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" /></symbol
+        ><symbol id="in-i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" /></symbol
+        ><symbol id="in-i-ordenador" viewBox="0 0 24 24"
+          ><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M8.5 20h7M12 16v4" /></symbol
+        ><symbol id="in-i-movil" viewBox="0 0 24 24"
+          ><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></symbol
+        ><symbol id="in-i-escudo" viewBox="0 0 24 24"
+          ><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></symbol
+        ></svg
+      >
+      <div class="instalar-panel"
+        ><section class="instalar-seccion" id="chromium" aria-labelledby="t-chromium"
+          ><h2 id="t-chromium" data-texto="instalar.chromium.titulo">Chrome, Edge y Brave</h2
+          ><p class="instalar-intro" data-texto="instalar.chromium.intro"
+            >Instala Faro como aplicación en ordenadores con Windows, Mac o Linux y en móviles y tabletas Android.</p
+          >
+          <div class="instalar-estado" id="instalar-estado"
+            ><div class="instalar-paso instalar-accion" id="instalar-accion" hidden
+              ><span class="instalar-circulo"
+                ><svg class="instalar-ico" aria-hidden="true" focusable="false"
+                  ><use href="#in-i-descarga" /></svg
+                ></span
+              ><div
+                ><strong data-texto="instalar.chromium.paso">Instálalo con un botón</strong
+                ><span class="instalar-paso-texto" data-texto="instalar.chromium.paso.texto"
+                  >Faro se instala en un momento y queda entre tus aplicaciones.</span
+                ><button type="button" class="boton instalar-boton" id="instalar-boton"
+                  ><svg class="instalar-ico" aria-hidden="true" focusable="false"><use href="#in-i-descarga" /></svg
+                  ><span data-texto="instalar.boton">Descargar e instalar Faro</span></button
+                ><p class="nota" id="instalar-nota" hidden data-texto="instalar.boton.nota"
+                  >Se abre la ventana del navegador que te pregunta si quieres instalarlo.</p
+                ></div
+              ></div
+            ><p class="instalar-hecho" id="instalar-abierta" tabindex="-1" hidden
+              ><svg class="instalar-ico" aria-hidden="true" focusable="false"><use href="#in-i-check" /></svg
+              ><span data-texto="instalar.abierta">Faro ya está instalado: lo estás usando como aplicación.</span></p
+            ><p class="instalar-hecho" id="instalar-instalada" tabindex="-1" hidden
+              ><svg class="instalar-ico" aria-hidden="true" focusable="false"><use href="#in-i-check" /></svg
+              ><span data-texto="instalar.instalada"
+                >Faro está instalado. Ya puedes abrirlo desde su icono, como cualquier otra aplicación.</span
+              ></p
+            ><div class="instalar-manual" id="instalar-pasos" tabindex="-1"
+              ><p data-texto="instalar.manual"
+                >Ahora el navegador no abre su ventana de instalación desde esta página. Instálalo desde el icono de
+                instalar de la barra de direcciones o desde el menú del navegador:</p
+              ><ul class="instalar-lista"
+                ><li class="instalar-paso instalar-paso--texto" data-navegador="chrome" data-texto="instalar.chrome"
+                  ><strong>Chrome</strong>: el botón «Instalar» de la barra de direcciones o, en el menú Más, «Enviar,
+                  guardar y compartir» › «Instalar página como aplicación…». En Android, Más › «Instalar y crear acceso
+                  directo» › «Instalar».</li
+                ><li class="instalar-paso instalar-paso--texto" data-navegador="edge" data-texto="instalar.edge"
+                  ><strong>Edge</strong>: avisa cuando se puede instalar; si no, en «Configuración y más» (…), «Más
+                  herramientas» › «Aplicaciones» › «Instala este sitio como una aplicación».</li
+                ><li class="instalar-paso instalar-paso--texto" data-navegador="brave" data-texto="instalar.brave"
+                  ><strong>Brave</strong>: el icono «Instalar» de la barra de direcciones o, en el menú principal,
+                  «Guardar y compartir» › «Instalar Faro…».</li
+                ></ul
+              ><p class="instalar-intro" data-texto="instalar.ya-instalada"
+                >Si ya lo instalaste, búscalo entre tus aplicaciones.</p
+              ></div
+            ></div
+          ></section
+        ><section class="instalar-seccion" id="safari" aria-labelledby="t-safari"
+          ><h2 id="t-safari" data-texto="instalar.safari.titulo">Safari</h2
+          ><p class="instalar-intro" data-texto="instalar.safari.intro"
+            >Instala Faro como aplicación en Mac, iPhone y iPad.</p
+          ><div class="instalar-pareja instalar-pareja--4"
+            ><div class="instalar-grupo"
+              ><h3 class="instalar-grupo-cabeza"
+                ><span class="instalar-circulo"
+                  ><svg class="instalar-ico" aria-hidden="true" focusable="false"
+                    ><use href="#in-i-ordenador" /></svg
+                  ></span
+                ><span data-texto="instalar.mac.titulo">En Mac</span></h3
+              ><ol class="instalar-pasos-grupo"
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">1</span
+                  ><div
+                    ><strong data-texto="instalar.mac.1.titulo">Abre Faro en Safari</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.mac.1"
+                      >Necesitas macOS Sonoma 14 o posterior.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">2</span
+                  ><div
+                    ><strong data-texto="instalar.mac.2.titulo">Abre el menú Archivo</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.mac.2"
+                      >Está en la barra de menús. También puedes usar el botón Compartir de la barra de
+                      herramientas.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">3</span
+                  ><div
+                    ><strong data-texto="instalar.mac.3.titulo">Elige «Añadir al Dock»</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.mac.3"
+                      >Aparece una ventana con el nombre y el icono de Faro.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">4</span
+                  ><div
+                    ><strong data-texto="instalar.mac.4.titulo">Confirma con «Añadir»</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.mac.4"
+                      >Faro queda en el Dock y en las aplicaciones de Spotlight.</span
+                    ></div
+                  ></li
+                ></ol
+              ></div
+            ><div class="instalar-grupo"
+              ><h3 class="instalar-grupo-cabeza"
+                ><span class="instalar-circulo"
+                  ><svg class="instalar-ico" aria-hidden="true" focusable="false"><use href="#in-i-movil" /></svg></span
+                ><span data-texto="instalar.iphone.titulo">En iPhone o iPad</span></h3
+              ><ol class="instalar-pasos-grupo"
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">1</span
+                  ><div
+                    ><strong data-texto="instalar.iphone.1.titulo">Abre Faro en Safari</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.iphone.1"
+                      >Desde el navegador Safari de tu iPhone o iPad.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">2</span
+                  ><div
+                    ><strong data-texto="instalar.iphone.2.titulo">Toca «Compartir»</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.iphone.2"
+                      >Toca el botón «Menú de página» y después «Compartir». Si tus pestañas están arriba o abajo, toca
+                      directamente el botón «Compartir».</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">3</span
+                  ><div
+                    ><strong data-texto="instalar.iphone.3.titulo">Añádelo a la pantalla de inicio</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.iphone.3"
+                      >Desplázate por la lista y toca «Añadir a pantalla de inicio». Si no está, al final de la lista
+                      toca «Editar acciones» y añádela.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">4</span
+                  ><div
+                    ><strong data-texto="instalar.iphone.4.titulo">Ábrelo como app web</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.iphone.4"
+                      >Activa «Abrir como app web» y toca «Añadir».</span
+                    ></div
+                  ></li
+                ></ol
+              ></div
+            ></div
+          ><p class="instalar-intro" data-texto="instalar.iphone.otros"
+            >En iPhone y iPad también puedes hacerlo desde el menú Compartir de Chrome, Edge o Firefox.</p
+          ></section
+        ><section class="instalar-seccion" id="firefox" aria-labelledby="t-firefox"
+          ><h2 id="t-firefox" data-texto="instalar.firefox.titulo">Firefox</h2
+          ><p class="instalar-intro" data-texto="instalar.firefox.intro"
+            >Instala Faro como aplicación en ordenadores con Windows y en móviles y tabletas Android.</p
+          ><div class="instalar-pareja instalar-pareja--3"
+            ><div class="instalar-grupo"
+              ><h3 class="instalar-grupo-cabeza"
+                ><span class="instalar-circulo"
+                  ><svg class="instalar-ico" aria-hidden="true" focusable="false"
+                    ><use href="#in-i-ordenador" /></svg
+                  ></span
+                ><span data-texto="instalar.firefox.windows.titulo">En un ordenador con Windows</span></h3
+              ><ol class="instalar-pasos-grupo"
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">1</span
+                  ><div
+                    ><strong data-texto="instalar.firefox.windows.1.titulo">Abre Faro en Firefox</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.firefox.windows.1"
+                      >Necesitas Firefox 143 o posterior.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">2</span
+                  ><div
+                    ><strong data-texto="instalar.firefox.windows.2.titulo">Pulsa el icono de aplicación web</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.firefox.windows.2"
+                      >Está en la barra de direcciones. Elige «Añadir a la barra de tareas».</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">3</span
+                  ><div
+                    ><strong data-texto="instalar.firefox.windows.3.titulo">Ábrelo desde la barra de tareas</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.firefox.windows.3"
+                      >Faro se abre en su propia ventana, sin pestañas.</span
+                    ></div
+                  ></li
+                ></ol
+              ></div
+            ><div class="instalar-grupo"
+              ><h3 class="instalar-grupo-cabeza"
+                ><span class="instalar-circulo"
+                  ><svg class="instalar-ico" aria-hidden="true" focusable="false"><use href="#in-i-movil" /></svg></span
+                ><span data-texto="instalar.firefox.android.titulo">En un móvil o tableta Android</span></h3
+              ><ol class="instalar-pasos-grupo"
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">1</span
+                  ><div
+                    ><strong data-texto="instalar.firefox.android.1.titulo">Abre Faro en Firefox</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.firefox.android.1"
+                      >Desde el navegador Firefox de tu móvil o tableta.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">2</span
+                  ><div
+                    ><strong data-texto="instalar.firefox.android.2.titulo">Abre el menú</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.firefox.android.2"
+                      >Toca el botón de menú de Firefox, el de los tres puntos.</span
+                    ></div
+                  ></li
+                ><li
+                  ><span class="instalar-numero" aria-hidden="true">3</span
+                  ><div
+                    ><strong data-texto="instalar.firefox.android.3.titulo">Toca «Instalar»</strong
+                    ><span class="instalar-paso-texto" data-texto="instalar.firefox.android.3"
+                      >Faro queda en tu pantalla de inicio y se abre en su propia ventana.</span
+                    ></div
+                  ></li
+                ></ol
+              ></div
+            ></div
+          ><p class="instalar-leyenda" data-texto="instalar.firefox.otros"
+            >En Mac o Linux, Firefox no ofrece la opción de instalar esta app. Prueba con otro navegador.</p
+          ></section
+        ><p class="instalar-alternativa"
+          ><svg class="instalar-ico" aria-hidden="true" focusable="false"><use href="#in-i-escudo" /></svg
+          ><span data-texto="instalar.alternativa"
+            >Si tu navegador no permite instalarlo, puedes usar Faro en una pestaña, con todo lo que ofrece, o
+            instalarlo desde Chrome, Edge o Brave.</span
+          ></p
+        ></div
+      >
+    </main>
+
+    <footer class="pie">
+      <div class="pie-fila"
+        ><nav aria-label="Información y ayuda" data-texto-aria-label="comun.pie.nombre"
+          ><a href="creditos.html" data-texto="comun.pie.creditos">Créditos</a
+          ><a href="informacion-y-creditos.html#t-datos" data-texto="comun.pie.datos">Privacidad</a
+          ><a class="pie-accesibilidad" href="accesibilidad.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+              ><circle cx="12" cy="12" r="10.5" /><circle cx="12" cy="6.5" r="1" />
+              <path d="M6.5 9.5 12 10.5 17.5 9.5M12 10.5v3L9 18.5M12 13.5l3 5" /></svg
+            ><span data-texto="comun.pie.accesibilidad">Accesibilidad</span></a
+          ><a class="pie-instalar" href="instalar.html" aria-current="page" data-texto="comun.pie.instalar"
+            >Instalar Faro</a
+          ></nav
+        ><p class="pie-derechos" data-texto="comun.pie.derechos">© 2026 Faro. Todos los derechos reservados.</p></div
+      >
+    </footer>
+  </body>
+</html>

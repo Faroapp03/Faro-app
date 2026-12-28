@@ -1,0 +1,10 @@
+export const CONTRATO_API = 8;
+export const MAX_RELATO = 4000;
+export const MAX_TAREA = 300;
+export const MAX_TAREAS_INFORME = 30;
+export const MAX_GRUPOS_POR_OPCION = 2;
+export const MAX_OCUPACION_PERSONA = 60;
+export const CABECERA_CONTRATO = 'x-faro-contrato';
+export const CAMPO_FIRMAS_NO_VALIDAS = 'tareasConFirmaNoValida';
+export const CAMPO_TAREAS_NO_ADMITIDAS = 'tareasNoAdmitidas';
+export const RAIZ_DE_LOS_PROBLEMAS = 'tag:faroapp.org,2026:problema/';

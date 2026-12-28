@@ -1,0 +1,238 @@
+.rc-acreditaciones {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.rc-acreditaciones h3 {
+  margin: 0;
+  color: var(--rc-acento);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.rc-acreditaciones p {
+  margin: 0 0 4px;
+  color: var(--rc-tenue);
+  line-height: 1.4;
+}
+.rc-acreditacion-opcion {
+  width: 100%;
+  padding: 16px 18px;
+  color: var(--rc-acento);
+  text-align: left;
+  font: inherit;
+  background: var(--rc-superficie);
+  border: 1px solid var(--rc-linea-campo);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.rc-acreditacion-opcion:hover {
+  background: var(--rc-acento-fondo);
+  border-color: var(--rc-acento);
+}
+.rc-acreditacion-opcion:focus-visible {
+  outline: 2px solid var(--rc-acento);
+  outline-offset: 3px;
+}
+.pe-acreditacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 24%);
+  overflow: clip;
+  font-size: var(--hd-texto);
+  line-height: 1.35;
+  border: 1px solid var(--hd-linea);
+  border-radius: 9px;
+  background: var(--pe-caja);
+}
+
+.pe-acreditacion-cuerpo,
+.pe-acreditacion-tramite {
+  display: grid;
+  gap: 0.3em;
+  min-width: 0;
+  padding: clamp(10px, 1.35cqi, 13px) clamp(11px, 1.65cqi, 16px);
+}
+
+.pe-acreditacion :is(.pe-acreditacion-identidad, .pe-acreditacion-descripcion, .pe-acreditacion-datos dt) {
+  color: var(--hd-tenue);
+}
+
+.pe-acreditacion-identidad strong {
+  color: var(--hd-tinta);
+}
+
+.pe-acreditacion-datos {
+  display: grid;
+  grid-template-columns: minmax(70px, 17%) minmax(0, 1fr);
+  gap: 0.2em 0.7em;
+  padding-top: 0.4em;
+  border-top: 1px solid var(--hd-linea);
+}
+
+.pe-acreditacion-datos dt {
+  font-weight: 650;
+}
+
+.pe-acreditacion-tramite {
+  align-content: center;
+  justify-items: start;
+  border-inline-start: 1px solid var(--hd-linea);
+  background: #e9f0e9;
+  font-size: var(--hd-pequeno);
+  overflow-wrap: anywhere;
+}
+
+.pe-acreditacion-etiqueta {
+  color: var(--hd-tenue);
+  font-weight: 650;
+}
+
+.pe-acreditacion-numero {
+  color: var(--hd-azul);
+  font-size: 1.7em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pe-acreditacion-abrir {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: var(--hd-papel);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.pe-acreditacion-abrir:hover {
+  text-decoration: underline;
+}
+
+.pe-acreditacion-fuente {
+  grid-column: 1 / -1;
+  padding: 0.45em clamp(11px, 1.65cqi, 16px);
+  border-top: 1px solid var(--hd-linea);
+  color: var(--hd-tenue);
+  font-size: var(--hd-pequeno);
+}
+
+@media screen {
+  .hd-hoja:has(.pe-acreditacion),
+  .hd-hoja:has(.pe-acreditacion) .hd-cuerpo {
+    min-height: min-content;
+  }
+}
+
+@container (max-width: 620px) {
+  .pe-acreditacion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pe-acreditacion-tramite {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.35em 0.75em;
+    border-inline-start: 0;
+    border-top: 1px solid var(--hd-linea);
+  }
+
+  .pe-acreditacion-tramite :is(.pe-acreditacion-etiqueta, .pe-acreditacion-abrir) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 400px) {
+  .pe-acreditacion-datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pe-acreditacion-datos dd + dt {
+    margin-top: 0.22em;
+  }
+}
+
+@media print {
+  .hd[data-plan-elegido] .hd-hoja:has(.pe-acreditacion) {
+    --hd-espacio: 0.7cqi;
+  }
+  .hd-hoja:has(.pe-acreditacion) .pe-cabecera {
+    padding-block: 0.75cqi;
+  }
+  .hd-hoja:has(.pe-acreditacion) .pe-preferencias {
+    gap: 0.7cqi 2cqi;
+    padding-bottom: 0.8cqi;
+  }
+  .hd-hoja:has(.pe-acreditacion) .pe-camino > li {
+    min-height: auto;
+    padding-bottom: 1cqi;
+  }
+}
+@media (width <= 580px) {
+  .rc-acreditacion-opcion {
+    padding: 14px;
+  }
+}
+
+.rc-acreditacion-opcion {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rc-acreditacion-contenido {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+.rc-acreditacion-nombre {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.rc-acreditacion-codigo,
+.rc-acreditacion-relacion {
+  color: var(--rc-tenue);
+  font-size: 0.85rem;
+}
+.rc-acreditacion-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+@media print {
+  .hd-hoja:has(.pe-acreditacion) .pe-paso:not(:last-child) {
+    padding-bottom: 1cqi;
+  }
+
+  .hd-hoja:has(.pe-acreditacion) :is(.pe-ficha-cuerpo, .pe-qr) {
+    padding-block: 0.8cqi;
+  }
+
+  .hd-hoja:has(.pe-acreditacion) .pe-ficha-cuerpo dl {
+    row-gap: 0.24em;
+  }
+
+  .hd[data-plan-elegido] .hd-hoja:has(.pe-acreditacion) .pe-proveedor {
+    margin-bottom: 0.45em;
+  }
+
+  .pe-acreditacion {
+    break-inside: avoid;
+  }
+
+  .pe-acreditacion :is(.pe-acreditacion-cuerpo, .pe-acreditacion-tramite) {
+    gap: 0.2em;
+    padding-block: 0.8cqi;
+  }
+
+  .pe-acreditacion .pe-acreditacion-abrir {
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+  }
+}

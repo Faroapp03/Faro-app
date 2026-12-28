@@ -1,0 +1,326 @@
+.instalar-sprite {
+  display: none;
+}
+
+.instalar .entradilla {
+  max-width: var(--ancho-lectura);
+  text-wrap: pretty;
+}
+
+.instalar-panel {
+  margin-top: 40px;
+  padding: 36px 40px 32px;
+  background: var(--color-panel);
+  border: 1px solid var(--tarjeta-informe-borde);
+  border-radius: 12px;
+}
+
+.instalar-seccion {
+  scroll-margin-top: 28px;
+}
+
+.instalar-seccion + .instalar-seccion {
+  margin-top: 40px;
+  padding-top: 34px;
+  border-top: 1px solid var(--color-linea);
+}
+
+.instalar-seccion h2 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.instalar-seccion h3 {
+  margin: 30px 0 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.instalar-intro {
+  margin: 0 0 18px;
+  color: var(--color-tenue);
+  line-height: 1.6;
+}
+
+.instalar-ico {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.instalar-lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.instalar-paso {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin: 0;
+  padding: 18px 22px;
+  background: var(--tarjeta-informe-fondo);
+  border: 1px solid var(--tarjeta-informe-borde);
+  border-radius: 14px;
+}
+
+.instalar-paso[hidden] {
+  display: none;
+}
+
+.instalar-circulo {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  color: var(--color-sobre-marca);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-tinta);
+  border-radius: 50%;
+}
+
+.instalar-paso strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.instalar-paso-texto {
+  display: block;
+  color: var(--color-tenue);
+  line-height: 1.55;
+}
+
+.instalar-manual > p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+.instalar-paso--texto {
+  display: block;
+  color: var(--color-tenue);
+  line-height: 1.6;
+}
+
+.instalar-paso--texto strong {
+  display: inline;
+  color: var(--color-tinta);
+  font-size: inherit;
+}
+
+.instalar-manual > .instalar-intro,
+.instalar-pareja + .instalar-intro {
+  margin: 14px 0 0;
+}
+
+.instalar-boton {
+  gap: 10px;
+  margin: 14px 0 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.instalar-boton .instalar-ico {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.instalar-accion .nota {
+  margin: 10px 0 0;
+}
+
+.instalar-accion {
+  align-items: start;
+}
+
+.instalar-pareja {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  margin-top: 18px;
+}
+
+.instalar-grupo {
+  display: grid;
+  grid-template-rows: subgrid;
+  gap: 0;
+  padding: 28px 30px;
+  background: var(--tarjeta-informe-fondo);
+  border: 1px solid var(--tarjeta-informe-borde);
+  border-radius: 16px;
+}
+
+.instalar-grupo .instalar-grupo-cabeza {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 0 0 20px;
+  padding-bottom: 20px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--tarjeta-informe-borde);
+}
+
+.instalar-grupo-cabeza .instalar-circulo {
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+
+.instalar-pasos-grupo {
+  display: grid;
+  grid-template-rows: subgrid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.instalar-pareja--4 > .instalar-grupo {
+  grid-row: span 5;
+}
+
+.instalar-pareja--3 > .instalar-grupo {
+  grid-row: span 4;
+}
+
+.instalar-pareja--4 .instalar-pasos-grupo {
+  grid-row: span 4;
+}
+
+.instalar-pareja--3 .instalar-pasos-grupo {
+  grid-row: span 3;
+}
+
+.instalar-pasos-grupo li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 20px 0;
+  border-top: 1px solid var(--tarjeta-informe-borde);
+}
+
+.instalar-pasos-grupo li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.instalar-pasos-grupo li:last-child {
+  padding-bottom: 0;
+}
+
+.instalar-numero {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  margin-top: calc((1.02rem * 1.4 - 30px) / 2);
+  place-items: center;
+  color: var(--color-tinta);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--color-tinta);
+  border-radius: 50%;
+}
+
+.instalar-pasos-grupo strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.instalar-leyenda {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  line-height: 1.55;
+  background: var(--tarjeta-informe-fondo);
+  border-left: 4px solid var(--tarjeta-informe-borde);
+  border-radius: 0 10px 10px 0;
+}
+
+.instalar-hecho,
+.instalar-alternativa {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 14px 18px;
+  line-height: 1.55;
+  background: var(--color-acierto-fondo);
+  border-left: 4px solid var(--color-acierto);
+  border-radius: 0 10px 10px 0;
+}
+
+.instalar-hecho[hidden] {
+  display: none;
+}
+
+.instalar-hecho .instalar-ico,
+.instalar-alternativa .instalar-ico {
+  flex: none;
+  color: var(--color-acierto);
+}
+
+.instalar-alternativa {
+  margin-top: 36px;
+}
+
+.instalar-estado > [tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .instalar-panel {
+    margin-top: 28px;
+    padding: 26px 18px 22px;
+  }
+
+  .instalar-paso {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .instalar-circulo {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .instalar-boton {
+    width: 100%;
+  }
+
+  .instalar-pareja {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .instalar-grupo {
+    display: block;
+  }
+
+  .instalar-grupo {
+    padding: 22px 20px;
+  }
+}

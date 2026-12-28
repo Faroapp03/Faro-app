@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Busca certificados profesionales por oficio y descubre cómo acreditar tu experiencia laboral en Cataluña."
+      data-texto-content="acreditaciones.descripcion"
+    />
+    <meta name="theme-color" content="#f4f3f0" />
+    <meta name="apple-mobile-web-app-title" content="Faro" />
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title data-texto="acreditaciones.pagina-titulo">Acreditaciones · Faro</title>
+    <link rel="icon" href="imagenes/identidad/faro-editorial-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="imagenes/identidad/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials" />
+
+    <script src="scripts/tema-inicial.js"></script>
+    <script src="scripts/idioma-inicial.js"></script>
+    <link rel="stylesheet" href="estilos/tipografias.css" />
+    <link rel="stylesheet" href="estilos/tokens.css" />
+    <link rel="stylesheet" href="estilos/base.css" />
+    <link rel="stylesheet" href="estilos/contenidos.css" />
+    <link rel="stylesheet" href="estilos/lecturas.css" />
+    <link rel="stylesheet" href="estilos/catalogo-cursos.css" />
+    <link rel="stylesheet" href="estilos/etapas.css" />
+    <link rel="stylesheet" href="estilos/acreditaciones.css" />
+    <link rel="stylesheet" href="estilos/guia-acreditacion.css" />
+    <script type="module" src="scripts/sitio.js"></script>
+    <script type="module" src="scripts/etapas.js"></script>
+    <script type="module" src="scripts/acreditaciones.js"></script>
+  </head>
+  <body>
+    <a class="salto" href="#contenido" data-texto="comun.saltar">Saltar al contenido</a>
+    <header class="cabecera">
+      <button
+        class="menu-boton"
+        type="button"
+        aria-label="Abrir menú"
+        data-texto-aria-label="comun.menu.abrir"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="marca" href="inicio.html">
+        <span class="solo-lectores" data-texto="comun.marca.inicio">Faro, inicio</span>
+        <span class="marca-nombre" aria-hidden="true"
+          ><span class="marca-inicial"
+            >F<svg class="marca-luz" viewBox="0 0 18 8" focusable="false" aria-hidden="true"
+              ><path d="M1 4h16" /></svg
+            ></span
+          >ARO</span
+        >
+      </a>
+      <div class="cabecera-herramientas">
+        <div class="idioma" data-selector-idioma>
+          <button
+            class="idioma-boton"
+            type="button"
+            id="idioma-boton"
+            aria-label="Idioma: Castellano"
+            data-texto-aria-label="comun.idioma.boton"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="idioma-opciones"
+          >
+            <img
+              class="idioma-bandera idioma-bandera-es"
+              src="imagenes/identidad/bandera-espana.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+            <img
+              class="idioma-bandera idioma-bandera-ca"
+              src="imagenes/identidad/bandera-catalunya.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+          </button>
+          <div class="idioma-opciones" id="idioma-opciones" role="menu" aria-labelledby="idioma-boton" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-cambiar-idioma="es" lang="es"
+              ><img class="idioma-bandera" src="imagenes/identidad/bandera-espana.svg" alt="" width="24" height="16" />
+              <span>Castellano</span></button
+            >
+            <button type="button" role="menuitemradio" aria-checked="false" data-cambiar-idioma="ca" lang="ca"
+              ><img
+                class="idioma-bandera"
+                src="imagenes/identidad/bandera-catalunya.svg"
+                alt=""
+                width="24"
+                height="16"
+              /><span>Català</span></button
+            >
+          </div>
+        </div>
+        <button
+          class="tema-boton"
+          type="button"
+          aria-label="Cambiar a modo día"
+          title="Modo día / noche"
+          data-texto-title="comun.tema.titulo"
+        >
+          <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+            /></svg
+          >
+          <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg
+          >
+        </button>
+      </div>
+    </header>
+    <div class="menu-velo" id="menu-velo" hidden></div>
+    <nav id="menu" class="menu" hidden aria-label="Menú principal" data-texto-aria-label="comun.menu.nombre">
+      <ul class="menu-lista">
+        <li
+          ><a href="inicio.html"><span class="menu-destino" data-texto="comun.seccion.inicio">Inicio</span></a></li
+        >
+        <li
+          ><a href="entender-ia.html"
+            ><span class="menu-destino" data-texto="comun.seccion.ia">Qué es la IA</span></a
+          ></li
+        >
+        <li
+          ><a href="que-es-faro.html"
+            ><span class="menu-destino" data-texto="comun.titulo.faro">Qué es Faro</span></a
+          ></li
+        >
+        <li
+          ><a href="recorrido.html"><span class="menu-destino" data-texto="comun.seccion.empezar">Empezar</span></a></li
+        >
+        <li
+          ><a href="biblioteca.html"
+            ><span class="menu-destino" data-texto="comun.seccion.biblioteca">Biblioteca</span></a
+          ></li
+        >
+        <li
+          ><a href="cursos.html"><span class="menu-destino" data-texto="comun.seccion.cursos">Cursos</span></a></li
+        >
+        <li
+          ><a href="acreditaciones.html" aria-current="page"
+            ><span class="menu-destino" data-texto="comun.seccion.acreditaciones">Acreditaciones</span></a
+          ></li
+        >
+        <li
+          ><a href="datos-globales.html"
+            ><span class="menu-destino" data-texto="comun.seccion.datos-globales">Datos globales</span></a
+          ></li
+        >
+        <li data-pasar-entrada hidden
+          ><button type="button" class="menu-pasar" data-pasar-dispositivo
+            ><span class="menu-destino" data-texto="comun.menu.pasar">Pasar a otro dispositivo</span></button
+          ></li
+        >
+      </ul>
+    </nav>
+    <main id="contenido" class="pagina lecturas cursos acreditaciones">
+      <header class="lecturas-cabecera">
+        <p class="antetitulo" data-t="antetitulo">Reconoce tu experiencia</p>
+        <h1 data-t="titulo">Acreditaciones</h1>
+        <p class="entradilla" data-t="entradilla"
+          >Consigue un reconocimiento oficial de lo que has aprendido trabajando, sin necesidad de tener un título.</p
+        >
+      </header>
+      <div class="etapas etapas--activas" data-etapas="segmentos">
+        <nav class="etapas-barra" aria-label="Apartados de Acreditaciones" data-t-aria="apartados" data-etapas-barra>
+          <ol>
+            <li
+              ><a href="#buscar" aria-current="true"
+                ><span class="etapas-nombre" data-t="apartado.buscar">Buscar</span></a
+              ></li
+            >
+            <li
+              ><a href="#proceso"><span class="etapas-nombre" data-t="apartado.proceso">Cómo se consigue</span></a></li
+            >
+          </ol>
+        </nav>
+        <section class="etapa etapa--actual" id="buscar" data-etapa aria-label="Buscar" data-t-aria="apartado.buscar">
+          <form
+            class="cursos-herramientas"
+            aria-label="Filtrar y buscar certificados"
+            data-t-aria="filtros"
+            data-filtros
+          >
+            <p class="lecturas-filtros-rotulo" aria-hidden="true" data-t="filtrar">Filtrar por</p>
+            <div class="cursos-filtros-fila" data-grupos></div>
+            <div class="cursos-campo">
+              <svg class="cursos-lupa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                ><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg
+              >
+              <label class="solo-lectores" for="acred-consulta" data-t="busqueda">Oficio, certificado o código</label>
+              <input
+                id="acred-consulta"
+                maxlength="200"
+                type="search"
+                aria-controls="acred-resultados"
+                autocorrect="off"
+                placeholder="Oficio, certificado o código"
+                data-t-placeholder="busqueda"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                data-consulta
+              />
+              <button
+                type="button"
+                class="cursos-limpiar"
+                aria-label="Borrar la búsqueda"
+                data-t-aria="borrar"
+                data-limpiar
+                hidden
+                ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                  ><path d="m7 7 10 10M17 7 7 17" /></svg
+                ></button
+              >
+            </div>
+            <div class="oficios" data-oficios></div>
+            <p class="solo-lectores" data-anuncio role="status"></p>
+          </form>
+          <section class="lecturas-bloque cursos-bloque" aria-labelledby="acred-resultados">
+            <div class="cursos-resultados">
+              <h2 id="acred-resultados" class="cursos-recuento" tabindex="-1" data-recuento
+                >Certificados profesionales</h2
+              >
+              <button type="button" class="lecturas-filtros-quitar" data-quitar hidden data-t="quitar"
+                >Quitar filtros</button
+              >
+              <div class="cursos-orden" data-orden></div>
+            </div>
+            <p class="solo-lectores" role="status" aria-live="polite" data-estado></p>
+            <p class="nota nota-oferta" data-t="oferta"
+              >Comprueba en FP.CAT qué competencias puedes acreditar en Cataluña. Las horas de formación de la ficha
+              corresponden al certificado completo.</p
+            ><ul class="lecturas-fichas cursos-fichas" data-lista></ul>
+            <div class="cursos-vacio" data-vacio hidden>
+              <a
+                data-recorrido
+                class="acred-boton acred-boton--principal"
+                href="recorrido.html"
+                rel="noreferrer"
+                data-t="ir.recorrido"
+                >¿No encuentras tu oficio? Describe tu trabajo en el recorrido de Faro →</a
+              >
+              <p><strong data-t="vacio">No hay una coincidencia clara con esa búsqueda.</strong></p>
+              <p data-t="vacio.ayuda"
+                >Prueba con el nombre de tu oficio, revisa los filtros o consulta un punto de orientación.</p
+              >
+              <button type="button" class="cursos-boton" data-quitar data-t="quitar">Quitar filtros</button>
+            </div>
+            <nav
+              class="lecturas-paginas cursos-paginas"
+              aria-label="Páginas de certificados"
+              data-t-aria="paginas"
+              data-paginas
+              ><ol class="lecturas-paginas-lista" data-paginas-lista></ol></nav
+            >
+          </section>
+          <p class="seguir-faro"
+            ><a data-recorrido href="recorrido.html" rel="noreferrer" data-t="ir.recorrido"
+              >¿No encuentras tu oficio? Describe tu trabajo en el recorrido de Faro →</a
+            ></p
+          >
+        </section>
+        <section class="etapa ag" id="proceso" data-etapa aria-labelledby="proceso-titulo"
+          ><div class="ag-guia"
+            ><div
+              ><h2 id="proceso-titulo" data-t="ag.intro">¿Qué significa acreditar?</h2
+              ><p class="ag-lateral" data-t="ag.def"
+                >Es conseguir que se reconozca oficialmente lo que has aprendido trabajando, aunque no tengas un
+                título.</p
+              ><p data-t="ag.alcance"
+                >Puedes acreditar parte de tu oficio y completar el certificado profesional más adelante.</p
+              ></div
+            ><ul class="ag-mini"
+              ><li
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg
+                  ></span
+                ><div
+                  ><strong data-t="ag.resumen">Qué puedes acreditar</strong
+                  ><p data-t="ag.oficio">Las tareas que dominas en tu trabajo.</p></div
+                ></li
+              ><li
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
+                    <path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2l-3-2h-4a2 2 0 0 1-2-2" /></svg
+                  ></span
+                ><div
+                  ><strong data-t="ag.pruebas">Cómo lo demuestras</strong
+                  ><p data-t="ag.demu">Aportas documentos y explicas cómo trabajas.</p></div
+                ></li
+              ><li
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><path d="m2 9 10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" /></svg
+                  ></span
+                ><div
+                  ><strong data-t="ag.final">Qué recibes</strong
+                  ><p data-t="ag.recon">Un documento oficial que reconoce tus competencias.</p></div
+                ></li
+              ></ul
+            ></div
+          ><div class="etapas etapas--archivador etapas--activas ag-pasos"
+            ><div class="ag-navegar"
+              ><button type="button" class="acred-boton" data-delta="-1" disabled
+                ><svg aria-hidden="true" focusable="false" class="ag-ico ag-reves" viewBox="0 0 24 24"
+                  ><path d="M4 12h15M13 6l6 6-6 6" /></svg
+                ><span data-t="ag.antes">Anterior</span></button
+              ><p class="etapas-rotulo" data-t="ag.rotulo1" aria-hidden="true">Acreditación · Paso 1 de 6</p
+              ><button type="button" class="acred-boton" data-delta="1"
+                ><span data-t="ag.despues">Siguiente</span
+                ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                  ><path d="M4 12h15M13 6l6 6-6 6" /></svg
+                ></button
+              ></div
+            ><div class="etapas-barra"
+              ><ol aria-label="Pasos para acreditar tu experiencia" data-t-aria="ag.salto"
+                ><li role="presentation"
+                  ><a
+                    id="tab-oficio"
+                    href="#oficio"
+                    role="tab"
+                    aria-label="Paso 1 de 6. Tu oficio"
+                    data-t-aria="ag.tab1"
+                    aria-controls="oficio"
+                    aria-selected="true"
+                    aria-current="step"
+                    tabindex="0"
+                    ><span class="etapas-numero">1</span
+                    ><span class="etapas-nombre" data-t="ag.corto1">Tu oficio</span></a
+                  ></li
+                ><li role="presentation"
+                  ><a
+                    id="tab-requisitos"
+                    href="#requisitos"
+                    role="tab"
+                    aria-label="Paso 2 de 6. Requisitos"
+                    data-t-aria="ag.tab2"
+                    aria-controls="requisitos"
+                    aria-selected="false"
+                    tabindex="-1"
+                    ><span class="etapas-numero">2</span
+                    ><span class="etapas-nombre" data-t="ag.corto2">Requisitos</span></a
+                  ></li
+                ><li role="presentation"
+                  ><a
+                    id="tab-ayuda"
+                    href="#ayuda"
+                    role="tab"
+                    aria-label="Paso 3 de 6. Ayuda"
+                    data-t-aria="ag.tab3"
+                    aria-controls="ayuda"
+                    aria-selected="false"
+                    tabindex="-1"
+                    ><span class="etapas-numero">3</span><span class="etapas-nombre" data-t="ag.corto3">Ayuda</span></a
+                  ></li
+                ><li role="presentation"
+                  ><a
+                    id="tab-solicitud"
+                    href="#solicitud"
+                    role="tab"
+                    aria-label="Paso 4 de 6. Inscripción"
+                    data-t-aria="ag.tab4"
+                    aria-controls="solicitud"
+                    aria-selected="false"
+                    tabindex="-1"
+                    ><span class="etapas-numero">4</span
+                    ><span class="etapas-nombre" data-t="ag.corto4">Inscripción</span></a
+                  ></li
+                ><li role="presentation"
+                  ><a
+                    id="tab-evaluacion"
+                    href="#evaluacion"
+                    role="tab"
+                    aria-label="Paso 5 de 6. Evaluación"
+                    data-t-aria="ag.tab5"
+                    aria-controls="evaluacion"
+                    aria-selected="false"
+                    tabindex="-1"
+                    ><span class="etapas-numero">5</span
+                    ><span class="etapas-nombre" data-t="ag.corto5">Evaluación</span></a
+                  ></li
+                ><li role="presentation"
+                  ><a
+                    id="tab-resultado"
+                    href="#resultado"
+                    role="tab"
+                    aria-label="Paso 6 de 6. Resultado"
+                    data-t-aria="ag.tab6"
+                    aria-controls="resultado"
+                    aria-selected="false"
+                    tabindex="-1"
+                    ><span class="etapas-numero">6</span
+                    ><span class="etapas-nombre" data-t="ag.corto6">Resultado</span></a
+                  ></li
+                ></ol
+              ></div
+            ><section class="etapa etapa--actual" id="oficio" role="tabpanel" aria-labelledby="tab-oficio"
+              ><div class="ag-rubrica"
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg
+                  ></span
+                ><h3 data-t="ag.titulo1">Busca tu oficio</h3></div
+              ><p data-t="ag.cuerpo1"
+                >Escribe tu oficio o una tarea en el buscador. En la ficha que más se parezca a tu trabajo, abre «Qué
+                puedes acreditar». Comprueba si haces esas tareas y fíjate en el nivel.</p
+              ><a class="acred-boton acred-boton--principal" href="#buscar" data-ir-al-buscador data-t="ag.buscador"
+                >Buscar mi oficio</a
+              ></section
+            ><section class="etapa" id="requisitos" role="tabpanel" aria-labelledby="tab-requisitos"
+              ><div class="ag-rubrica"
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><path d="M9 6h11M9 12h11M9 18h11" />
+                    <path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17" /></svg
+                  ></span
+                ><h3 data-t="ag.titulo2">Comprueba si cumples los requisitos</h3></div
+              ><p
+                ><span data-t="ag.cuerpo2"
+                  >Comprueba la edad mínima de tu nivel. Para las tareas que quieres acreditar, puedes justificar
+                  experiencia o formación.</span
+                > <strong data-t="ag.vias">Basta con una de las dos.</strong></p
+              ><div class="ag-compara"
+                ><section class="ag-nivel" aria-labelledby="nivel-1"
+                  ><div class="ag-nivel-cabecera"
+                    ><h4 id="nivel-1" data-t="ag.nivel1">Nivel 1</h4
+                    ><span class="ag-edad" data-t="ag.edad1">18 años o más</span></div
+                  ><ul
+                    ><li
+                      ><span class="ag-circulo"
+                        ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                          ><rect x="3" y="7" width="18" height="13" rx="2" />
+                          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg
+                        ></span
+                      ><div
+                        ><strong data-t="ag.exp1">2 años y 1.000 horas</strong
+                        ><small data-t="ag.plazoExp">Experiencia en los últimos 15 años</small></div
+                      ></li
+                    ><li
+                      ><span class="ag-circulo"
+                        ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                          ><path d="m2 9 10-5 10 5-10 5z" />
+                          <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" /></svg
+                        ></span
+                      ><div
+                        ><strong data-t="ag.for1">200 horas</strong
+                        ><small data-t="ag.plazoFor">Formación en los últimos 10 años</small></div
+                      ></li
+                    ></ul
+                  ></section
+                ><section class="ag-nivel" aria-labelledby="nivel-2"
+                  ><div class="ag-nivel-cabecera"
+                    ><h4 id="nivel-2" data-t="ag.nivel2">Niveles 2 y 3</h4
+                    ><span class="ag-edad" data-t="ag.edad2">20 años o más</span></div
+                  ><ul
+                    ><li
+                      ><span class="ag-circulo"
+                        ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                          ><rect x="3" y="7" width="18" height="13" rx="2" />
+                          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg
+                        ></span
+                      ><div
+                        ><strong data-t="ag.exp2">3 años y 2.000 horas</strong
+                        ><small data-t="ag.plazoExp">Experiencia en los últimos 15 años</small></div
+                      ></li
+                    ><li
+                      ><span class="ag-circulo"
+                        ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                          ><path d="m2 9 10-5 10 5-10 5z" />
+                          <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" /></svg
+                        ></span
+                      ><div
+                        ><strong data-t="ag.for2">300 horas</strong
+                        ><small data-t="ag.plazoFor">Formación en los últimos 10 años</small></div
+                      ></li
+                    ></ul
+                  ></section
+                ></div
+              ><p class="ag-matiz" data-t="ag.r3"
+                >También cuentan las becas y el voluntariado que puedas justificar. Si el módulo de formación dura menos
+                horas, puede bastar con esa duración.</p
+              ><a
+                class="acred-boton"
+                href="https://fp.gencat.cat/ca/acreditacio/em-vull-acreditar/requisits-dadmissio-i-verificacio-documental-del-servei-dacreditacio"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-t="ag.comprobar"
+                >Consultar los requisitos en FPCAT ↗</a
+              ></section
+            ><section class="etapa" id="ayuda" role="tabpanel" aria-labelledby="tab-ayuda"
+              ><div class="ag-rubrica"
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg
+                  ></span
+                ><h3 data-t="ag.titulo3">Pide ayuda si la necesitas</h3></div
+              ><p data-t="ag.cuerpo3"
+                >Si dudas entre varias fichas, un punto de orientación te ayuda a elegir y a preparar los documentos. En
+                Cornellà puedes llamar al Servei Local d’Ocupació.</p
+              ><a class="ag-tel" href="tel:+34934743399" data-telefono>93 474 33 99</a
+              ><div class="ag-acciones"
+                ><a
+                  class="acred-boton"
+                  href="https://www.cornella.cat/ca/treballar-a-cornella/busco-feina/acreditacio-de-competencies-professionals"
+                  data-enlace="punto"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-t="ayuda.punto"
+                  >Servei Local d’Ocupació ↗</a
+                ><a
+                  class="acred-boton"
+                  href="https://fp.gencat.cat/ca/detalls/article/Cercador-de-Punts-dInformacio-i-Orientacio-professionals"
+                  data-enlace="orientacion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-t="ayuda.otros"
+                  >Buscar otro punto cercano ↗</a
+                ></div
+              ></section
+            ><section class="etapa" id="solicitud" role="tabpanel" aria-labelledby="tab-solicitud"
+              ><div class="ag-rubrica"
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><path d="M6 3h8l5 5v13H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></svg
+                  ></span
+                ><h3 data-t="ag.titulo4">Prepara los documentos e inscríbete</h3></div
+              ><p data-t="ag.cuerpo4"
+                >La inscripción se hace en la web de la Generalitat. Allí indicarás qué quieres acreditar y adjuntarás
+                los documentos que justifican tu experiencia o formación.</p
+              ><div class="ag-documentos"
+                ><h4 data-t="ag.doc">Qué documentos preparar</h4
+                ><ul
+                  ><li><span data-t="ag.doc1">Tu documento de identidad y un medio de identificación digital.</span></li
+                  ><li
+                    ><span data-t="ag.doc2"
+                      >Si acreditas trabajo por cuenta ajena, prepara tu informe de vida laboral y el contrato o un
+                      certificado de la empresa con tus funciones.</span
+                    ></li
+                  ><li
+                    ><span data-t="ag.doc3"
+                      >Si aportas formación, reúne los justificantes con los contenidos y las horas. Para otras
+                      situaciones, consulta el trámite.</span
+                    ></li
+                  ></ul
+                ></div
+              ><a
+                class="acred-boton acred-boton--principal"
+                href="https://tramits.gencat.cat/es/tramits/tramits-temes/21900_Acreditat"
+                data-enlace="tramite"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-t="paso.4.accion"
+                >Ir al trámite oficial ↗</a
+              ></section
+            ><section class="etapa" id="evaluacion" role="tabpanel" aria-labelledby="tab-evaluacion"
+              ><div class="ag-rubrica"
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
+                    <path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2l-3-2h-4a2 2 0 0 1-2-2" /></svg
+                  ></span
+                ><h3 data-t="ag.titulo5">Explica cómo haces tu trabajo</h3></div
+              ><p data-t="ag.cuerpo5"
+                >Si te admiten, una persona te ayuda a identificar las tareas que dominas. Después, otra persona revisa
+                las pruebas y te pregunta cómo trabajas. Puede pedirte una demostración.</p
+              ></section
+            ><section class="etapa" id="resultado" role="tabpanel" aria-labelledby="tab-resultado"
+              ><div class="ag-rubrica"
+                ><span class="ag-circulo"
+                  ><svg aria-hidden="true" focusable="false" class="ag-ico" viewBox="0 0 24 24"
+                    ><path d="m2 9 10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" /></svg
+                  ></span
+                ><h3 data-t="ag.titulo6">Recibe tu acreditación</h3></div
+              ><p data-t="ag.cuerpo6"
+                >Recibes un documento oficial con las competencias que has demostrado. Puedes añadirlas a tu currículum.
+                Si ya las has acreditado todas, consulta cómo solicitar el certificado profesional.</p
+              ><a
+                class="acred-boton"
+                href="https://tramits.gencat.cat/ca/tramits/tramits-temes/Sollicitud-de-certificats-professionals-i-acreditacions-parcials-acumulables"
+                data-enlace="expedicion"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-t="ag.soc"
+                >Cómo pedir el certificado al SOC ↗</a
+              ></section
+            ></div
+          ></section
+        >
+      </div>
+      <noscript><p>Activa JavaScript para ver las acreditaciones.</p></noscript>
+    </main>
+
+    <footer class="pie">
+      <div class="pie-fila"
+        ><nav aria-label="Información y ayuda" data-texto-aria-label="comun.pie.nombre"
+          ><a href="creditos.html" data-texto="comun.pie.creditos">Créditos</a
+          ><a href="informacion-y-creditos.html#t-datos" data-texto="comun.pie.datos">Privacidad</a
+          ><a class="pie-accesibilidad" href="accesibilidad.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+              ><circle cx="12" cy="12" r="10.5" /><circle cx="12" cy="6.5" r="1" />
+              <path d="M6.5 9.5 12 10.5 17.5 9.5M12 10.5v3L9 18.5M12 13.5l3 5" /></svg
+            ><span data-texto="comun.pie.accesibilidad">Accesibilidad</span></a
+          ><a class="pie-instalar" href="instalar.html" data-texto="comun.pie.instalar">Instalar Faro</a></nav
+        ><p class="pie-derechos" data-texto="comun.pie.derechos">© 2026 Faro. Todos los derechos reservados.</p></div
+      >
+    </footer>
+    <template data-catalogo-acreditaciones></template>
+  </body>
+</html>

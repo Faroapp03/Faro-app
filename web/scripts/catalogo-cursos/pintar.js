@@ -1,0 +1,255 @@
+import { esCalendario, rangosEncontrados } from '../../recursos/catalogo-cursos/lector.js';
+import { cifraHasta, importe as importeEscrito } from '../cifras.js';
+import { idiomaActual, texto } from '../textos.js';
+import { describirIdiomas } from './descripcion-idioma.js';
+import { conMayuscula, diaDeCurso, fechaDeCurso, periodoDeCurso } from './fechas-de-curso.js';
+import { iconoTema } from './iconos.js';
+
+/** @import { FichaListado, HechoFicha } from '../../recursos/catalogo-cursos/lector.js' */
+const MAX_DECIMALES = 20;
+const NUMERO_BARRAS = 3;
+const SESIONES_EN_FICHA = 2;
+/** @param {string} etiqueta @param {string} clase @param {string} [contenido] */
+function elemento(etiqueta, clase, contenido = '') {
+  const nodo = document.createElement(etiqueta);
+  nodo.className = clase;
+  nodo.textContent = contenido;
+  return nodo;
+}
+/** @param {HTMLElement} nodo @param {string} titulo @param {string} consulta */
+function resaltar(nodo, titulo, consulta) {
+  let anterior = 0;
+  for (const [desde, hasta] of rangosEncontrados(titulo, consulta)) {
+    nodo.append(
+      document.createTextNode(titulo.slice(anterior, desde)),
+      elemento('mark', '', titulo.slice(desde, hasta)),
+    );
+    anterior = hasta;
+  }
+  nodo.append(document.createTextNode(titulo.slice(anterior)));
+}
+/** @param {HechoFicha} hecho */
+function conocido(hecho) {
+  return hecho.motivo === 'conocido' && hecho.valor !== null;
+}
+/** @type {Readonly<Record<string, number>>} */
+const BARRAS_DEL_NIVEL = Object.freeze({ inicial: 1, intermedio: 2, avanzado: 3 });
+/**
+ * @param {string} clave
+ * @param {string | null} valor
+ * @param {string} [nota]
+ * @param {number} [llenas]
+ */
+function dato(clave, valor, nota, llenas = 0) {
+  const bloque = document.createElement('div');
+  const etiqueta = valor ?? texto(clave === 'nivel' ? 'catalogo.nivel.no-indicado' : 'catalogo.desconocido');
+  const contenido = elemento('dd', valor === null ? 'cursos-no-indicado' : '', etiqueta);
+  if (clave === 'nivel') {
+    const nivel = elemento('span', 'lecturas-nivel');
+    const barras = elemento('span', 'lecturas-barras');
+    barras.setAttribute('aria-hidden', 'true');
+    barras.append(
+      ...Array.from({ length: NUMERO_BARRAS }, (_, i) =>
+        elemento('span', i < llenas ? 'lecturas-barra lecturas-barra--llena' : 'lecturas-barra'),
+      ),
+    );
+    nivel.append(barras, document.createTextNode(etiqueta));
+    contenido.replaceChildren(nivel);
+  }
+  if (nota) {
+    contenido.append(elemento('small', '', nota));
+  }
+  bloque.append(elemento('dt', '', texto(`catalogo.dato.${clave}`)), contenido);
+  return bloque;
+}
+/** @typedef {{readonly inicio:string|null, readonly fin:string|null}} Periodo */
+/** @param {Periodo} sesion */
+function sesionPublicada(sesion) {
+  const idioma = idiomaActual();
+  if (sesion.inicio && sesion.fin) {
+    return periodoDeCurso(sesion.inicio, sesion.fin, idioma);
+  }
+  const fecha = sesion.inicio ?? sesion.fin;
+  return fecha ? fechaDeCurso(fecha, idioma) : texto('catalogo.desconocido');
+}
+/**
+ * @param {string} etiqueta
+ * @param {Periodo} periodo
+ */
+function periodoPublicado(etiqueta, periodo) {
+  if (periodo.inicio && periodo.fin) {
+    return `${texto(`catalogo.fechas.${etiqueta}`)}: ${sesionPublicada(periodo)}`;
+  }
+  if (periodo.inicio) {
+    return texto(`catalogo.fechas.${etiqueta}.inicio`, { fecha: fechaDeCurso(periodo.inicio, idiomaActual()) });
+  }
+  if (periodo.fin) {
+    return texto(`catalogo.fechas.${etiqueta}.fin`, { fecha: fechaDeCurso(periodo.fin, idiomaActual()) });
+  }
+  return `${texto(`catalogo.fechas.${etiqueta}`)}: ${texto('catalogo.desconocido')}`;
+}
+/** @param {FichaListado} oferta */
+function fechasDeOferta(oferta) {
+  const partes = [];
+  for (const { hecho, etiqueta } of [
+    { hecho: oferta.hechos.calendario_formacion, etiqueta: 'formacion' },
+    { hecho: oferta.hechos.calendario_aula, etiqueta: 'aula' },
+    ...(oferta.preinscripcion ? [] : [{ hecho: oferta.hechos.calendario_matricula, etiqueta: 'matricula' }]),
+  ]) {
+    if (!conocido(hecho) || !esCalendario(hecho.valor)) {
+      continue;
+    }
+    const calendario = hecho.valor;
+    if (calendario.tipo === 'sesiones') {
+      partes.push(`${texto(`catalogo.fechas.${etiqueta}`)}: ${sesionesPublicadas(calendario.sesiones)}`);
+    } else {
+      partes.push(periodoPublicado(etiqueta, calendario));
+    }
+  }
+  return partes.length ? partes.join(' · ') : null;
+}
+/** @param {readonly Periodo[]} sesiones */
+function sesionesPublicadas(sesiones) {
+  const partes = sesiones.slice(0, SESIONES_EN_FICHA).map(sesionPublicada);
+  if (sesiones.length > SESIONES_EN_FICHA) {
+    partes.push(texto('catalogo.fechas.mas-sesiones', { n: sesiones.length - SESIONES_EN_FICHA }));
+  }
+  return partes.join('; ');
+}
+/** @param {FichaListado} oferta */
+function fechasYDestinatarios(oferta) {
+  const fechas = fechasDeOferta(oferta);
+  if (!oferta.preinscripcion) {
+    return [dato('fechas', fechas)];
+  }
+  const { inicio, fin, centro, colectivos, sector } = oferta.preinscripcion;
+  const filas = fechas ? [dato('fechas', fechas)] : [];
+  filas.push(
+    dato(
+      'preinscripcion',
+      conMayuscula(periodoDeCurso(inicio, fin, idiomaActual())),
+      texto('catalogo.solicitar', { centro }),
+    ),
+    dato('destinatarios', colectivos.map((c) => texto(`catalogo.colectivo.${c}`)).join(' · ')),
+  );
+  if (sector.toUpperCase() !== 'INTERSECTORIAL') {
+    filas.push(dato('sector', sector));
+  }
+  return filas;
+}
+/** @param {FichaListado['nivel']} nivel */
+function datoNivel(nivel) {
+  const etiqueta = nivel.valor ? texto(`catalogo.nivel.${nivel.valor}`) : null;
+  const llenas = nivel.valor ? (BARRAS_DEL_NIVEL[nivel.valor] ?? 0) : 0;
+  return dato('nivel', etiqueta, undefined, llenas);
+}
+/** @param {FichaListado} oferta */
+function vistazo(oferta) {
+  const { hechos } = oferta;
+  const horas = hechos.horas_publicadas;
+  const duracion =
+    conocido(horas) && typeof horas.valor === 'number'
+      ? texto(horas.valor === 1 ? 'catalogo.hora' : 'catalogo.horas', {
+          n: cifraHasta(horas.valor, MAX_DECIMALES),
+        })
+      : null;
+  const modalidad = conocido(hechos.modalidad) ? texto(`catalogo.modalidad.${hechos.modalidad.valor}`) : null;
+  const directo =
+    hechos.modalidad.valor === 'en-linea' && hechos.sincronia.valor === 'sincrona' && conocido(hechos.sincronia)
+      ? texto('catalogo.directo')
+      : undefined;
+  const idioma = describirIdiomas(oferta.idiomas, oferta.origenIdioma, idiomaActual());
+  const lista = elemento('dl', 'lecturas-vistazo cursos-vistazo');
+  lista.append(
+    datoNivel(oferta.nivel),
+    dato('duracion', duracion),
+    dato('modalidad', modalidad, directo),
+    ...fechasYDestinatarios(oferta),
+    dato('idioma', idioma.valor, idioma.nota),
+    dato(
+      'abre',
+      texto('catalogo.ficha'),
+      texto('catalogo.comprobado', { fecha: diaDeCurso(oferta.comprobado_el, idiomaActual()) }),
+    ),
+  );
+  return lista;
+}
+/** @param {FichaListado} oferta */
+function etiquetas(oferta) {
+  const lista = elemento('ul', 'cursos-etiquetas');
+  lista.append(elemento('li', 'cursos-etiqueta cursos-etiqueta--gratis', texto('catalogo.gratuito')));
+  const certificado = oferta.hechos.certificado_gratuito;
+  if (conocido(certificado) && certificado.valor === true) {
+    const clave =
+      certificado.alcance === 'declaracion_general' ? 'catalogo.certificado-general' : 'catalogo.certificado';
+    lista.append(elemento('li', 'cursos-etiqueta', texto(clave)));
+  }
+  const precio = oferta.hechos.coste_certificado;
+  if (conocido(precio) && typeof precio.valor === 'number' && precio.valor > 0 && precio.moneda) {
+    const importe = importeEscrito(precio.valor, precio.moneda);
+    lista.append(elemento('li', 'cursos-etiqueta', texto('catalogo.certificado-pago', { importe })));
+  }
+  return lista;
+}
+/**
+ * @param {FichaListado} oferta
+ * @param {Parameters<typeof iconoTema>[0]} tema
+ * @param {string} nombres
+ */
+function banda(oferta, tema, nombres) {
+  const asunto = elemento('span', 'lecturas-ficha-banda-tipo');
+  asunto.append(iconoTema(tema), elemento('span', 'lecturas-ficha-banda-rotulo', nombres));
+  const franja = elemento('div', 'lecturas-ficha-banda');
+  franja.append(asunto, etiquetas(oferta));
+  return franja;
+}
+/** @param {FichaListado} oferta @param {string} [consulta] @param {string|null} [idiomaTitulo] */
+export function crearTarjetaDeCurso(oferta, consulta = '', idiomaTitulo = null) {
+  const temas = oferta.temas;
+  const tema = temas[0] ?? 'no-indicado';
+  const nombres = temas.map((materia) => texto(`catalogo.icono.${materia}`)).join(' · ');
+  const articulo = elemento('li', 'lecturas-ficha cursos-ficha');
+  const cuerpo = elemento('div', 'lecturas-ficha-cuerpo');
+  const titulo = elemento('h3', 'lecturas-ficha-titulo');
+  const enlace = document.createElement('a');
+  enlace.href = oferta.url;
+  enlace.target = '_blank';
+  enlace.rel = 'noopener noreferrer';
+  const nombre = elemento('span', 'cursos-titulo-publicado');
+  if (idiomaTitulo) {
+    nombre.lang = idiomaTitulo;
+  }
+  resaltar(nombre, oferta.titulo_programa, consulta);
+  enlace.append(nombre, elemento('span', 'solo-lectores', ` · ${texto('catalogo.nueva-pestana')}`));
+  titulo.append(enlace);
+  cuerpo.append(elemento('p', 'lecturas-ficha-fuente', oferta.proveedor), titulo);
+  if (oferta.incidencia_enlace_el !== null) {
+    cuerpo.append(elemento('p', 'lecturas-aviso', texto('catalogo.aviso-enlace')));
+  }
+  cuerpo.append(vistazo(oferta));
+  articulo.append(banda(oferta, tema, nombres), cuerpo);
+  return articulo;
+}
+/** @type {WeakMap<HTMLElement,{ofertas: readonly FichaListado[], consulta:string, idioma:string}>} */
+const pintadas = new WeakMap();
+/**
+ * @param {HTMLElement} lista
+ * @param {readonly FichaListado[]} ofertas
+ * @param {string} [consulta]
+ */
+export function pintarOfertas(lista, ofertas, consulta = '') {
+  const idioma = idiomaActual();
+  const anterior = pintadas.get(lista);
+  const conservar =
+    anterior &&
+    anterior.consulta === consulta &&
+    anterior.idioma === idioma &&
+    lista.children.length === anterior.ofertas.length &&
+    anterior.ofertas.every((o, i) => o === ofertas[i]);
+  if (conservar) {
+    lista.append(...ofertas.slice(anterior.ofertas.length).map((o) => crearTarjetaDeCurso(o, consulta)));
+  } else {
+    lista.replaceChildren(...ofertas.map((o) => crearTarjetaDeCurso(o, consulta)));
+  }
+  pintadas.set(lista, { ofertas, consulta, idioma });
+}

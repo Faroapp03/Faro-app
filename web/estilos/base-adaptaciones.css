@@ -1,0 +1,82 @@
+@media (width <= 700px) {
+  .cabecera {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .marca {
+    min-height: 51px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .marca-nombre {
+    font-size: var(--texto-marca-movil);
+    letter-spacing: 0.18em;
+  }
+
+  .marca-luz {
+    top: -8px;
+    width: 15px;
+  }
+
+  .menu {
+    padding: max(72px, calc(env(safe-area-inset-top) + 62px)) 24px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .menu-lista a,
+  .menu-lista .menu-pasar {
+    gap: 15px;
+    min-height: 65px;
+    font-size: var(--texto-menu-movil);
+  }
+
+  .pie {
+    padding: 0 21px 24px;
+  }
+
+  .pie-fila {
+    flex-direction: column;
+  }
+}
+
+@media (width <= 600px) {
+  .aviso-flotante {
+    flex-wrap: wrap;
+  }
+
+  .aviso-flotante > span {
+    flex-basis: 100%;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-tema] {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #contenido {
+    color: var(--tinta-sobre-claro);
+    background: var(--blanco);
+  }
+
+  .aviso-prototipo {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: la preferencia de la persona manda sobre cualquier componente */
+    transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: la preferencia de la persona manda sobre cualquier componente */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: la preferencia de la persona manda sobre cualquier componente */
+    scroll-behavior: auto !important;
+  }
+}

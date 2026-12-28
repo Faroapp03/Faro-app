@@ -1,0 +1,20 @@
+{
+ "fecha": "2026-10-21T15:01:23+02:00",
+ "fuentes": {
+  "SEPE": "https://sede.sepe.gob.es/es/portaltrabaja/resources/pdf/especialidades/<CODIGO>.pdf (solo codigos con formato AAAA0000)",
+  "Consorci": "contingut_del_curs de jdcj-za6r y 7vig-4syr (Socrata, 2026-10-11), casado por codicurs/codi_curs == codigo",
+  "FUNDAE": "campo programa de datos/fundae.json"
+ },
+ "alcance": "Fichas identificadas por código, organismo, enlace y SHA-256 del documento consultado. Solo el SEPE y el Consorci aportan texto al temario.",
+ "recuentos": {
+  "referencias": 415,
+  "extractos": 399,
+  "extractos_por_fuente": {
+   "SEPE": 62,
+   "Consorci": 337
+  },
+  "solo_referencia": {
+   "FUNDAE": 16
+  }
+ }
+}

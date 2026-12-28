@@ -1,0 +1,92 @@
+.rc-cuerpo {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  height: var(--alto-visible, 100dvh);
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--fuente-conversacion);
+}
+
+#faro-aviso-descarga {
+  display: none;
+}
+
+@media (max-height: 320px) {
+  .rc-cuerpo {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .rc-cuerpo .rc-conversacion {
+    overflow: visible;
+  }
+
+  :root:has(> .rc-cuerpo) {
+    scroll-padding-block: 24px;
+  }
+}
+
+.rc-cuerpo > .cabecera {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+
+.rc-cuerpo > .cabecera,
+.rc-cuerpo > .menu {
+  font-family: var(--fuente-texto);
+}
+
+.rc-cuerpo > .pie {
+  display: none;
+}
+
+.rc-cuerpo:not(.rc-cuerpo[data-paso="4"]:not([data-informe="oculto"])) > .aviso-flotante:not(.rc-aviso-de-borrado) {
+  position: static;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-bottom: max(12px, env(safe-area-inset-bottom));
+  transform: none;
+}
+
+.rc-aviso-de-borrado {
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  .rc-aviso-de-borrado {
+    position: sticky;
+    inset: 12px auto auto;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-self: start;
+    justify-self: center;
+    margin-top: 12px;
+    transform: none;
+  }
+}
+
+.rc-pagina {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  color: var(--rc-tinta);
+  background: var(--rc-fondo);
+}
+
+.rc-espacio {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.rc-cuerpo :focus-visible {
+  outline-offset: 3px;
+}

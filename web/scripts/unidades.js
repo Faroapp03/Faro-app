@@ -1,0 +1,3 @@
+const BYTES_POR_KIB = 1024;
+
+export const BYTES_POR_MIB = BYTES_POR_KIB * BYTES_POR_KIB;

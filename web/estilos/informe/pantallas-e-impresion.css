@@ -1,0 +1,45 @@
+@media (max-width: 640px) {
+  .contenido {
+    margin-inline: -7px;
+    padding-inline: 7px;
+    overflow-x: auto;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm 12mm 14mm;
+}
+
+@media print {
+  * {
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .solo-lectores {
+    margin: 0;
+    clip-path: none;
+    color: transparent;
+    font-size: 0.0625rem;
+  }
+
+  .salto,
+  .cabecera,
+  .menu,
+  .menu-velo,
+  .pie,
+  .aviso-flotante,
+  .acciones,
+  .estado,
+  .ayuda-de-accion {
+    display: none;
+  }
+
+  .contenido tr {
+    break-inside: avoid;
+  }
+}

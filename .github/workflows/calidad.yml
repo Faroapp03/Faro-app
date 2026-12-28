@@ -1,0 +1,181 @@
+name: Calidad y navegadores
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  calidad:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    environment: calidad-privada
+    runs-on: ubuntu-24.04
+    timeout-minutes: 192
+    permissions:
+      contents: read
+    env:
+      npm_config_user_agent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36'
+      npm_config_update_notifier: 'false'
+      npm_config_audit: 'false'
+      npm_config_fund: 'false'
+    defaults:
+      run:
+        shell: bash --noprofile --norc -euo pipefail {0}
+    steps:
+      - name: Recuperar el commit del evento
+        id: commit
+        timeout-minutes: 4
+        env:
+          TOKEN_LECTURA: ${{ github.token }}
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+          GIT_HTTP_USER_AGENT: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36'
+          GIT_CONFIG_NOSYSTEM: '1'
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          umask 077
+          [[ "$GITHUB_SERVER_URL" == https://github.com ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$GITHUB_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          [[ -z "$(find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -print -quit)" ]]
+          git init --template= "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" config core.hooksPath /dev/null
+          git -C "$GITHUB_WORKSPACE" config http.followRedirects false
+          export GIT_CONFIG_COUNT=4
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$TOKEN_LECTURA" | base64 -w 0)"
+          export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_1='sec-ch-ua: "Not:A-Brand";v="8", "Chromium";v="156", "Google Chrome";v="156"'
+          export GIT_CONFIG_KEY_2=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_2='sec-ch-ua-mobile: ?0'
+          export GIT_CONFIG_KEY_3=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_3='sec-ch-ua-platform: "Windows"'
+          git -C "$GITHUB_WORKSPACE" fetch --no-tags --no-recurse-submodules \
+            "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          unset TOKEN_LECTURA GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GIT_CONFIG_KEY_1 GIT_CONFIG_VALUE_1 GIT_CONFIG_KEY_2 GIT_CONFIG_VALUE_2 GIT_CONFIG_KEY_3 GIT_CONFIG_VALUE_3
+          git -C "$GITHUB_WORKSPACE" checkout --detach "$GITHUB_SHA"
+          [[ "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" == "$GITHUB_SHA" ]]
+
+      - name: Preparar dependencias fijadas
+        id: dependencias
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        timeout-minutes: 20
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: bash herramientas/mantenimiento/preparar-runner.sh
+
+      - name: Identificar los datos fijados por el manifiesto
+        id: datos
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' }}
+        timeout-minutes: 2
+        run: .venv/bin/python -m plataforma_datos.ia_y_trabajo.fuentes.cambra.tabla_calidad nombre >> "$GITHUB_OUTPUT"
+
+      - name: Comprobar tipos, estilo y juntas
+        id: tipos
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' && steps.datos.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          NODE_OPTIONS: ''
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: |
+          npm run juntas:comprobar
+          npm run tipos
+          npm run estilo
+          .venv/bin/python -m ruff check .
+          .venv/bin/python -m ruff format --check .
+
+      - name: Comprobar los tres motores de la imagen fijada
+        id: motores
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' }}
+        timeout-minutes: 6
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: bash herramientas/mantenimiento/navegadores-en-imagen.sh --preparar
+
+      - name: Recuperar la base ESCO fijada por el manifiesto
+        id: esco
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          TOKEN_LECTURA: ${{ github.token }}
+        run: .venv/bin/python -m plataforma_datos.orquestacion.base_esco_ci
+
+      - name: Construir la entrega para los recorridos
+        id: entrega
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' && steps.datos.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          NODE_OPTIONS: ''
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: node herramientas/firmas/raiz-de-prueba.ts npm run construir
+
+      - name: Verificar el manifiesto del portal con y sin sesión en WebKit
+        id: portal
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' && steps.datos.outcome == 'success' && steps.motores.outcome == 'success' }}
+        timeout-minutes: 4
+        env:
+          NODE_OPTIONS: ''
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: |
+          node herramientas/firmas/raiz-de-prueba.ts bash -euo pipefail -c '
+            npm run construir -- --solo-nuevo --destino-cloudflare oficial --revision-codigo "$GITHUB_SHA" --destino "$RUNNER_TEMP/portal-oficial"
+            bash herramientas/mantenimiento/navegadores-en-imagen.sh --import ./pruebas/ayudas/precarga-de-la-raiz-de-prueba.ts pruebas/navegadores/portal-manifiestos.mjs "$RUNNER_TEMP/portal-oficial"
+          '
+
+      - name: Recorridos limpios en Chromium, Firefox y WebKit
+        id: recorridos
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' && steps.datos.outcome == 'success' && steps.motores.outcome == 'success' && steps.entrega.outcome == 'success' }}
+        timeout-minutes: 16
+        env:
+          NODE_OPTIONS: ''
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: |-
+          exec > /dev/null 2>&1
+          bash herramientas/mantenimiento/navegadores-en-imagen.sh pruebas/navegadores/ensayo.ts --salida "$RUNNER_TEMP/resultados-navegadores"
+
+      - name: Verificar código, navegadores y datos
+        id: verificacion
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.dependencias.outcome == 'success' && steps.datos.outcome == 'success' && steps.motores.outcome == 'success' && steps.esco.outcome == 'success' }}
+        timeout-minutes: 110
+        env:
+          NODE_OPTIONS: ''
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+          FARO_NAVEGADORES_EN_IMAGEN: 'si'
+          FARO_TABLA_CALIDAD_GZIP_B64: ${{ secrets[steps.datos.outputs.tabla] }}
+        run: |-
+          exec > /dev/null 2>&1
+          .venv/bin/python -m plataforma_datos.ia_y_trabajo.fuentes.cambra.tabla_calidad -- npm run verificar
+
+      - name: Informar del resultado de cada navegador
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          informe="$RUNNER_TEMP/resultados-navegadores/resumen.json"
+          if [[ -f "$informe" ]]; then
+            if ! motores=$(jq -ces '
+              select(length == 1) | .[0] |
+              select(type == "array" and length > 0 and length <= 3) |
+              select(all(.[]; (.motor == "chromium" or .motor == "firefox" or .motor == "webkit")
+                and (.correcto | type == "boolean"))) |
+              select((map(.motor) | unique | length) == length) |
+              map({motor, correcto})' "$informe" 2>/dev/null); then
+              echo '::error::El resumen de navegadores tiene un formato inesperado.' >&2
+              exit 1
+            fi
+            printf '%s\n' "$motores"
+            printf 'Resultado de los navegadores\n\n```json\n%s\n```\n' "$motores" >> "$GITHUB_STEP_SUMMARY"
+          fi

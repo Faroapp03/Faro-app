@@ -1,0 +1,134 @@
+@media (max-width: 960px) {
+  .apertura-cuerpo {
+    min-height: 520px;
+  }
+
+  .apertura-cuerpo {
+    padding-inline: 40px;
+  }
+
+  .historias {
+    gap: 12px;
+  }
+
+  .historia {
+    min-height: 380px;
+    padding: 20px;
+  }
+
+  .historia-texto h3 {
+    font-size: 1.5rem;
+  }
+
+  .historia-texto p {
+    min-height: 6.5em;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .apertura-imagen img {
+    object-position: center 45%;
+    transform: translateX(29%);
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+
+  .apertura-imagen::after {
+    background:
+      linear-gradient(90deg, rgb(8 14 20 / 78%), rgb(8 14 20 / 52%) 45%, transparent 76%),
+      linear-gradient(0deg, rgb(8 14 20 / 55%), transparent 48%);
+  }
+
+  .apertura-cuerpo {
+    justify-content: flex-start;
+    min-height: clamp(300px, 85vw, 430px);
+    padding: clamp(32px, 7vw, 50px) clamp(18px, 5vw, 34px);
+  }
+
+  .apertura-marca .marca-nombre {
+    font-size: clamp(2.6rem, 11vw, 4.25rem);
+  }
+
+  .apertura-entradilla {
+    max-width: min(57%, 18rem);
+    margin-top: 20px;
+    font-size: clamp(0.9rem, 2.8vw, 1rem);
+    line-height: 1.55;
+  }
+
+  .apertura-acciones {
+    column-gap: clamp(12px, 3.2vw, 20px);
+    margin-top: 20px;
+  }
+
+  .apertura .boton-empezar {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .apertura-video {
+    gap: 6px;
+  }
+
+  .apertura-video .video-etiqueta-completa {
+    display: none;
+  }
+
+  .apertura-video .video-etiqueta-breve {
+    display: inline;
+  }
+
+  .explorar {
+    padding: 43px 21px 48px;
+  }
+
+  .explorar-cabecera {
+    display: block;
+    margin-bottom: 23px;
+  }
+
+  .explorar-cabecera h2 {
+    max-width: 15ch;
+    font-size: 1.9rem;
+  }
+
+  .historias {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .historia {
+    min-height: 345px;
+    padding: 23px;
+  }
+
+  .historia-texto {
+    padding-top: 62px;
+  }
+
+  .historia-texto h3 {
+    font-size: 1.95rem;
+  }
+
+  .historia-texto p {
+    max-width: 33ch;
+    min-height: 0;
+    font-size: 0.87rem;
+  }
+
+  .historia-accion {
+    margin-top: 24px;
+  }
+
+  .historia-ia img {
+    object-position: center;
+  }
+
+  .historia-faro img {
+    object-position: 50% 45%;
+  }
+
+  .historia-proceso img {
+    object-position: 50% 53%;
+  }
+}

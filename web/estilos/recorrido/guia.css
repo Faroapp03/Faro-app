@@ -1,0 +1,238 @@
+.rc-guia {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  width: var(--ancho-guia);
+  min-height: 0;
+  padding: 25px 20px 16px;
+  overflow-y: auto;
+  background: var(--rc-lateral);
+  border-right: 1px solid var(--rc-linea);
+}
+
+.rc-guia h2 {
+  margin: 0 8px 18px;
+  font-family: var(--fuente-marca);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.rc-guia-acciones {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.rc-nueva {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  min-height: 44px;
+  padding: 8px 13px;
+  color: var(--rc-tenue);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  background: color-mix(in srgb, var(--rc-tenue) 6%, transparent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rc-nueva:hover {
+  color: var(--rc-tinta);
+  background: color-mix(in srgb, var(--rc-tenue) 11%, transparent);
+}
+
+.rc-nueva svg,
+.rc-icono svg,
+.rc-control svg,
+.rc-enlace svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rc-nueva svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rc-nueva svg {
+    transition: transform 160ms ease;
+  }
+
+  .rc-nueva:hover svg {
+    transform: rotate(-24deg);
+  }
+}
+
+.rc-pasos {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-pasos li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 8px;
+  color: var(--rc-tenue);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.rc-pasos [aria-current="step"] {
+  background: var(--color-acierto-fondo);
+  border-color: color-mix(in srgb, var(--rc-linea), var(--color-acierto) 18%);
+}
+
+.rc-pasos [aria-current="step"]::before {
+  content: "";
+  position: absolute;
+  inset: 9px auto 9px -1px;
+  width: 3px;
+  background: var(--color-acierto);
+  border-radius: 0 3px 3px 0;
+}
+
+.rc-paso-icono {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+}
+
+.rc-pasos [aria-current="step"] .rc-paso-icono {
+  color: var(--color-acierto);
+  background: var(--rc-superficie);
+}
+
+.rc-paso-icono::before,
+.rc-paso-icono::after {
+  content: "";
+  position: absolute;
+}
+
+[data-paso="1"] > .rc-paso-icono::before {
+  top: 13px;
+  left: 8px;
+  width: 2px;
+  height: 6px;
+  background: currentColor;
+  box-shadow:
+    4px -2px,
+    4px 2px,
+    8px -1px,
+    8px 1px,
+    12px -4px,
+    12px 4px;
+}
+
+[data-paso="2"] > .rc-paso-icono::before {
+  inset: 12px 8px 8px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+
+[data-paso="2"] > .rc-paso-icono::after {
+  top: 9px;
+  left: 13px;
+  width: 6px;
+  height: 4px;
+  border: 1.5px solid;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+
+[data-paso="3"] > .rc-paso-icono::before {
+  top: 10px;
+  left: 8px;
+  width: 2px;
+  height: 2px;
+  background: currentColor;
+  box-shadow:
+    0 5px,
+    0 10px;
+}
+
+[data-paso="3"] > .rc-paso-icono::after {
+  top: 10px;
+  left: 13px;
+  width: 10px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow:
+    0 5px,
+    0 10px;
+}
+
+[data-paso="4"] > .rc-paso-icono::before {
+  inset: 7px 9px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+
+[data-paso="4"] > .rc-paso-icono::after {
+  top: 12px;
+  left: 13px;
+  width: 6px;
+  height: 1px;
+  background: currentColor;
+  box-shadow:
+    0 4px,
+    0 8px;
+}
+
+.rc-paso-numero {
+  display: grid;
+  place-items: center;
+  min-width: 2ch;
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-minimo);
+}
+
+.rc-paso-textos strong {
+  display: block;
+  color: var(--rc-tinta);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.rc-paso-textos > span {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--texto-minimo);
+  line-height: 1.5;
+}
+
+.rc-pasos [aria-current="step"] .rc-paso-numero {
+  color: var(--rc-acento);
+}
+
+.rc-pasos [data-hecho] .rc-paso-numero {
+  color: var(--color-acierto);
+  font-size: 0;
+  min-width: 1rem;
+}
+
+.rc-pasos [data-hecho] .rc-paso-numero::before {
+  content: "✓";
+  font-size: var(--texto-minimo);
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tipo": "catalogo-editorial-versionado",
+  "archivo": "catalogo.json",
+  "sha256": "2a965d6e146acfb7bde887c4db00a39057090c0d58db9794238a77a19a53a6e6",
+  "origen_incorporacion": "datos/lecturas.json",
+  "autoria": "Equipo Faro, según la descripción y los textos del catálogo conservado.",
+  "revision_declarada": "2026-10-07",
+  "alcance_revision": "La revisión general conserva su fecha. El 26 de diciembre de 2026 se corrigieron la cita del ODEE de la Cambra de Comerç de Barcelona y los enlaces del INE, ONTSI, APDCAT y la revista Temas Laborales. Se conserva la fecha de consulta de los demás enlaces.",
+  "plazo_vigencia_dias": null,
+  "licencia": "Los resúmenes son editoriales propios. Cada lectura conserva su licencia declarada; los documentos externos solo se enlazan."
+}

@@ -1,0 +1,314 @@
+html:has(.rc-cuerpo[data-paso="4"]:not([data-informe="oculto"])) {
+  scroll-padding-top: 16px;
+}
+
+.rc-cuerpo[data-paso="4"]:not([data-informe="oculto"]) {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.rc-cuerpo[data-paso="4"]:not([data-informe="oculto"]) .rc-espacio {
+  display: block;
+}
+
+.rc-cuerpo[data-paso="4"]:not([data-informe="oculto"]) .rc-guia,
+.rc-cuerpo[data-paso="4"]:not([data-informe="oculto"]) .rc-alternar-guia {
+  display: none;
+}
+
+.rc-cuerpo[data-paso="4"]:not([data-informe="oculto"]) .rc-conversacion {
+  flex: none;
+  overflow: visible;
+}
+
+.rc-informe {
+  --ancho-previa-documento: 1080px;
+  padding: 8px 0 0;
+  font-family: var(--fuente-texto);
+  border-top: 1px solid var(--rc-linea);
+}
+
+.rc-informe[data-vista="hoja"] {
+  --ancho-previa-documento: 900px;
+}
+
+.rc-nota-informe {
+  margin: 0;
+  padding: 8px var(--sangria-informe) 0;
+}
+
+.rc-informe :is(#titulo, #hd-titulo):focus {
+  outline: none;
+}
+
+.rc-texto:has(> .rc-documento) {
+  width: min(82%, 460px);
+}
+
+.rc-documento {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rc-doc-cabeza {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: var(--rc-acento-fondo);
+  border-radius: 8px;
+}
+
+.rc-doc-icono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  color: var(--rc-sobre-boton);
+  font-family: var(--fuente-mono);
+  font-size: 0.6875rem;
+  background: var(--rc-boton);
+  border-radius: 4px;
+}
+
+.rc-doc-cabeza strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.rc-doc-cabeza strong + span {
+  color: var(--rc-tenue);
+  font-size: 0.8125rem;
+}
+
+.rc-doc-vista {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.rc-doc-hoja {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  height: 96px;
+  padding: 8px;
+  background: var(--rc-fondo);
+  border: 1px solid var(--rc-linea);
+  border-radius: 4px;
+}
+
+.rc-doc-hoja i {
+  display: block;
+  height: 4px;
+  background: var(--rc-acento-fondo);
+  border-radius: 2px;
+}
+
+.rc-doc-hoja i:first-child {
+  height: 7px;
+  margin-bottom: 3px;
+  background: var(--rc-acento);
+}
+
+.rc-doc-hoja i:nth-child(3) {
+  width: 64%;
+  background: var(--rc-acento);
+}
+
+.rc-doc-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rc-doc-acciones a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.rc-informe .rc-panel-documento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  width: min(var(--ancho-previa-documento), 100%);
+  box-sizing: border-box;
+  margin: 0 auto 16px;
+  padding: 10px 12px;
+  color: var(--color-tinta);
+  background: var(--rc-superficie);
+  border: 1px solid var(--rc-linea);
+  border-radius: 14px;
+}
+
+.rc-hoja-documento > .rc-panel-documento {
+  width: min(var(--ancho-previa-documento), calc(100% - 2 * var(--sangria-informe)));
+  margin-bottom: 0;
+}
+
+.rc-panel-documento .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0 auto;
+}
+
+.rc-panel-documento :is(.acciones > button, #volver-documentos, summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 13px;
+  border: 1px solid var(--rc-linea);
+  border-radius: 9px;
+  color: var(--color-tinta);
+  background: transparent;
+  font: 600 0.875rem / 1.3 var(--fuente-texto);
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.rc-panel-documento :is(#imprimir, .rc-boton-principal) {
+  border-color: var(--color-tinta);
+  color: var(--color-fondo);
+  background: var(--color-tinta);
+}
+
+.rc-panel-documento :is(.acciones > button, #volver-documentos, summary):hover {
+  border-color: var(--color-tinta);
+}
+
+.rc-panel-documento :is(#imprimir, .rc-boton-principal):hover {
+  opacity: 0.88;
+}
+
+.rc-panel-documento :is(button, summary, a):focus-visible {
+  outline: var(--foco);
+  outline-offset: 3px;
+}
+
+.rc-panel-documento #volver-documentos {
+  gap: 10px;
+  border-color: transparent;
+}
+
+.rc-panel-documento #volver-documentos::before {
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.rc-panel-documento-mas {
+  position: relative;
+}
+
+.rc-panel-documento-mas summary {
+  gap: 9px;
+  list-style: none;
+}
+
+.rc-panel-documento-mas summary::-webkit-details-marker {
+  display: none;
+}
+
+.rc-panel-documento-mas summary::after {
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.rc-panel-documento-mas > div {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 4px;
+  width: min(16rem, 76vw);
+  padding: 6px;
+  border: 1px solid var(--rc-linea);
+  border-radius: 10px;
+  background: var(--rc-superficie);
+  box-shadow: 0 12px 24px #0002;
+}
+
+.rc-panel-documento-mas > div > :is(button, a) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--color-tinta);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: 500 0.875rem / 1.3 var(--fuente-texto);
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.rc-panel-documento-mas > div > :is(button, a):hover {
+  background: var(--color-fondo);
+}
+
+.rc-informe > #volver-documentos,
+.rc-panel-documento .estado:empty {
+  display: none;
+}
+
+.rc-panel-documento .estado {
+  order: 2;
+  flex-basis: 100%;
+  margin: 0;
+}
+
+@media screen and (max-width: 560px) {
+  .rc-panel-documento .acciones {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+
+  .rc-panel-documento .acciones > :is(button, details) {
+    flex: 1 1 45%;
+  }
+
+  .rc-panel-documento-mas > summary {
+    width: 100%;
+  }
+
+  .rc-panel-documento-mas > div {
+    position: static;
+    width: 100%;
+    margin-block-start: 6px;
+    box-shadow: none;
+  }
+
+  .rc-panel-documento-mas[open] {
+    flex-basis: 100%;
+  }
+}
+
+@media print {
+  .rc-informe .rc-panel-documento {
+    display: none;
+  }
+}

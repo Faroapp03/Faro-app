@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Declaración de accesibilidad de Faro: hasta dónde cumple, qué falta y cómo avisarnos."
+      data-texto-content="accesibilidad.descripcion"
+    />
+    <meta name="theme-color" content="#f4f3f0" />
+    <meta name="apple-mobile-web-app-title" content="Faro" />
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title data-texto="accesibilidad.titulo">Accesibilidad · Faro</title>
+    <link rel="icon" href="imagenes/identidad/faro-editorial-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="imagenes/identidad/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials" />
+    <script src="scripts/tema-inicial.js"></script>
+    <script src="scripts/idioma-inicial.js"></script>
+    <link rel="stylesheet" href="estilos/tipografias.css" />
+    <link rel="stylesheet" href="estilos/tokens.css" />
+    <link rel="stylesheet" href="estilos/base.css" />
+    <link rel="stylesheet" href="estilos/contenidos.css" />
+    <script type="module" src="scripts/sitio.js"></script>
+
+    <link rel="modulepreload" href="idiomas/cargar.js" />
+    <link rel="modulepreload" href="scripts/idioma.js" />
+    <link rel="modulepreload" href="scripts/textos.js" />
+    <link rel="modulepreload" href="scripts/version.js" />
+  </head>
+  <body>
+    <a class="salto" href="#contenido" data-texto="comun.saltar">Saltar al contenido</a>
+    <header class="cabecera">
+      <button
+        class="menu-boton"
+        type="button"
+        aria-label="Abrir menú"
+        data-texto-aria-label="comun.menu.abrir"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="marca" href="inicio.html">
+        <span class="solo-lectores" data-texto="comun.marca.inicio">Faro, inicio</span>
+        <span class="marca-nombre" aria-hidden="true"
+          ><span class="marca-inicial"
+            >F<svg class="marca-luz" viewBox="0 0 18 8" focusable="false" aria-hidden="true"
+              ><path d="M1 4h16" /></svg
+            ></span
+          >ARO</span
+        >
+      </a>
+      <div class="cabecera-herramientas">
+        <div class="idioma" data-selector-idioma>
+          <button
+            class="idioma-boton"
+            type="button"
+            id="idioma-boton"
+            aria-label="Idioma: Castellano"
+            data-texto-aria-label="comun.idioma.boton"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="idioma-opciones"
+          >
+            <img
+              class="idioma-bandera idioma-bandera-es"
+              src="imagenes/identidad/bandera-espana.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+            <img
+              class="idioma-bandera idioma-bandera-ca"
+              src="imagenes/identidad/bandera-catalunya.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+          </button>
+          <div class="idioma-opciones" id="idioma-opciones" role="menu" aria-labelledby="idioma-boton" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-cambiar-idioma="es" lang="es"
+              ><img class="idioma-bandera" src="imagenes/identidad/bandera-espana.svg" alt="" width="24" height="16" />
+              <span>Castellano</span></button
+            >
+            <button type="button" role="menuitemradio" aria-checked="false" data-cambiar-idioma="ca" lang="ca"
+              ><img
+                class="idioma-bandera"
+                src="imagenes/identidad/bandera-catalunya.svg"
+                alt=""
+                width="24"
+                height="16"
+              /><span>Català</span></button
+            >
+          </div>
+        </div>
+        <button
+          class="tema-boton"
+          type="button"
+          aria-label="Cambiar a modo día"
+          title="Modo día / noche"
+          data-texto-title="comun.tema.titulo"
+        >
+          <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+            /></svg
+          >
+          <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+            ><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg
+          >
+        </button>
+      </div>
+    </header>
+    <div class="menu-velo" id="menu-velo" hidden></div>
+    <nav id="menu" class="menu" hidden aria-label="Menú principal" data-texto-aria-label="comun.menu.nombre">
+      <ul class="menu-lista">
+        <li
+          ><a href="inicio.html"><span class="menu-destino" data-texto="comun.seccion.inicio">Inicio</span></a></li
+        >
+        <li
+          ><a href="entender-ia.html"
+            ><span class="menu-destino" data-texto="comun.seccion.ia">Qué es la IA</span></a
+          ></li
+        >
+        <li
+          ><a href="que-es-faro.html"
+            ><span class="menu-destino" data-texto="comun.titulo.faro">Qué es Faro</span></a
+          ></li
+        >
+        <li
+          ><a href="recorrido.html"><span class="menu-destino" data-texto="comun.seccion.empezar">Empezar</span></a></li
+        >
+        <li
+          ><a href="biblioteca.html"
+            ><span class="menu-destino" data-texto="comun.seccion.biblioteca">Biblioteca</span></a
+          ></li
+        >
+        <li
+          ><a href="cursos.html"><span class="menu-destino" data-texto="comun.seccion.cursos">Cursos</span></a></li
+        >
+        <li
+          ><a href="acreditaciones.html"
+            ><span class="menu-destino" data-texto="comun.seccion.acreditaciones">Acreditaciones</span></a
+          ></li
+        >
+        <li
+          ><a href="datos-globales.html"
+            ><span class="menu-destino" data-texto="comun.seccion.datos-globales">Datos globales</span></a
+          ></li
+        >
+        <li data-pasar-entrada hidden
+          ><button type="button" class="menu-pasar" data-pasar-dispositivo
+            ><span class="menu-destino" data-texto="comun.menu.pasar">Pasar a otro dispositivo</span></button
+          ></li
+        >
+      </ul>
+    </nav>
+    <main id="contenido" class="pagina pagina--lectura">
+      <header class="seccion-cabecera seccion-cabecera--sin-foto"
+        ><p class="antetitulo" data-texto="accesibilidad.rotulo">Accesibilidad</p>
+        <h1 data-texto="accesibilidad.titulo-principal">Declaración de accesibilidad</h1>
+        <p class="entradilla" data-texto="accesibilidad.intro"
+          >Esta declaración se aplica a la web de Faro y a la aplicación que puedes instalar desde el navegador. Ambas
+          ofrecen el mismo recorrido en castellano y catalán.</p
+        ></header
+      >
+
+      <section class="bloque" aria-labelledby="t-uso">
+        <h2 id="t-uso" data-texto="accesibilidad.uso.titulo">Cómo usar Faro</h2>
+        <ul class="lista">
+          <li data-texto="accesibilidad.uso.teclado"
+            >Con el teclado, usa Tab y Mayús + Tab para pasar de un control a otro. Pulsa Intro para abrir un enlace o
+            activar un botón. El primer enlace de la página permite saltar al contenido.</li
+          >
+          <li data-texto="accesibilidad.uso.lectura"
+            >En la conversación, el campo de respuesta y los botones tienen nombres que puede leer un lector de
+            pantalla. Faro marca los mensajes nuevos para que el lector los anuncie sin que tengas que mover el
+            foco.</li
+          >
+          <li data-texto="accesibilidad.uso.ampliacion"
+            >Puedes ampliar el texto y la página con el zoom del navegador. Los menús y el texto se adaptan al espacio
+            disponible.</li
+          >
+        </ul>
+      </section>
+
+      <section class="bloque" aria-labelledby="t-situacion">
+        <h2 id="t-situacion" data-texto="accesibilidad.situacion.titulo">Situación de cumplimiento</h2>
+        <p data-texto="accesibilidad.situacion.texto"
+          >Faro toma como referencia las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA, y la norma
+          EN 301 549. La evaluación propia indica una conformidad parcial con los requisitos de accesibilidad del Real
+          Decreto 1112/2018. A continuación se explican los límites y las alternativas.</p
+        >
+      </section>
+
+      <section class="bloque" aria-labelledby="t-contenido">
+        <h2 id="t-contenido" data-texto="accesibilidad.contenido.titulo">Alternativas a los PDF</h2>
+        <p data-texto="accesibilidad.contenido.intro"
+          >Al imprimir o guardar un PDF, el navegador puede perder la estructura que necesitan los lectores de
+          pantalla.</p
+        >
+        <p data-texto="accesibilidad.contenido.pdf"
+          >Puedes leer el informe en la propia página y guardar la hoja de ruta en formato HTML. Así conservas el
+          contenido sin depender del PDF.</p
+        >
+      </section>
+
+      <section class="bloque" aria-labelledby="t-preparacion">
+        <h2 id="t-preparacion" data-texto="accesibilidad.preparacion.titulo">Cómo hemos evaluado la accesibilidad</h2>
+        <p data-texto="accesibilidad.preparacion.texto"
+          >El equipo de Faro revisó en castellano y catalán la navegación con teclado, los títulos, las etiquetas de los
+          controles y el contraste. También comprobó la adaptación a un ancho de 320 píxeles CSS, equivalente a ampliar
+          al 400 % una ventana de 1280 píxeles. Las pruebas automáticas no cubren todos los criterios ni todas las
+          combinaciones de navegador y tecnología de apoyo.</p
+        >
+        <p data-texto="accesibilidad.preparacion.fecha"
+          >Declaración preparada el 10 de octubre de 2026 y revisada el 27 de diciembre de 2026.</p
+        >
+      </section>
+
+      <section class="bloque" aria-labelledby="t-contacto">
+        <h2 id="t-contacto" data-texto="accesibilidad.contacto.titulo">Observaciones y datos de contacto</h2>
+        <p data-contacto-solo="correo" hidden data-texto="accesibilidad.contacto.texto"
+          >Para avisar de una dificultad de accesibilidad, pedir información en un formato accesible o presentar una
+          queja, escribe a <span data-contacto-correo></span>.</p
+        >
+        <p data-contacto-solo="responsable" hidden data-texto="contacto.responsable"
+          >Responsable: <span data-contacto-responsable></span></p
+        >
+        <p data-contacto-solo="correo" hidden data-texto="contacto.correo"
+          >Correo de contacto: <span data-contacto-correo></span></p
+        >
+        <p data-contacto-sin-correo data-texto="contacto.no-disponible">No hay un correo de contacto disponible.</p>
+        <p data-texto="accesibilidad.contacto.seguro"
+          >Indica en qué página encontraste la barrera y qué querías hacer. Evita incluir datos personales, respuestas a
+          encuestas o enlaces de invitación.</p
+        >
+      </section>
+
+      <section class="bloque" aria-labelledby="t-reclamacion">
+        <h2 id="t-reclamacion" data-texto="accesibilidad.reclamacion.titulo">Procedimiento de aplicación</h2>
+        <p data-contacto-solo="correo" hidden data-texto="accesibilidad.reclamacion.texto"
+          >Puedes dirigir una reclamación sobre accesibilidad a <span data-contacto-correo></span>.</p
+        >
+        <p data-contacto-sin-correo data-texto="contacto.no-disponible">No hay un correo de contacto disponible.</p>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="pie-fila"
+        ><nav aria-label="Información y ayuda" data-texto-aria-label="comun.pie.nombre"
+          ><a href="creditos.html" data-texto="comun.pie.creditos">Créditos</a
+          ><a href="informacion-y-creditos.html#t-datos" data-texto="comun.pie.datos">Privacidad</a
+          ><a class="pie-accesibilidad" href="accesibilidad.html" aria-current="page"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+              ><circle cx="12" cy="12" r="10.5" /><circle cx="12" cy="6.5" r="1" />
+              <path d="M6.5 9.5 12 10.5 17.5 9.5M12 10.5v3L9 18.5M12 13.5l3 5" /></svg
+            ><span data-texto="comun.pie.accesibilidad">Accesibilidad</span></a
+          ><a class="pie-instalar" href="instalar.html" data-texto="comun.pie.instalar">Instalar Faro</a></nav
+        ><p class="pie-derechos" data-texto="comun.pie.derechos">© 2026 Faro. Todos los derechos reservados.</p></div
+      >
+    </footer>
+  </body>
+</html>

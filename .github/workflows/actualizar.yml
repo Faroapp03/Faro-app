@@ -1,0 +1,582 @@
+name: Actualizar datos
+run-name: ${{ (inputs.ensayo == 'preparar' || inputs.ensayo == 'simular') && format('Ensayo aislado · {0}', inputs.ensayo) || 'Actualizar datos' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ensayo:
+        description: Producción con reserva o ensayo aislado con lectura de la base vigente
+        type: choice
+        default: ninguno
+        options:
+          - ninguno
+          - preparar
+          - simular
+      solicitud_id:
+        description: Identificador de la reserva administrativa (solo producción)
+        required: false
+        type: string
+      revision_reserva:
+        description: Revisión de la reserva administrativa (solo producción)
+        required: false
+        type: string
+      accion:
+        description: Operación reservada por el servidor o pedida a demanda
+        required: true
+        type: choice
+        options:
+          - actualizar-datos
+          - reintentar-pendientes
+          - comprobar-programada
+          - actualizar-cursos
+          - comprobar-vencidas
+      a_demanda:
+        description: El propio run pide su reserva al servidor (sin solicitud_id ni revision_reserva y sin ensayo)
+        type: boolean
+        default: false
+      reanudar_entradas:
+        description: En «actualizar-datos» a demanda, recuperar entradas del último lote compatible del mismo día UTC
+        type: boolean
+        default: false
+      revisar_paquete_pendiente:
+        description: Revalidar el paquete si quedó un recibo sin intención de publicación
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: ${{ vars.FARO_ALMACEN_ACOTADO == 'si' && 'faro-almacen-acotado' || (inputs.a_demanda || inputs.ensayo == 'preparar' || inputs.ensayo == 'simular') && 'faro-actualizar-manual' || format('faro-actualizar-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+env:
+  FARO_ALMACEN_ACOTADO: ${{ vars.FARO_ALMACEN_ACOTADO }}
+  FARO_TOPE_CANDIDATO_MINUTOS: &tope_candidato 359
+  FARO_MINUTOS_DIAGNOSTICO: &minutos_diagnostico 2
+  FARO_MINUTOS_ARCHIVO_DIAGNOSTICO: &minutos_archivo_diagnostico 2
+  FARO_NAVEGADORES_EN_EL_CICLO: si
+
+jobs:
+  candidato:
+    environment: produccion
+    if: ${{ github.ref == 'refs/heads/main' && (github.run_attempt == '1' || inputs.ensayo == 'preparar' || inputs.ensayo == 'simular') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: *tope_candidato
+    outputs:
+      resultado_ciclo: ${{ steps.ciclo.outputs.resultado_ciclo }}
+      causa_disco: ${{ steps.cierre.outputs.disco }}
+      estado_diagnostico: ${{ steps.ciclo.outputs.diagnostico_local == 'omitido-sin-generacion-verificable' && 'omitido-sin-generacion-verificable' || (steps.ciclo.outputs.diagnostico_local == 'disponible' && (steps.diagnostico.outcome == 'success' && 'terminado' || 'interrumpido') || '') }}
+    permissions: &permisos
+      contents: read
+      id-token: write
+    defaults: &shell_segura
+      run:
+        shell: bash --noprofile --norc -euo pipefail {0}
+    steps:
+      - &inicio
+        name: Anotar el inicio del job
+        timeout-minutes: 1
+        env:
+          ENTRADA_A_DEMANDA: ${{ inputs.a_demanda }}
+          ENTRADA_ACCION: ${{ inputs.accion }}
+          ENTRADA_ENSAYO: ${{ inputs.ensayo }}
+          ENTRADA_REANUDAR: ${{ inputs.reanudar_entradas }}
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: |
+          date +%s > "$RUNNER_TEMP/inicio-del-job"
+          if [[ "${GITHUB_JOB:-}" == candidato && "$ENTRADA_REANUDAR" == true && ( "$ENTRADA_A_DEMANDA" != true || "$ENTRADA_ACCION" != actualizar-datos ) ]]; then
+            echo '::error title=Faro · entradas::Para reanudar las entradas solicita «actualizar-datos» a demanda.'
+            exit 1
+          fi
+          if [[ "$ENTRADA_A_DEMANDA" == true ]]; then
+            if [[ -n "$ENTRADA_ENSAYO" && "$ENTRADA_ENSAYO" != ninguno ]] || ! /usr/bin/python3 -IS - <<'PY_EVENTO'
+          import json
+          import os
+          import sys
+
+          try:
+              with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as archivo:
+                  entradas = json.load(archivo)['inputs']
+              if not isinstance(entradas, dict):
+                  raise ValueError
+              if any(entradas.get(clave) not in ('', None) for clave in ('solicitud_id', 'revision_reserva')):
+                  sys.exit(1)
+          except (OSError, ValueError, TypeError, KeyError):
+              sys.exit(1)
+          PY_EVENTO
+            then
+              echo '::error title=Faro · entradas::Un run a demanda pide él mismo su reserva: lánzalo sin solicitud_id ni revision_reserva y con el ensayo «ninguno».'
+              exit 1
+            fi
+          fi
+
+      - &checkout
+        name: Recuperar el commit del evento
+        timeout-minutes: 2
+        env:
+          TOKEN_LECTURA: ${{ github.token }}
+          ENSAYO_FUERA_DE_RAMA: ${{ (inputs.ensayo == 'preparar' || inputs.ensayo == 'simular') && github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+          GIT_HTTP_USER_AGENT: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36'
+          GIT_CONFIG_NOSYSTEM: '1'
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          umask 077
+          [[ "$ENSAYO_FUERA_DE_RAMA" != true ]]
+          [[ "$GITHUB_SERVER_URL" == https://github.com ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$GITHUB_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          [[ -z "$(find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -print -quit)" ]]
+          git init --template= "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" config core.hooksPath /dev/null
+          git -C "$GITHUB_WORKSPACE" config http.followRedirects false
+          export GIT_CONFIG_COUNT=4
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$TOKEN_LECTURA" | base64 -w 0)"
+          export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_1='sec-ch-ua: "Not:A-Brand";v="8", "Chromium";v="156", "Google Chrome";v="156"'
+          export GIT_CONFIG_KEY_2=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_2='sec-ch-ua-mobile: ?0'
+          export GIT_CONFIG_KEY_3=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_3='sec-ch-ua-platform: "Windows"'
+          git -C "$GITHUB_WORKSPACE" fetch --depth=1 --no-tags --no-recurse-submodules \
+            "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          unset TOKEN_LECTURA GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GIT_CONFIG_KEY_1 GIT_CONFIG_VALUE_1 GIT_CONFIG_KEY_2 GIT_CONFIG_VALUE_2 GIT_CONFIG_KEY_3 GIT_CONFIG_VALUE_3
+          git -C "$GITHUB_WORKSPACE" checkout --detach "$GITHUB_SHA"
+          [[ "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" == "$GITHUB_SHA" ]]
+
+      - name: Pedir la reserva a demanda
+        id: reserva
+        if: ${{ inputs.a_demanda }}
+        timeout-minutes: 1
+        env:
+          FARO_ACCION: ${{ inputs.accion }}
+          FARO_ACTUALIZACION_ORIGEN: ${{ vars.FARO_ACTUALIZACION_ORIGEN }}
+        run: /usr/bin/python3 -I plataforma_datos/orquestacion/reserva_a_demanda.py
+
+      - &herramientas
+        name: Preparar herramientas y dependencias
+        id: herramientas
+        timeout-minutes: 20
+        env:
+          FARO_TIPO_RUNNER: ${{ runner.environment }}
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: |
+          bash herramientas/mantenimiento/preparar-runner.sh
+          if [[ ! "$FARO_NAVEGADORES_EN_EL_CICLO" =~ ^(si|no)$ ]]; then
+            echo 'FARO_NAVEGADORES_EN_EL_CICLO solo admite «si» o «no».' >&2
+            exit 1
+          fi
+          navegadores=0
+          if [[ "$FARO_NAVEGADORES_EN_EL_CICLO" == si ]]; then navegadores=6; fi
+          base=$((FARO_TOPE_CANDIDATO_MINUTOS - 1 - 2 - navegadores - 1 - 2 - FARO_MINUTOS_DIAGNOSTICO - FARO_MINUTOS_ARCHIVO_DIAGNOSTICO))
+          disponibles=$((base - (SECONDS + 59) / 60))
+          printf 'minutos_supervisor=%d\n' "$((disponibles < base - 5 ? disponibles : base - 5))" >> "$GITHUB_OUTPUT"
+
+      - name: Preparar Chromium para el humo de datos
+        id: navegadores
+        if: ${{ env.FARO_NAVEGADORES_EN_EL_CICLO == 'si' }}
+        timeout-minutes: 6
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: bash herramientas/mantenimiento/preparar-navegadores.sh chromium
+
+      - name: Anotar por qué el ciclo no publica
+        if: ${{ failure() && steps.navegadores.outcome == 'failure' }}
+        timeout-minutes: 1
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: |
+          causa='Chromium no ha quedado listo para el humo de datos: su instalación falló o no terminó en su plazo,'
+          causa+=' también tras los reintentos de sus paquetes. Este ciclo no publica; el siguiente intento vuelve a prepararlo.'
+          printf '::error title=Ciclo sin publicar::%s\n' "$causa"
+          printf '%s\n' "$causa" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ensayar con la base de producción en una copia aislada
+        if: ${{ (inputs.ensayo == 'preparar' || inputs.ensayo == 'simular') && github.ref_name == github.event.repository.default_branch }}
+        timeout-minutes: ${{ fromJSON(steps.herramientas.outputs.minutos_supervisor) }}
+        env:
+          MODO_ENSAYO: ${{ inputs.ensayo }}
+          ACCION_ENSAYO: ${{ inputs.accion }}
+          FARO_ACTUALIZACION_ORIGEN: ${{ vars.FARO_ACTUALIZACION_ORIGEN }}
+          FARO_CLOUDFLARE_VARIANTE: ${{ vars.FARO_CLOUDFLARE_VARIANTE }}
+          FARO_ALMACEN_S3: ${{ secrets.FARO_ALMACEN_S3 }}
+          FARO_ALMACEN_ACCESS_KEY_ID: ${{ secrets.FARO_ALMACEN_ACCESS_KEY_ID }}
+          FARO_ALMACEN_SECRET_ACCESS_KEY: ${{ secrets.FARO_ALMACEN_SECRET_ACCESS_KEY }}
+          FARO_FIRMA_DIARIA: ${{ secrets.FARO_FIRMA_DIARIA }}
+          FARO_FIRMA_DIARIA_DIAS: ${{ vars.FARO_FIRMA_DIARIA_DIAS }}
+        run: |
+          /usr/bin/python3 -IS herramientas/mantenimiento/mascaras-del-runner.py
+          umask 077
+          .venv/bin/python -m plataforma_datos.orquestacion.ensayo_en_runner "$MODO_ENSAYO" --accion "$ACCION_ENSAYO" > /dev/null
+
+      - name: Construir y conservar el candidato
+        id: ciclo
+        if: ${{ inputs.ensayo == 'ninguno' || inputs.ensayo == '' }}
+        timeout-minutes: ${{ fromJSON(steps.herramientas.outputs.minutos_supervisor) }}
+        env:
+          FARO_A_DEMANDA: ${{ inputs.a_demanda && 'true' || 'false' }}
+          FARO_ACCION: ${{ inputs.accion }}
+          FARO_REANUDAR_ENTRADAS: ${{ inputs.reanudar_entradas && (inputs.a_demanda && 'si' || 'invalido') || 'no' }}
+          FARO_REVISAR_PAQUETE_PENDIENTE: ${{ inputs.revisar_paquete_pendiente && vars.FARO_ACTIVACION_AUTOMATICA == 'si' && 'si' || 'no' }}
+          FARO_FUENTES_EN_PARALELO: ${{ !inputs.reanudar_entradas && vars.FARO_FUENTES_EN_PARALELO == 'si' && 'si' || 'no' }}
+          FARO_FUENTES_EN_SERIE: ${{ vars.FARO_FUENTES_EN_SERIE }}
+          FARO_ACTUALIZACION_ORIGEN: ${{ vars.FARO_ACTUALIZACION_ORIGEN }}
+          FARO_CLOUDFLARE_VARIANTE: ${{ vars.FARO_CLOUDFLARE_VARIANTE }}
+          FARO_ALMACEN_S3: ${{ secrets.FARO_ALMACEN_S3 }}
+          FARO_ALMACEN_ACCESS_KEY_ID: ${{ secrets.FARO_ALMACEN_ACCESS_KEY_ID }}
+          FARO_ALMACEN_SECRET_ACCESS_KEY: ${{ secrets.FARO_ALMACEN_SECRET_ACCESS_KEY }}
+          FARO_FIRMA_DIARIA: ${{ secrets.FARO_FIRMA_DIARIA }}
+          FARO_FIRMA_DIARIA_DIAS: ${{ vars.FARO_FIRMA_DIARIA_DIAS }}
+        run: |
+          /usr/bin/python3 -IS herramientas/mantenimiento/mascaras-del-runner.py
+          umask 077
+          if [[ "${FARO_FUENTES_EN_PARALELO:-no}" == si ]]; then
+            echo "Fuentes del ciclo: en paralelo, una cola por servidor; en serie: ${FARO_FUENTES_EN_SERIE:-ninguna}." >&2
+          else
+            echo "Fuentes del ciclo: en serie." >&2
+          fi
+          mkdir "$RUNNER_TEMP/trabajos"
+          .venv/bin/python -m plataforma_datos.orquestacion.ejecutar_mantenimiento ejecutar \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/trabajos" --registro "$RUNNER_TEMP/trabajos/candidato.jsonl" |
+            tee "$RUNNER_TEMP/trabajos/resumen.json"
+          resultado=$(jq -r '.resultado | strings' "$RUNNER_TEMP/trabajos/resumen.json") || resultado=''
+          if [[ "$resultado" =~ ^(validado|sin-pendientes|rechazado)$ ]]; then
+            printf 'resultado_ciclo=%s\n' "$resultado" >> "$GITHUB_OUTPUT"
+          fi
+          firma=$(jq -r '.firma | strings' "$RUNNER_TEMP/trabajos/resumen.json") || firma=''
+          case "$firma" in
+            aviso)
+              echo "::warning title=Firma de la web::Al certificado de la clave diaria le quedan 30 días o menos: hay que renovarlo (docs/firmas.md)." >&2
+              ;;
+            alarma | caducada | ilegible)
+              echo "::error title=Firma de la web::El certificado de la clave diaria está en estado «$firma»: hay que renovarlo ya (docs/firmas.md)." >&2
+              ;;
+          esac
+          inicio=$(cat "$RUNNER_TEMP/inicio-del-job" 2>/dev/null || true)
+          env -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u FARO_ALMACEN_S3 \
+            -u FARO_ALMACEN_ACCESS_KEY_ID -u FARO_ALMACEN_SECRET_ACCESS_KEY -u FARO_FIRMA_DIARIA \
+            .venv/bin/python -m plataforma_datos.orquestacion.resumen_del_ritmo "$RUNNER_TEMP/trabajos" "$inicio" \
+            >> "${GITHUB_STEP_SUMMARY:-/dev/null}" || true
+
+      - name: Diagnosticar el rechazo con las entradas locales
+        id: diagnostico
+        if: ${{ steps.ciclo.outcome == 'success' && steps.ciclo.outputs.resultado_ciclo == 'rechazado' }}
+        timeout-minutes: *minutos_diagnostico
+        continue-on-error: true
+        env:
+          DIAGNOSTICO_LOCAL: ${{ steps.ciclo.outputs.diagnostico_local }}
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        run: |
+          umask 077
+          entorno=$(mktemp -d "$RUNNER_TEMP/diagnostico-entorno.XXXXXX")
+          mkdir "$entorno/home" "$entorno/temporales"
+          sin_generacion=0
+          if [[ "$DIAGNOSTICO_LOCAL" != disponible ]]; then
+            if [[ "$DIAGNOSTICO_LOCAL" == omitido-sin-generacion-verificable ]]; then
+              sin_generacion=1
+              echo '::notice title=Diagnóstico omitido::El rechazo está confirmado y no se conservó una generación verificable. Consulta el diario privado del intento.'
+            fi
+            jq -cn '{bloqueadas:0,correctas:0,detenidas:0,diagnosticos:0,fallidas:0,
+              integridad:0,omitidos:1,reutilizadas:0,terminados:0}' > "$entorno/totales"
+          else
+            env -i PATH="$PATH" HOME="$entorno/home" TMPDIR="$entorno/temporales" LANG=C.UTF-8 TZ=Europe/Madrid \
+              LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-}" \
+              npm_config_offline=true \
+              .venv/bin/python -B -m plataforma_datos.orquestacion.ejecutar_mantenimiento diagnosticar-rechazo \
+              "$RUNNER_TEMP/trabajos" "$GITHUB_SHA" "$GITHUB_RUN_ID" > "$entorno/totales" 2> "$entorno/error"
+          fi
+          jq -esc --argjson sin_generacion "$sin_generacion" 'select(length == 1) | .[0] |
+            select(keys == ["bloqueadas", "correctas", "detenidas", "diagnosticos", "fallidas", "integridad",
+                            "omitidos", "reutilizadas", "terminados"]) |
+            select(all(.[]; type == "number" and . == floor and . >= 0 and . <= 999)) |
+            . + {sinGeneracionVerificable:$sin_generacion}' \
+            "$entorno/totales" 2>/dev/null | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          if [[ "$DIAGNOSTICO_LOCAL" == disponible ]]; then
+            jq -e '.diagnosticos == 1 and .terminados == 1' "$entorno/totales" >/dev/null
+          fi
+
+      - name: Archivar el diagnóstico privado
+        id: archivo_diagnostico
+        if: ${{ !cancelled() && steps.ciclo.outcome == 'success' && steps.ciclo.outputs.resultado_ciclo == 'rechazado' && steps.ciclo.outputs.diagnostico_local == 'disponible' }}
+        timeout-minutes: *minutos_archivo_diagnostico
+        continue-on-error: true
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+          FARO_ALMACEN_S3: ${{ secrets.FARO_ALMACEN_S3 }}
+          FARO_ALMACEN_ACCESS_KEY_ID: ${{ secrets.FARO_ALMACEN_ACCESS_KEY_ID }}
+          FARO_ALMACEN_SECRET_ACCESS_KEY: ${{ secrets.FARO_ALMACEN_SECRET_ACCESS_KEY }}
+        run: |
+          /usr/bin/python3 -IS herramientas/mantenimiento/mascaras-del-runner.py
+          umask 077
+          env -i PATH="$PATH" LANG=C.UTF-8 TMPDIR="$RUNNER_TEMP" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            FARO_ALMACEN_S3="$FARO_ALMACEN_S3" FARO_ALMACEN_ACCESS_KEY_ID="$FARO_ALMACEN_ACCESS_KEY_ID" \
+            FARO_ALMACEN_SECRET_ACCESS_KEY="$FARO_ALMACEN_SECRET_ACCESS_KEY" \
+            .venv/bin/python -B -m plataforma_datos.orquestacion.archivo_diagnostico guardar \
+            "$RUNNER_TEMP/trabajos" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+            > "$RUNNER_TEMP/resultado-archivo-diagnostico" 2> "$RUNNER_TEMP/error-archivo-diagnostico"
+
+      - &minutos
+        name: Anunciar los minutos del job
+        id: cierre
+        if: ${{ always() }}
+        timeout-minutes: 1
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+          DIAGNOSTICO_ESPERADO: ${{ steps.ciclo.outputs.diagnostico_local }}
+          RESULTADO_DIAGNOSTICO: ${{ steps.diagnostico.outcome }}
+          RESULTADO_ARCHIVO: ${{ steps.archivo_diagnostico.outcome }}
+        run: |
+          if [[ "${DIAGNOSTICO_ESPERADO:-}" == disponible ]]; then
+            interrumpidos=0
+            sin_archivar=0
+            if [[ "${RESULTADO_DIAGNOSTICO:-}" != success ]]; then
+              interrumpidos=1
+              echo '::warning title=Diagnóstico interrumpido::El diagnóstico del rechazo no llegó a completarse.'
+            fi
+            if [[ "${RESULTADO_ARCHIVO:-}" != success ]]; then
+              sin_archivar=1
+              echo '::warning title=Archivo del diagnóstico::No se ha confirmado el informe en el almacén privado.'
+            fi
+            printf '{"diagnosticosInterrumpidos":%d,"diagnosticosSinArchivar":%d}\n' "$interrumpidos" "$sin_archivar" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          fi
+          diario="$RUNNER_TEMP/trabajos/candidato.jsonl"
+          if [[ "${GITHUB_JOB:-}" == candidato && -f "$diario" ]]; then
+            disco=$(jq -Rnr 'first(inputs | fromjson? | objects |
+              if .fase == "paquete" and .estado == "retenido" and .paso == "componer-catalogo" and .errno == "ENOSPC" then "catalogo"
+              elif .fase == "espacio-trabajo" and .estado == "insuficiente" then "presupuesto"
+              elif .fase == "generacion" and .estado == "no-conservada" and .causa == "espacio-insuficiente" then "generacion"
+              elif .estado == "error" and .causa == "disco-lleno" then "trabajo" else empty end) // empty' "$diario")
+            [[ -z "$disco" ]] || printf 'disco=%s\n' "$disco" >> "$GITHUB_OUTPUT"
+          fi
+          segundos=$(($(date +%s) - $(cat "$RUNNER_TEMP/inicio-del-job")))
+          printf '::notice title=Minutos del job::El job %s ha durado %d minutos.\n' "$GITHUB_JOB" "$(((segundos + 59) / 60))"
+
+  activacion:
+    environment: produccion
+    outputs:
+      recibo_confirmado: ${{ steps.publicar.outputs.recibo_confirmado }}
+    needs: candidato
+    if: >-
+      ${{ github.ref == 'refs/heads/main' && !cancelled() && (inputs.ensayo == 'ninguno' || inputs.ensayo == '') && vars.FARO_ACTIVACION_AUTOMATICA == 'si' &&
+      needs.candidato.outputs.resultado_ciclo != 'rechazado' &&
+      (needs.candidato.result == 'success' || (github.run_attempt != '1' && needs.candidato.result == 'skipped')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: *permisos
+    defaults: *shell_segura
+    steps:
+      - *inicio
+      - *checkout
+      - *herramientas
+      - name: Activar o recuperar el candidato conservado
+        id: publicar
+        timeout-minutes: 35
+        env:
+          FARO_A_DEMANDA: ${{ inputs.a_demanda && 'true' || 'false' }}
+          FARO_RESULTADO_DEL_CANDIDATO: ${{ needs.candidato.outputs.resultado_ciclo }}
+          FARO_ACCION: ${{ inputs.accion }}
+          FARO_ACTUALIZACION_ORIGEN: ${{ vars.FARO_ACTUALIZACION_ORIGEN }}
+          FARO_ORIGEN_PUBLICO: ${{ vars.FARO_ORIGEN_PUBLICO }}
+          FARO_CLOUDFLARE_VARIANTE: ${{ vars.FARO_CLOUDFLARE_VARIANTE }}
+          FARO_ACTIVACION_DOS_RANURAS: ${{ vars.FARO_ACTIVACION_DOS_RANURAS }}
+          FARO_ALMACEN_S3: ${{ secrets.FARO_ALMACEN_S3 }}
+          FARO_ALMACEN_ACCESS_KEY_ID: ${{ secrets.FARO_ALMACEN_ACCESS_KEY_ID }}
+          FARO_ALMACEN_SECRET_ACCESS_KEY: ${{ secrets.FARO_ALMACEN_SECRET_ACCESS_KEY }}
+          FARO_CLOUDFLARE_CONFIGURACION_JSON: ${{ secrets.FARO_CLOUDFLARE_CONFIGURACION_JSON }}
+          FARO_CLOUDFLARE_CURSOS_CONFIGURACION_JSON: ${{ secrets.FARO_CLOUDFLARE_CURSOS_CONFIGURACION_JSON }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          /usr/bin/python3 -IS herramientas/mantenimiento/mascaras-del-runner.py
+          umask 077
+          .venv/bin/python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+
+          from plataforma_datos.orquestacion.reserva_a_demanda import ReservaNoConcedida, reserva_privada_del_run
+
+          try:
+              reserva = reserva_privada_del_run(os.environ)
+          except ReservaNoConcedida:
+              sys.exit("No se pudo acreditar la reserva de esta ejecución.")
+          os.environ["FARO_SOLICITUD_ID"], os.environ["FARO_REVISION_RESERVA"] = reserva
+          if not os.environ["FARO_RESULTADO_DEL_CANDIDATO"]:
+              from plataforma_datos.orquestacion.resultado_del_candidato import resultado_del_run
+
+              try:
+                  comprobado = resultado_del_run(os.environ)
+              except Exception:
+                  sys.exit("No se pudo acreditar el resultado del candidato de esta ejecución.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as salida:
+                  salida.write("recibo_confirmado=" + ("✗" if comprobado == "rechazado" else "✓") + "\n")
+              if comprobado == "rechazado":
+                  print("El recibo confirmado permite omitir la activación.")
+                  sys.exit(0)
+          trabajos = Path(os.environ["RUNNER_TEMP"]) / "trabajos"
+          trabajos.mkdir(exist_ok=True)
+          comando = "activar" if os.environ["GITHUB_RUN_ATTEMPT"] == "1" else "recuperar"
+          with tempfile.TemporaryDirectory(prefix="activacion-", dir=os.environ["RUNNER_TEMP"]) as temporal:
+              configuracion = Path(temporal) / "cloudflare.json"
+              with configuracion.open("x", encoding="utf-8") as archivo:
+                  archivo.write(os.environ.pop("FARO_CLOUDFLARE_CONFIGURACION_JSON"))
+              cursos = Path(temporal) / "cloudflare-cursos.json"
+              with cursos.open("x", encoding="utf-8") as archivo:
+                  archivo.write(os.environ.pop("FARO_CLOUDFLARE_CURSOS_CONFIGURACION_JSON"))
+              modo_doble = os.environ.get("FARO_ACTIVACION_DOS_RANURAS", "")
+              if modo_doble not in ("", "si"):
+                  raise ValueError("FARO_ACTIVACION_DOS_RANURAS debe estar vacía o ser si")
+              resultado = subprocess.run([
+                  sys.executable, "-m", "plataforma_datos.orquestacion.ejecutar_mantenimiento", comando,
+                  os.environ["GITHUB_WORKSPACE"], str(trabajos),
+                  "--configuracion-cloudflare", str(configuracion),
+                  "--configuracion-cloudflare-cursos", str(cursos),
+                  "--origen-publico", os.environ["FARO_ORIGEN_PUBLICO"],
+                  "--registro", str(trabajos / "activacion.jsonl"),
+                  *(["--dos-ranuras"] if modo_doble == "si" else []),
+              ], check=False)
+          sys.exit(resultado.returncode)
+          PY
+
+      - *minutos
+
+  aviso:
+    needs: [candidato, activacion]
+    if: ${{ github.ref == 'refs/heads/main' && always() && (inputs.ensayo == 'ninguno' || inputs.ensayo == '') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    continue-on-error: true
+    permissions:
+      issues: write
+    defaults: *shell_segura
+    steps:
+      - name: Abrir, comentar o cerrar la incidencia del ciclo
+        id: incidencia
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULTADO_CANDIDATO: ${{ needs.candidato.result }}
+          RESULTADO_ACTIVACION: ${{ needs.activacion.result }}
+          RESULTADO_CICLO: ${{ needs.candidato.outputs.resultado_ciclo }}
+          CAUSA_DISCO: ${{ needs.candidato.outputs.causa_disco }}
+          RECIBO_CONFIRMADO: ${{ needs.activacion.outputs.recibo_confirmado }}
+          ESTADO_DIAGNOSTICO: ${{ needs.candidato.outputs.estado_diagnostico }}
+          INCIDENCIAS_HABILITADAS: ${{ github.event.repository.has_issues }}
+          ENTRADA_A_DEMANDA: ${{ inputs.a_demanda }}
+        run: |
+          if [[ "$RESULTADO_CANDIDATO" == cancelled || "$RESULTADO_CANDIDATO" == failure ]]; then
+            if [[ "${ESTADO_DIAGNOSTICO:-}" == interrumpido ]]; then
+              echo '::warning title=Diagnóstico interrumpido::El candidato terminó antes de confirmar el diagnóstico.'
+              printf '{"diagnosticosInterrumpidos":1}\n' >> "$GITHUB_STEP_SUMMARY"
+            elif [[ "$RESULTADO_CANDIDATO" == cancelled && -z "${ESTADO_DIAGNOSTICO:-}${RESULTADO_CICLO:-}" ]]; then
+              echo '::warning title=Estado del diagnóstico desconocido::El ejecutor terminó sin comunicar un resultado.'
+              printf '{"diagnosticosEstadoDesconocido":1}\n' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          if [[ "$INCIDENCIAS_HABILITADAS" == false ]]; then
+            echo 'Incidencias deshabilitadas en este repositorio. La entrega de avisos privados se consulta en el panel de Faro.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ -z "$RESULTADO_CICLO" && "$RESULTADO_ACTIVACION" == success ]]; then
+            case "${RECIBO_CONFIRMADO:-}" in
+              '✓') RESULTADO_CICLO=positivo-confirmado ;;
+              '✗') RESULTADO_CICLO=rechazado ;;
+            esac
+          fi
+          etiqueta=actualizacion-fallida
+          fecha=$(date -u +%F)
+          momento=$(date -u '+%F a las %H:%M UTC')
+          [[ "$GITHUB_SERVER_URL" == https://github.com ]]
+          [[ "$GITHUB_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$GITHUB_RUN_ATTEMPT" =~ ^[0-9]+$ ]]
+          enlace="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          fallado() { [[ "$1" == failure || "$1" == cancelled ]]; }
+
+          reserva_negada_con_motivo() {
+            [[ "$ENTRADA_A_DEMANDA" == true ]] || return 1
+            local trabajo avisos
+            trabajo=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+              --jq '.jobs[] | select(.name == "candidato") | .id') || return 1
+            [[ "$trabajo" =~ ^[0-9]+$ ]] || return 1
+            avisos=$(gh api "repos/$GITHUB_REPOSITORY/check-runs/$trabajo/annotations" \
+              --jq '.[] | select(.title == "Faro · reserva") | .message') || return 1
+          local patron='^rechazada motivo=[a-z_]+$'
+          [[ "$avisos" =~ $patron ]]
+          }
+
+          trabajos=()
+          if fallado "$RESULTADO_CANDIDATO"; then trabajos+=('«candidato»'); fi
+          if fallado "$RESULTADO_ACTIVACION"; then trabajos+=('«activación»'); fi
+
+          abierta=$(gh issue list --label "$etiqueta" --state open --limit 1 --json number --jq '.[0].number // empty')
+          [[ "$abierta" =~ ^[0-9]*$ ]]
+
+          titulo=''
+          case "${CAUSA_DISCO:-}" in
+            catalogo) disco='Se agotó el disco del ejecutor al componer el catálogo (ENOSPC).' ;;
+            presupuesto) disco='El disco del ejecutor carece de espacio o de inodos suficientes para la siguiente copia de datos.' ;;
+            generacion) disco='El ejecutor registró espacio insuficiente al conservar la generación.' ;;
+            trabajo) disco='Se agotó el disco del ejecutor (ENOSPC).' ;;
+            *) disco='' ;;
+          esac
+          if ((${#trabajos[@]} > 0)); then
+            if fallado "$RESULTADO_CANDIDATO" && ! fallado "$RESULTADO_ACTIVACION" && reserva_negada_con_motivo; then
+              echo 'El servidor no concedió la reserva de este run: no es un fallo y no se avisa.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if ((${#trabajos[@]} == 1)); then
+              quien="Ha fallado el trabajo ${trabajos[0]}."
+            else
+              quien="Han fallado los trabajos ${trabajos[0]} y ${trabajos[1]}."
+            fi
+            titulo="La actualización de datos ha fallado ($fecha)"
+            if [[ -n "$disco" ]]; then quien+=" $disco"; fi
+            nuevo=$(printf 'El ciclo de actualización del %s no ha terminado bien.\n\n%s\n\nEjecución: %s\n\nEsta incidencia se cierra sola cuando un ciclo posterior termina bien.' "$momento" "$quien" "$enlace")
+            repetido=$(printf 'El ciclo del %s ha vuelto a fallar.\n\n%s\n\nEjecución: %s' "$momento" "$quien" "$enlace")
+          elif [[ "$RESULTADO_CICLO" == rechazado ]]; then
+            titulo="La actualización de datos terminó sin publicar datos nuevos ($fecha)"
+            motivo='El diario de la ejecución y su resumen dicen por qué se rechazó el ciclo cuando lo dejó registrado: en «retenciones», el paso del paquete en rojo o sus alarmas (paquete), la generación que no se conservó (generacion) o el error del candidato (candidato) y, en «fuentes», las fuentes en ámbar. La consola del job nombra solo una parte, y no siempre. Si ninguno de esos apartados trae nada, el motivo no quedó registrado.'
+            if [[ -n "$disco" ]]; then motivo="$disco"; fi
+            nuevo=$(printf 'La actualización del %s terminó sin publicar datos nuevos.\n\n%s\n\nEjecución: %s\n\nEsta incidencia se cierra sola cuando un ciclo posterior termina bien.' "$momento" "$motivo" "$enlace")
+            repetido=$(printf 'La actualización del %s ha vuelto a terminar sin publicar datos nuevos.\n\n%s\n\nEjecución: %s' "$momento" "$motivo" "$enlace")
+          elif [[ "$RESULTADO_CICLO" == validado || "$RESULTADO_CICLO" == sin-pendientes || "$RESULTADO_CICLO" == positivo-confirmado ]]; then
+            if [[ -n "$abierta" ]]; then
+              gh issue close "$abierta" --comment "El ciclo del $fecha terminó bien."
+              echo "Se ha cerrado la incidencia #$abierta porque el ciclo terminó bien." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            echo 'No consta cómo terminó el ciclo: no se abre ni se cierra ninguna incidencia.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [[ -n "$titulo" && -n "$disco" ]]; then printf '%s\n' "$disco" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [[ -n "$titulo" && -z "$abierta" ]]; then
+            gh label create "$etiqueta" --force --color B60205 --description 'La actualización de datos necesita atención'
+            gh issue create --label "$etiqueta" --title "$titulo" --body "$nuevo"
+            echo 'Se ha abierto una incidencia por el ciclo.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ -n "$titulo" ]]; then
+            gh issue comment "$abierta" --body "$repetido"
+            echo "Se ha añadido un comentario a la incidencia #$abierta." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Anotar en el resumen que el aviso ha fallado
+        if: ${{ steps.incidencia.outcome == 'failure' }}
+        timeout-minutes: 1
+        run: |
+          echo '::warning title=Aviso por incidencias fallido::GitHub no confirmó la operación de aviso.'
+          echo 'No se ha podido abrir, actualizar ni cerrar la incidencia del ciclo. El resultado de la actualización no cambia.' >> "$GITHUB_STEP_SUMMARY"

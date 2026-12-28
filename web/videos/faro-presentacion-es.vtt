@@ -1,0 +1,265 @@
+WEBVTT
+
+1
+00:00:09.000 --> 00:00:12.557
+La inteligencia artificial ya está cambiando el trabajo.
+
+2
+00:00:12.557 --> 00:00:15.587
+No de golpe, ni igual para todo el mundo:
+
+3
+00:00:15.587 --> 00:00:16.840
+tarea a tarea.
+
+4
+00:00:20.840 --> 00:00:25.332
+Entender cómo te afecta es el primer paso para decidir qué hacer.
+
+5
+00:00:25.332 --> 00:00:27.080
+Por eso construimos Faro.
+
+6
+00:00:29.980 --> 00:00:35.260
+Faro es una herramienta web gratuita, sin registro, en castellano y en catalán.
+
+7
+00:00:36.760 --> 00:00:39.662
+Pensada para cualquier persona trabajadora.
+
+8
+00:00:39.662 --> 00:00:43.640
+Y diseñada para acompañarla también desde las instituciones públicas.
+
+9
+00:00:44.640 --> 00:00:47.551
+Le cuentas con tus palabras a qué te dedicas.
+
+10
+00:00:47.551 --> 00:00:51.909
+Faro reconoce tu ocupación entre más de tres mil del catálogo europeo,
+
+11
+00:00:51.909 --> 00:00:54.240
+y tú la confirmas o la corriges.
+
+12
+00:00:54.840 --> 00:00:58.280
+Marcas las tareas que haces y el tiempo que les dedicas.
+
+13
+00:00:58.880 --> 00:01:00.709
+Y recibes tu informe:
+
+14
+00:01:00.709 --> 00:01:04.312
+cuánto puede intervenir la IA generativa en cada tarea,
+
+15
+00:01:04.312 --> 00:01:09.440
+qué dicen los datos oficiales sobre tu ocupación en Cataluña y de dónde sale cada dato.
+
+16
+00:01:10.140 --> 00:01:12.555
+Después llega tu hoja de ruta:
+
+17
+00:01:12.555 --> 00:01:15.904
+cursos gratuitos que encajan con tus días, tu tiempo, la modalidad y el idioma.
+
+18
+00:01:15.904 --> 00:01:22.023
+Faro busca la mayor oferta gratuita en catálogos públicos y privados,
+
+19
+00:01:22.023 --> 00:01:24.860
+y te muestra la fecha en que se comprobó cada curso.
+
+20
+00:01:25.660 --> 00:01:30.439
+Y aunque empieces desde cero, Faro pone a tu alcance guías para principiantes,
+
+21
+00:01:30.439 --> 00:01:35.925
+una biblioteca abierta y cientos de cursos gratuitos de IA y competencias digitales,
+
+22
+00:01:35.925 --> 00:01:40.300
+para que aprendas y perfecciones tus habilidades a lo largo de toda tu vida laboral.
+
+23
+00:01:41.600 --> 00:01:45.442
+Por dentro, Faro lleva tecnología de última generación,
+
+24
+00:01:45.442 --> 00:01:48.480
+pensada desde el primer día para proteger tu privacidad.
+
+25
+00:01:49.280 --> 00:01:52.011
+Tiene su propia inteligencia artificial:
+
+26
+00:01:52.011 --> 00:01:56.800
+cuatro piezas pequeñas y especializadas que trabajan juntas dentro de tu navegador.
+
+27
+00:01:57.500 --> 00:02:00.700
+La primera entiende el significado de lo que escribes.
+
+28
+00:02:01.050 --> 00:02:03.746
+Parte de un modelo abierto de Google DeepMind,
+
+29
+00:02:03.746 --> 00:02:08.558
+lo especializa en el lenguaje del trabajo y lo condensa casi doscientas veces,
+
+30
+00:02:08.558 --> 00:02:10.170
+hasta que cabe en un teléfono.
+
+31
+00:02:11.070 --> 00:02:15.075
+Al mismo tiempo, la segunda, creada por Faro desde cero,
+
+32
+00:02:15.075 --> 00:02:17.736
+reconoce cómo habla cada profesión:
+
+33
+00:02:17.736 --> 00:02:24.750
+un clasificador entrenado con más de veintisiete mil ejemplos que distingue entre cuatrocientos veintiséis grupos de ocupación.
+
+34
+00:02:25.650 --> 00:02:29.630
+La tercera, también creada por Faro, une las señales:
+
+35
+00:02:29.630 --> 00:02:33.147
+una fusión calibrada con regresión logística condicional,
+
+36
+00:02:33.147 --> 00:02:37.810
+que da a cada una su peso justo y calcula la probabilidad de cada ocupación.
+
+37
+00:02:38.710 --> 00:02:44.252
+Y la cuarta, la IA de decisión de Faro, usa razonamiento bayesiano:
+
+38
+00:02:44.252 --> 00:02:47.565
+si dos ocupaciones quedan igualadas, no adivina;
+
+39
+00:02:47.565 --> 00:02:51.486
+te hace la pregunta que mejor resuelve la duda y vuelve a calcular.
+
+40
+00:02:51.486 --> 00:02:53.830
+La última palabra siempre es tuya.
+
+41
+00:02:54.830 --> 00:02:56.994
+Dos motores independientes:
+
+42
+00:02:56.994 --> 00:03:00.110
+uno para las ocupaciones y otro para la formación.
+
+43
+00:03:01.110 --> 00:03:07.070
+Antes de analizar tu texto, un filtro detecta y retira correos, teléfonos y nombres.
+
+44
+00:03:07.070 --> 00:03:11.268
+Y toda la inteligencia artificial funciona dentro de tu dispositivo:
+
+45
+00:03:11.268 --> 00:03:13.972
+lo que escribes no viaja a ningún servidor,
+
+46
+00:03:13.972 --> 00:03:17.054
+ni al de Faro ni al de ningún proveedor de IA.
+
+47
+00:03:17.054 --> 00:03:18.156
+Sin cuentas.
+
+48
+00:03:18.156 --> 00:03:19.423
+Sin perfiles.
+
+49
+00:03:19.423 --> 00:03:22.950
+Y, una vez abierto, funciona incluso sin conexión.
+
+50
+00:03:23.950 --> 00:03:29.030
+Cada versión de Faro llega sellada con una firma doble, clásica y poscuántica,
+
+51
+00:03:29.030 --> 00:03:33.841
+según los nuevos estándares diseñados para resistir a los ordenadores cuánticos.
+
+52
+00:03:33.841 --> 00:03:35.061
+Antes de arrancar,
+
+53
+00:03:35.061 --> 00:03:38.550
+tu dispositivo comprueba que la inteligencia artificial y los datos son exactamente los que ha publicado Faro.
+
+54
+00:03:38.550 --> 00:03:44.510
+Si alguien los altera o los suplanta, no se usan.
+
+55
+00:03:45.410 --> 00:03:47.800
+Sus datos vienen de fuentes oficiales,
+
+56
+00:03:47.800 --> 00:03:52.530
+se revisan cada día y solo se publican si superan todas las comprobaciones.
+
+57
+00:03:53.430 --> 00:03:56.203
+Y Faro avanza al ritmo de la tecnología:
+
+58
+00:03:56.203 --> 00:04:00.943
+integra MCP, el Model Context Protocol, y A2A, el protocolo Agent2Agent,
+
+59
+00:04:00.943 --> 00:04:03.149
+los estándares con los que se comunican los agentes de inteligencia artificial.
+
+60
+00:04:03.149 --> 00:04:11.197
+Y para trabajar junto a los servicios públicos de orientación laboral,
+
+61
+00:04:11.197 --> 00:04:14.084
+ofrece además una API institucional,
+
+62
+00:04:14.084 --> 00:04:18.950
+con acceso autorizado, para que integren sus datos públicos en sus propios sistemas.
+
+63
+00:04:24.950 --> 00:04:27.772
+Tecnología de vanguardia, ya en marcha,
+
+64
+00:04:27.772 --> 00:04:33.750
+para que cualquier persona pueda entender cómo la IA puede afectar al trabajo y decidir en qué formarse.
+
+65
+00:04:39.918 --> 00:04:41.380
+Faro orienta.
+
+66
+00:04:41.380 --> 00:04:42.398
+Tú decides.

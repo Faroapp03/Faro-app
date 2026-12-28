@@ -1,0 +1,431 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mock, test } from 'node:test';
+import { politicaSeccionesInicial, VERSION_SECCIONES_PUBLICAS } from '../../src/administracion/secciones-web.js';
+import { esCanalDeMaquina } from '../../src/plataforma/cloudflare/canales-portal.ts';
+import { PORTADA_PUBLICA, PORTADA_VISITANTES } from '../../src/plataforma/cloudflare/portada-publica.ts';
+import { TEXTOS_ACCESO } from '../../src/plataforma/cloudflare/textos-acceso.ts';
+import motor from '../../src/plataforma/cloudflare/worker.ts';
+import worker from '../../src/plataforma/cloudflare/worker-oficial.ts';
+import { EXTENSIONES } from '../../src/plataforma/extensiones.ts';
+import { variablesDelServicio } from '../../src/plataforma/variables-del-servicio.ts';
+
+const OK = 200;
+const VER_OTRA = 303;
+const PROHIBIDO = 403;
+const NO_DISPONIBLE = 503;
+const NO_ENCONTRADO = 404;
+const ORIGEN = 'https://ejemplo.invalid';
+const CLAVE = 'clave-general-sintetica';
+
+test('el piloto abierto conserva la portada, abre el interior y protege las otras puertas', async () => {
+  const env = { ...entorno(), FARO_PORTAL_PUBLICO: 'si' };
+  const visitar = (ruta: string) => worker.fetch(new Request(ORIGEN + ruta, { headers: { accept: 'text/html' } }), env);
+  const entrada = await visitar('/');
+  assert.equal(entrada.status, OK);
+  assert.equal(entrada.headers.get('location'), null);
+  assert.equal(entrada.headers.get('set-cookie'), null);
+  assert.equal(entrada.headers.get('cache-control'), 'no-store');
+  assert.equal(await entrada.text(), PORTADA_VISITANTES);
+  assert.match(PORTADA_VISITANTES, /href="\/inicio\.html\?idioma=ca"/);
+  assert.doesNotMatch(PORTADA_VISITANTES, /id="(?:cuenta|acceso-privado)"/);
+  const cabeceras = await worker.fetch(new Request(`${ORIGEN}/`, { method: 'HEAD' }), env);
+  assert.equal(cabeceras.status, OK);
+  assert.equal(cabeceras.headers.get('content-security-policy'), entrada.headers.get('content-security-policy'));
+  assert.equal(await cabeceras.text(), '');
+  const inicio = await visitar('/inicio.html');
+  assert.equal(inicio.status, OK);
+  assert.equal(inicio.headers.get('x-faro-portal'), 'publico');
+  assert.equal(await inicio.text(), 'aplicación real');
+  assert.deepEqual(await (await visitar('/modo-recorrido.json')).json(), { version: 1, revision: 1, modo: 'real' });
+  assert.equal(await (await visitar('/recorrido.html')).text(), 'aplicación real');
+  assert.deepEqual(await (await visitar('/acceso-web/estado')).json(), { portal: false });
+  assert.equal((await visitar('/administracion/')).status, NO_ENCONTRADO);
+  assert.equal((await visitar('/acceso-web?volver=%2Fadministracion%2F')).headers.get('location'), '/administracion/');
+  assert.equal((await visitar('/acceso-web?volver=%2Finicio.html')).headers.get('location'), '/inicio.html');
+  assert.equal((await visitar('/_faro-paquete-interno/principal.json')).status, NO_ENCONTRADO);
+});
+
+test('el portal abierto permite indexar el contenido público y mantiene fuera el panel y los servicios', async () => {
+  const env = {
+    ...entorno(),
+    FARO_PORTAL_PUBLICO: 'si',
+    ASSETS: { fetch: async () => new Response('página', { headers: { 'content-type': 'text/html; charset=utf-8' } }) },
+  };
+  const pedir = (ruta: string, method = 'GET') => worker.fetch(new Request(ORIGEN + ruta, { method }), env);
+  const reglas = await (await pedir('/robots.txt')).text();
+  assert.match(reglas, /^Disallow: \/administracion$/m);
+  assert.match(reglas, /^Disallow: \/api\/$/m);
+  assert.doesNotMatch(reglas, /^Allow: \/(?:administracion|api|mantenimiento|recorrido|acceso-web)/m);
+  assert.equal(await (await pedir('/robots.txt', 'HEAD')).text(), '');
+  const comprobar = async (ruta: string, robots: string | null) => {
+    assert.ok(reglas.split('\n').includes(`Allow: ${ruta}$`), ruta);
+    for (const metodo of ['GET', 'HEAD']) {
+      const pagina = await pedir(ruta, metodo);
+      assert.equal(pagina.status, OK, ruta);
+      assert.equal(pagina.headers.get('x-robots-tag'), robots, ruta);
+      assert.ok(pagina.headers.has('strict-transport-security'));
+    }
+  };
+  for (const ruta of [
+    '/',
+    '/inicio.html',
+    '/inicio.html?idioma=ca',
+    '/cursos.html',
+    '/biblioteca.html',
+    '/entender-ia.html',
+  ]) {
+    await comprobar(ruta, null);
+  }
+  for (const pagina of ['/doctor.html', '/faro-por-dentro.html']) {
+    for (const variante of ['', '?idioma=es', '?idioma=ca']) {
+      await comprobar(pagina + variante, 'noindex, nofollow, noarchive');
+    }
+  }
+  for (const ruta of [
+    '/administracion/',
+    '/acceso-web',
+    '/recorrido.html',
+    '/inicio.html?volver=privado',
+    '/modo-recorrido.json',
+    '/_faro-paquete-interno/principal.json',
+  ]) {
+    assert.equal((await pedir(ruta)).headers.get('x-robots-tag'), 'noindex, nofollow, noarchive', ruta);
+  }
+});
+
+function entorno(rutas: string[] = []) {
+  const sesiones = new Set<string>();
+  const lecturas: Record<string, unknown> = {
+    '/recorrido/leer': { recorrido: { version: 1, revision: 1, modo: 'real' } },
+    '/secciones/autoridad': {
+      secciones: {
+        version: VERSION_SECCIONES_PUBLICAS,
+        revision: 0,
+        autoridad: '11111111-1111-4111-8111-111111111111',
+        secciones: politicaSeccionesInicial(),
+      },
+    },
+  };
+  async function peticionDurable(peticion: Request) {
+    const ruta = new URL(peticion.url).pathname;
+    rutas.push(ruta);
+    if (!ruta.startsWith('/portal/')) {
+      return Response.json(lecturas[ruta] ?? { permitido: true });
+    }
+    if (ruta === '/portal/disponible') {
+      return Response.json({ disponible: true });
+    }
+    const { huella } = (await peticion.json()) as { huella: string };
+    if (ruta === '/portal/registrar') {
+      sesiones.add(huella);
+    }
+    if (ruta === '/portal/revocar') {
+      sesiones.delete(huella);
+    }
+    return Response.json(ruta === '/portal/activa' ? { activa: sesiones.has(huella) } : { correcto: true });
+  }
+  return {
+    FARO_CLAVE_GENERAL: CLAVE,
+    FARO_SESION_PORTAL: 'firma-sintetica-independiente-de-mas-de-32-bytes',
+    FARO_LIMITE_PORTAL: 'limite-sintetico-independiente-de-mas-de-32-bytes',
+    REGISTRO_SOCIOS: { idFromName: () => 'id', get: () => ({ fetch: peticionDurable }) },
+    ASSETS: {
+      fetch: async () =>
+        new Response('aplicación real', {
+          headers: { 'cache-control': 'public, max-age=3600', 'x-faro-portal': 'publico' },
+        }),
+    },
+  };
+}
+test('el modo público desactiva el formulario y descarta la cookie antigua sin consultar el portal', async () => {
+  const rutas: string[] = [];
+  const base = entorno(rutas);
+  const original = base.ASSETS.fetch;
+  const env = {
+    ...base,
+    FARO_PORTAL_PUBLICO: 'si',
+    ASSETS: {
+      fetch: async (peticion: Request) => {
+        assert.equal(peticion.headers.get('cookie'), 'ajena=1');
+        return original();
+      },
+    },
+  };
+  const cookie = '__Host-faro-portal=sesion-antigua; ajena=1';
+  const rutasRetiradas = [
+    ['/acceso-web/entrar', 'POST'],
+    ['/acceso-web/entrar', 'GET'],
+    ['/acceso-web/salir', 'POST'],
+    ['/acceso-web', 'POST'],
+  ] as const;
+  for (const [ruta, method] of rutasRetiradas) {
+    const respuesta = await worker.fetch(
+      new Request(ORIGEN + ruta, {
+        method,
+        headers: { cookie, origin: ORIGEN, 'cf-connecting-ip': '192.0.2.10' },
+        ...(method === 'POST' && { body: new URLSearchParams({ usuario: 'Faro', clave: CLAVE }) }),
+      }),
+      env,
+    );
+    assert.equal(respuesta.status, NO_ENCONTRADO, ruta);
+    assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+    assert.equal(respuesta.headers.get('set-cookie'), null);
+  }
+  assert.deepEqual(
+    await (await worker.fetch(new Request(`${ORIGEN}/acceso-web/estado`, { headers: { cookie } }), env)).json(),
+    { portal: false },
+  );
+  assert.equal((await worker.fetch(new Request(`${ORIGEN}/inicio.html`, { headers: { cookie } }), env)).status, OK);
+  assert.ok(rutas.every((ruta) => !ruta.startsWith('/portal/')));
+});
+
+test('solo la raíz HTTPS de lectura es pública y sirve la portada', async () => {
+  const respuesta = await worker.fetch(new Request(`${ORIGEN}/`), entorno());
+  assert.equal(respuesta.status, OK);
+  assert.equal(await respuesta.text(), PORTADA_PUBLICA);
+  assert.match(PORTADA_PUBLICA, /href="\/acceso-web"/);
+  assert.match(respuesta.headers.get('content-security-policy') ?? '', /default-src 'none'/);
+  assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+  const head = await worker.fetch(new Request(`${ORIGEN}/`, { method: 'HEAD' }), entorno());
+  assert.equal(head.status, OK);
+  assert.equal(await head.text(), '');
+  for (const ruta of [
+    '/inicio.html',
+    '/recorrido.html',
+    '/modo-recorrido.json',
+    '/api/salud',
+    '/administracion/',
+    ...EXTENSIONES.map(({ entrada }) => `/${entrada}`),
+  ]) {
+    assert.equal((await worker.fetch(new Request(`${ORIGEN}${ruta}`), entorno())).status, PROHIBIDO, ruta);
+  }
+  assert.equal((await worker.fetch(new Request(`${ORIGEN}/`, { method: 'POST' }), entorno())).status, PROHIBIDO);
+});
+async function comprobarPantallaSinSesion(env: ReturnType<typeof entorno>): Promise<void> {
+  const sinSesion = await worker.fetch(new Request(`${ORIGEN}/inicio.html`, { headers: { accept: 'text/html' } }), env);
+  assert.equal(sinSesion.status, VER_OTRA);
+  assert.equal(sinSesion.headers.has('www-authenticate'), false);
+  const pantalla = sinSesion.headers.get('location') ?? '';
+  assert.equal(pantalla, '/acceso-web?volver=%2Finicio.html');
+  const acceso = await worker.fetch(new Request(`${ORIGEN}${pantalla}`, { headers: { accept: 'text/html' } }), env);
+  assert.equal(acceso.status, OK);
+  assert.ok((await acceso.text()).includes(`<h1 id="titulo">${TEXTOS_ACCESO.ca.titulo}</h1>`));
+}
+test('el portal autentica por formulario sin desafío Basic y conserva acceso al motor', async () => {
+  const env = { ...entorno(), FARO_PORTAL_PUBLICO: 'no' };
+  await comprobarPantallaSinSesion(env);
+  const login = (clave: string) =>
+    worker.fetch(
+      new Request(`${ORIGEN}/acceso-web/entrar`, {
+        method: 'POST',
+        headers: {
+          origin: ORIGEN,
+          'sec-fetch-site': 'same-origin',
+          'cf-connecting-ip': '192.0.2.10',
+          'content-type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({ usuario: 'Faro', clave }),
+      }),
+      env,
+    );
+  assert.equal((await login('incorrecta')).status, PROHIBIDO);
+  const entrada = await login(CLAVE);
+  assert.equal(entrada.status, OK);
+  const cookie = entrada.headers.get('set-cookie')?.split(';')[0];
+  assert.ok(cookie);
+  const respuesta = await worker.fetch(new Request(`${ORIGEN}/inicio.html`, { headers: { cookie } }), env);
+  assert.equal(respuesta.status, OK);
+  assert.equal(await respuesta.text(), 'aplicación real');
+  const { REGISTRO_SOCIOS: _ausente, ...sinAutoridad } = env;
+  assert.equal(
+    (await worker.fetch(new Request(`${ORIGEN}/inicio.html`, { headers: { cookie } }), sinAutoridad)).status,
+    NO_DISPONIBLE,
+  );
+  assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+  assert.equal(respuesta.headers.get('x-faro-portal'), 'privado');
+  assert.equal(
+    (await worker.fetch(new Request(`${ORIGEN}/inicio.html`), { ...env, FARO_CLAVE_GENERAL: '' })).status,
+    NO_DISPONIBLE,
+  );
+  assert.equal(typeof worker.scheduled, 'function');
+});
+test('las huellas CSP cubren el guion y estilo exactos de la portada', async () => {
+  const respuesta = await worker.fetch(new Request(`${ORIGEN}/`), entorno());
+  const csp = respuesta.headers.get('content-security-policy') ?? '';
+  const estilo = /<style>([\s\S]*?)<\/style>/.exec(PORTADA_PUBLICA)?.[1];
+  const guion = /<script>([\s\S]*?)<\/script>/.exec(PORTADA_PUBLICA)?.[1];
+  assert.ok(estilo && guion);
+  for (const contenido of [estilo, guion]) {
+    assert.match(
+      csp,
+      new RegExp(
+        createHash('sha256')
+          .update(contenido)
+          .digest('base64')
+          .replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+      ),
+    );
+  }
+});
+
+test('los canales de máquina llegan a sus controles y no a la puerta web', async () => {
+  const env = entorno();
+  for (const [ruta, metodo] of [
+    ['/api/socios/v1/token', 'POST'],
+    ['/api/socios/v1/consultas/explorar_grupos', 'GET'],
+    ['/.well-known/oauth-authorization-server/api/socios/v1', 'GET'],
+    ['/mcp', 'POST'],
+    ['/a2a', 'POST'],
+    ['/.well-known/agent-card.json', 'GET'],
+    ['/mantenimiento/inicio', 'POST'],
+    ['/mantenimiento/construccion', 'GET'],
+  ] as const) {
+    const respuesta = await worker.fetch(new Request(ORIGEN + ruta, { method: metodo }), env);
+    assert.equal(respuesta.status, NO_ENCONTRADO, ruta);
+  }
+  for (const [ruta, metodo] of [
+    ['/api/socios/v1/token', 'GET'],
+    ['/api/socios/v1/consultas/otra', 'GET'],
+    ['/mcp/otra', 'POST'],
+    ['/mantenimiento/otra', 'POST'],
+    ['/administracion/api/controles', 'GET'],
+  ] as const) {
+    assert.equal((await worker.fetch(new Request(ORIGEN + ruta, { method: metodo }), env)).status, PROHIBIDO, ruta);
+  }
+});
+
+test('la descripción que enlaza la tarjeta A2A se lee sin sesión, solo con GET o HEAD y sin variantes', async () => {
+  const llms = '# Faro\n\nDescripción sintética para agentes.\n';
+  const env = {
+    ...entorno(),
+    ASSETS: {
+      fetch: async (peticion: Request) =>
+        new URL(peticion.url).pathname === '/llms.txt'
+          ? new Response(llms, { headers: { 'content-type': 'text/plain' } })
+          : new Response('aplicación real'),
+    },
+  };
+  const lectura = await worker.fetch(new Request(`${ORIGEN}/llms.txt`), env);
+  assert.equal(lectura.status, OK);
+  assert.equal(await lectura.text(), llms);
+  assert.match(lectura.headers.get('content-type') ?? '', /^text\/plain/);
+  assert.equal(lectura.headers.get('cache-control'), 'no-store');
+  const cabecera = await worker.fetch(new Request(`${ORIGEN}/llms.txt`, { method: 'HEAD' }), env);
+  assert.equal(cabecera.status, OK);
+  assert.equal(await cabecera.text(), '');
+  for (const [ruta, metodo] of [
+    ['/llms.txt', 'POST'],
+    ['/llms.txt/otra', 'GET'],
+    ['/LLMS.TXT', 'GET'],
+    ['/openapi.json', 'GET'],
+  ] as const) {
+    assert.equal((await worker.fetch(new Request(ORIGEN + ruta, { method: metodo }), env)).status, PROHIBIDO, ruta);
+  }
+});
+
+test('la lista de rutas y métodos de máquina no abre variantes ni administración', () => {
+  const admitidas = [
+    ['POST', '/api/socios/v1/invitacion/consultar'],
+    ['POST', '/api/socios/v1/invitacion/activar'],
+    ['POST', '/api/socios/v1/token'],
+    ['POST', '/api/socios/v1/revocar'],
+    ['POST', '/api/socios/v1/introspeccion'],
+    ['GET', '/api/socios/v1/consultas/explorar_grupos'],
+    ['GET', '/.well-known/oauth-authorization-server/api/socios/v1'],
+    ['POST', '/mantenimiento/inicio'],
+    ['POST', '/mantenimiento/resultado'],
+    ['POST', '/mantenimiento/activacion'],
+    ['GET', '/mantenimiento/construccion'],
+    ['POST', '/mcp'],
+    ['OPTIONS', '/mcp'],
+    ['POST', '/a2a'],
+    ['OPTIONS', '/a2a'],
+    ['GET', '/.well-known/agent-card.json'],
+    ['HEAD', '/.well-known/agent-card.json'],
+    ['GET', '/llms.txt'],
+    ['HEAD', '/llms.txt'],
+  ];
+  for (const [metodo, ruta] of admitidas) {
+    assert.ok(metodo && ruta);
+    assert.equal(esCanalDeMaquina(new Request(ORIGEN + ruta, { method: metodo })), true, `${metodo} ${ruta}`);
+    assert.equal(esCanalDeMaquina(new Request(`${ORIGEN}${ruta}/extra`, { method: metodo })), false, ruta);
+  }
+  for (const ruta of ['/administracion/', '/administracion/api/controles', '/api/socios/v1/consultas/desconocida']) {
+    assert.equal(esCanalDeMaquina(new Request(ORIGEN + ruta)), false, ruta);
+  }
+});
+
+test('scheduled reenvía el evento y entorno operativo sin claves del portal ni residuos privados', async (t) => {
+  const llamada = mock.method(motor, 'scheduled', async () => {});
+  t.after(() => llamada.mock.restore());
+  const evento = { scheduledTime: 123, cron: '0 0 * * *' };
+  const env = {
+    ...entorno(),
+    FARO_PRUEBAS_CLAVE: 'residuo',
+    FARO_PRUEBAS_LIMITE: 'limite-privado-sintetico-distinto-de-32-bytes',
+    FARO_PRUEBAS_ADMINISTRACION: 'si',
+    FARO_OTRA: 'valor',
+    FARO_PORTAL_PUBLICO: 'si',
+    FARO_RECORRIDO_CLAVE: 'clave-sintetica',
+    FARO_RECORRIDO_FIRMA: 'firma-sintetica',
+    FARO_RECORRIDO_LIMITE: 'limite-sintetico',
+    FARO_ADMINISTRACION: 'si',
+    FARO_ACTUALIZACION_PROGRAMADA: 'si',
+  };
+  await worker.scheduled(evento, env);
+  assert.equal(llamada.mock.callCount(), 1);
+  const argumentos = llamada.mock.calls[0]?.arguments;
+  assert.ok(argumentos);
+  assert.equal(argumentos[0], evento);
+  const reenviado = argumentos[1];
+  assert.ok(reenviado);
+  assert.equal(reenviado.FARO_OTRA, 'valor');
+  assert.equal(reenviado.FARO_ADMINISTRACION, 'si');
+  assert.equal(reenviado.FARO_ACTUALIZACION_PROGRAMADA, 'si');
+  assert.equal(reenviado.REGISTRO_SOCIOS, env.REGISTRO_SOCIOS);
+  for (const clave of [
+    'FARO_CLAVE_GENERAL',
+    'FARO_PORTAL_PUBLICO',
+    'FARO_SESION_PORTAL',
+    'FARO_LIMITE_PORTAL',
+    'FARO_PRUEBAS_CLAVE',
+    'FARO_PRUEBAS_LIMITE',
+    'FARO_PRUEBAS_ADMINISTRACION',
+    'FARO_RECORRIDO_CLAVE',
+    'FARO_RECORRIDO_FIRMA',
+    'FARO_RECORRIDO_LIMITE',
+  ]) {
+    assert.equal(Object.hasOwn(reenviado, clave), false, clave);
+  }
+});
+
+test('scheduled entrega al perfil operativo variables de recorrido ya retiradas', async (t) => {
+  let validado = false;
+  const llamada = mock.method(
+    motor,
+    'scheduled',
+    async (_evento: Parameters<typeof motor.scheduled>[0], env: Parameters<typeof motor.scheduled>[1]) => {
+      const textos = Object.fromEntries(
+        Object.entries(env).flatMap(([nombre, valor]) => (typeof valor === 'string' ? [[nombre, valor]] : [])),
+      );
+      const perfil = variablesDelServicio(textos);
+      assert.equal(perfil.FARO_ADMINISTRACION, 'si');
+      assert.equal(perfil.FARO_ACTUALIZACION_PROGRAMADA, 'si');
+      validado = true;
+    },
+  );
+  t.after(() => llamada.mock.restore());
+  await worker.scheduled(
+    { scheduledTime: 123, cron: '0 0 * * *' },
+    {
+      ...entorno(),
+      FARO_ADMINISTRACION: 'si',
+      FARO_ACTUALIZACION_PROGRAMADA: 'si',
+      FARO_RECORRIDO_CLAVE: 'clave-sintetica',
+      FARO_RECORRIDO_FIRMA: 'firma-sintetica',
+      FARO_RECORRIDO_LIMITE: 'limite-sintetico',
+    },
+  );
+  assert.equal(validado, true);
+});
